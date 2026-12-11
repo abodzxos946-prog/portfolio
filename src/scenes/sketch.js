@@ -112,10 +112,15 @@ export function initSketch(ctx) {
   tl.fromTo(words[2], { opacity: 1, yPercent: 0, rotation: 0 }, { opacity: 0, yPercent: -12, rotation: 1.5, duration: 0.4 }, 7.7);
   tl.fromTo(words[3], { opacity: 0, yPercent: 14, rotation: -2 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.4 }, 8.0);
 
-  // 80–100%: اللابتوب يصعد من الأسفل بكشف clip-path
+  // 80–100%: اللابتوب يصعد من الأسفل بكشف clip-path.
+  // التمركز الأفقي CSS صرف (50% من الصفحة) على الغلاف — GSAP لا يلمس تحويله أبدًا
+  // (كان يخزّن translateX بالبكسل فيزيح اللابتوب عند تغيير عرض النافذة بعد التحميل)،
+  // والصعود العمودي على العنصر الداخلي فقط.
+  const miniLaptop = reveal.querySelector('.mini-laptop');
   tl.fromTo(
     reveal,
-    { clipPath: 'inset(100% 0% 0% 0%)', y: 48 },
-    { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 2.0 }, 8.0,
+    { clipPath: 'inset(100% 0% 0% 0%)' },
+    { clipPath: 'inset(0% 0% 0% 0%)', duration: 2.0 }, 8.0,
   );
+  tl.fromTo(miniLaptop, { y: 48 }, { y: 0, duration: 2.0 }, 8.0);
 }
