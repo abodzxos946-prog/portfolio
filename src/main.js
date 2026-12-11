@@ -77,6 +77,15 @@ function applyConfig() {
     if (linkEl && p.link && p.link !== '#') linkEl.setAttribute('href', p.link);
     else if (linkEl) inertLink(linkEl);
   });
+  // فهرس الأعمال (v12): نفس مصدر المشاريع — صفوف الفهرس تُملأ من CONFIG.projects بالترتيب
+  document.querySelectorAll('[data-index-row]').forEach((row, i) => {
+    const p = CONFIG.projects[i];
+    if (!p) return;
+    const nameEl = row.querySelector('[data-index="name"]');
+    const typeEl = row.querySelector('[data-index="type"]');
+    if (nameEl) nameEl.textContent = p.name;
+    if (typeEl) typeEl.textContent = p.type;
+  });
   const yearEl = document.querySelector('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
@@ -125,6 +134,15 @@ function initDeferredScenes() {
 }
 if (window.requestIdleCallback) window.requestIdleCallback(initDeferredScenes, { timeout: 1800 });
 else window.setTimeout(initDeferredScenes, 700);
+
+// معاينة فهرس الأعمال عند التمرير (v12) — وحدة مستقلة تمامًا في src/work-preview.js:
+// تُحمّل كسيسة منفصلة للديسكتوب فقط (مؤشر دقيق + عرض ≥1024 + بلا حركة مخفّضة)،
+// ولا تلمس أي مشهد تمرير. إزالتها = حذف هذه الأسطر وحذف ملف الوحدة وكتلتي HTML/CSS الموسومتين v12.
+if (finePointer && !reduced && window.matchMedia('(min-width: 1024px)').matches) {
+  import('./work-preview.js')
+    .then((mod) => mod.initWorkPreview())
+    .catch(() => { /* غياب المعاينة لا يكسر الصفحة: الفهرس يبقى روابط عادية */ });
+}
 
 // ---------- اللودر (استثناء زمني #1: ≤1.5s) ----------
 function initLoader() {
