@@ -420,6 +420,45 @@ document.querySelector('#toTop')?.addEventListener('click', () => {
   else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
 });
 
+// ---------- ساعة حية + لون كرة المؤشر وعدّاد الفصول حسب القسم الظاهر ----------
+(function initLiveDetails() {
+  const clockEl = document.querySelector('#liveClock');
+  if (clockEl) {
+    const tick = () => {
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat('ar-EG', {
+          hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Cairo',
+        }).format(new Date());
+      } catch { /* بيئة بلا مناطق زمنية: يبقى النص الاحتياطي */ }
+    };
+    tick();
+    window.setInterval(tick, 20000);
+  }
+  const numEl = document.querySelector('#chapterNum');
+  const nameEl = document.querySelector('#chapterName');
+  const accentSections = [...document.querySelectorAll('[data-accent]')];
+  let ticking = false;
+  function updateFromScroll() {
+    ticking = false;
+    const line = window.innerHeight * 0.55;
+    let current = accentSections[0];
+    for (const el of accentSections) {
+      const r = el.getBoundingClientRect();
+      if (r.top <= line && r.bottom >= line) { current = el; break; }
+      if (r.top > line) break;
+      current = el;
+    }
+    if (!current) return;
+    document.documentElement.style.setProperty('--cursor-accent', current.dataset.accent);
+    if (numEl) numEl.textContent = current.dataset.chapter;
+    if (nameEl) nameEl.textContent = current.dataset.chapterName;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(updateFromScroll); }
+  }, { passive: true });
+  updateFromScroll();
+})();
+
 // ---------- تحديث القياسات بعد الخطوط والصور ----------
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh());

@@ -7,49 +7,54 @@
    ============================================================ */
 
 :root {
-  /* ــ Primitive: Paper (ورق نعناعي فاتح — لا بيج) */
+  /* ــ Primitive: Paper (ورق وردي شبه أبيض — لا بيج) */
   --paper-50: #ffffff;
-  --paper-100: #eaf5ee;
-  --paper-200: #f2f7f3;
-  --paper-300: #dcebe2;
-  --paper-400: #d9e8dd;
+  --paper-100: #fff3f0;
+  --paper-200: #faf7f5;
+  --paper-300: #f3e3dc;
+  --paper-400: #e9dcd6;
   --paper-0: #ffffff;
 
-  /* ــ Primitive: Ink (صنوبري عميق) */
-  --ink-500: #7a9384;
-  --ink-600: #52665c;
-  --ink-700: #1e3a30;
-  --ink-800: #1a332a;
-  --ink-900: #12211b;
+  /* ــ Primitive: Ink (أسود خوخي-برقوقي) */
+  --ink-500: #9a858a;
+  --ink-600: #6b5b5e;
+  --ink-700: #3a2326;
+  --ink-800: #2e1b1f;
+  --ink-900: #211114;
 
-  /* ــ Primitive: Mint (الأصل النعناعي — الاسم التاريخي tea-*) */
-  --tea-50: #e3f4e9;
-  --tea-100: #bdefd4;
-  --tea-200: #8fe3bc;
-  --tea-300: #6ee7b7;
-  --tea-400: #35d99e;
-  --tea-500: #0d9668;
-  --tea-600: #0c8559;
-  --tea-700: #0b6b4a;
-  --tea-800: #095c3f;
-  --tea-900: #083f2b;
-  /* درجات مشهد الشاي النعناعي — سائل/تيار فقط */
-  --tea-light: #7fe3b0;
-  --tea-pale: #b9f2d4;
-  --tea-stop-deep: #35d99e;
-  --tea-stop-deepest: #095c3f;
+  /* ــ Primitive: Cherry (الأحمر الكرزي — الاسم التاريخي tea-*) */
+  --tea-50: #fbeae7;
+  --tea-100: #f6cfc8;
+  --tea-200: #f2a193;
+  --tea-300: #ff8066;
+  --tea-400: #ee3524;
+  --tea-500: #ee3524;
+  --tea-600: #d92b1c;
+  --tea-700: #b42318;
+  --tea-800: #9e1b12;
+  --tea-900: #6e140d;
+  /* الشاي نفسه: أحمر-بني عميق ثابت دائمًا مهما تغيّرت لوحة الموقع (قرار مالك) */
+  --tea-liquid-light: #e08e63;
+  --tea-liquid-deep: #7a2418;
+  --tea-light: #ff9e7d;
+  --tea-pale: #ffc9b8;
+  --tea-stop-deep: #b33a22;
+  --tea-stop-deepest: #641708;
   --blush-eraser: #ffb59e;
 
-  /* ــ Primitive: Graphite (رمادي مريمي) */
-  --graphite-100: #e2efe6;
-  --graphite-200: #c9dcd0;
-  --graphite-300: #9db4a7;
-  --graphite-400: #6e8578;
-  --graphite-500: #667e6f;
-  --graphite-600: #5f7568;
-  --graphite-700: #52665c;
-  --graphite-800: #43584e;
-  --graphite-900: #2c4238;
+  /* ــ Primitive: Graphite (رمادي خوخي) */
+  --graphite-100: #efe6e3;
+  --graphite-200: #e3d5d0;
+  --graphite-300: #c4afb2;
+  --graphite-400: #8a7276;
+  --graphite-500: #7d666b;
+  --graphite-600: #6b5b5e;
+  --graphite-700: #5c4a4f;
+  --graphite-800: #46363b;
+  --graphite-900: #332428;
+
+  /* لون مؤشر الكرة — يبدّله JS حسب القسم الحالي */
+  --cursor-accent: #ee3524;
 
   /* ــ الخطوط */
   --font-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
@@ -65,7 +70,7 @@
   --text-secondary: var(--graphite-700);
   --text-muted: var(--ink-600);
   --text-on-inverse: var(--paper-200);
-  --text-on-inverse-muted: #b9cdc0;
+  --text-on-inverse-muted: #d8c2bc;
   --text-accent-large: var(--tea-500);
   --text-accent-small: var(--tea-800);
   --text-accent-on-dark: var(--tea-400);

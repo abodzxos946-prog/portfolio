@@ -36,8 +36,8 @@ export function initSketch(ctx) {
     scrollTrigger: {
       trigger: scope,
       start: 'top top',
-      end: '+=180%',
-      scrub: 0.6,
+      end: '+=150%',
+      scrub: 0.75,
       pin: true,
       pinSpacing: true,
       anticipatePin: 1,
@@ -89,16 +89,16 @@ export function initSketch(ctx) {
   tl.to(pencil, { opacity: 0, duration: 0.4 }, 3.0);
   tl.to(scope.querySelectorAll('.draw-line'), { opacity: 0.35, duration: 0.5 }, 3.2);
 
-  // تبديل كلمة المرحلة مع انزلاق: فكرة → تخطيط عند 30%
-  tl.fromTo(words[0], { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -12, duration: 0.4 }, 2.7);
-  tl.fromTo(words[1], { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 3.0);
+  // تبديل كلمة المرحلة مع انزلاق وميل خفيف: فكرة → تخطيط عند 30%
+  tl.fromTo(words[0], { opacity: 1, yPercent: 0, rotation: 0 }, { opacity: 0, yPercent: -12, rotation: 1.5, duration: 0.4 }, 2.7);
+  tl.fromTo(words[1], { opacity: 0, yPercent: 14, rotation: -2 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.4 }, 3.0);
 
   // 30–55%: التحبير فوق الرصاص (تعبير بصري واحد بأقنعة مزدوجة — انحراف موثق في PLAN)
   inkLines.forEach((line, i) => {
     tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 3.2 + i * 0.28);
   });
-  tl.fromTo(words[1], { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -12, duration: 0.4 }, 4.9);
-  tl.fromTo(words[2], { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 5.2);
+  tl.fromTo(words[1], { opacity: 1, yPercent: 0, rotation: 0 }, { opacity: 0, yPercent: -12, rotation: 1.5, duration: 0.4 }, 4.9);
+  tl.fromTo(words[2], { opacity: 0, yPercent: 14, rotation: -2 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.4 }, 5.2);
 
   // 55–80%: الألوان ثم النصوص الحقيقية تباعًا مع كتلها
   fillBlocks.forEach((block, i) => {
@@ -109,8 +109,8 @@ export function initSketch(ctx) {
     tl.fromTo(t, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 7.0 + i * 0.25);
   });
   tl.fromTo(realBtn, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.6);
-  tl.fromTo(words[2], { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -12, duration: 0.4 }, 7.7);
-  tl.fromTo(words[3], { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 8.0);
+  tl.fromTo(words[2], { opacity: 1, yPercent: 0, rotation: 0 }, { opacity: 0, yPercent: -12, rotation: 1.5, duration: 0.4 }, 7.7);
+  tl.fromTo(words[3], { opacity: 0, yPercent: 14, rotation: -2 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 0.4 }, 8.0);
 
   // 80–100%: اللابتوب يصعد من الأسفل بكشف clip-path
   tl.fromTo(

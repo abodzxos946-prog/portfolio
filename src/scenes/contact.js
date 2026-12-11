@@ -42,8 +42,8 @@ export function initContact(ctx) {
     gsap.set([ribbon, flow, ...rings], { opacity: 0 });
     gsap.set(liquid, { attr: { y: LIQ_FULL_Y, height: LIQ_BASE_Y - LIQ_FULL_Y } });
     gsap.set(surface, { attr: { cy: LIQ_FULL_Y, rx: 46 }, opacity: 1 });
-    gsap.set(stopA, { attr: { 'stop-color': '#35D99E' } });
-    gsap.set(stopB, { attr: { 'stop-color': '#095C3F' } });
+    gsap.set(stopA, { attr: { 'stop-color': '#B33A22' } });
+    gsap.set(stopB, { attr: { 'stop-color': '#641708' } });
     gsap.set(steamPaths, { opacity: 0.7, strokeDasharray: 'none', strokeDashoffset: 0, y: 0 });
     gsap.set(steamUnder, { opacity: 0.22, strokeDasharray: 'none', strokeDashoffset: 0, y: 0 });
     gsap.set(lemon, { opacity: 1, y: 0 });
@@ -133,8 +133,8 @@ export function initContact(ctx) {
       { opacity: 0.9, scale: 0.5 },
       { opacity: 0, scale: 1.7, duration: 0.7 }, at);
   });
-  tl.to(stopA, { attr: { 'stop-color': '#35D99E' }, duration: 3.0 }, 3.6);
-  tl.to(stopB, { attr: { 'stop-color': '#095C3F' }, duration: 3.0 }, 3.6);
+  tl.to(stopA, { attr: { 'stop-color': '#B33A22' }, duration: 3.0 }, 3.6);
+  tl.to(stopB, { attr: { 'stop-color': '#641708' }, duration: 3.0 }, 3.6);
 
   // أثناء الصبّ: الهاتف يقلب ويهتز وفقاعة الرسالة تظهر
   tl.to(backG, { scaleX: 0.05, duration: 1.2 }, 3.2);
@@ -153,7 +153,10 @@ export function initContact(ctx) {
     tl.to(dot, { opacity: 1, duration: 0.4 }, 6.4 + i * 0.35);
   });
 
-  // 70–88%: انتهاء الصبّ — البراد يستقيم ويعود، البخار يصعد متحركًا، الليمون يستقر
+  // الليمون يسقط أبكر وأوضح (أثناء اكتمال الامتلاء) ويبقى ظاهرًا حتى النهاية
+  tl.fromTo(lemon, { opacity: 0, y: -30, rotation: -35 }, { opacity: 1, y: 0, rotation: 0, duration: 1.1, ease: 'power2.out' }, 6.3);
+
+  // 70–88%: انتهاء الصبّ — البراد يستقيم ويعود، البخار يصعد متحركًا
   tl.to(tilt, { rotation: 0, duration: 0.8 }, 7.0);
   tl.to(lid, { rotation: 0, duration: 0.7 }, 7.1);
   tl.fromTo(ribbon, { scaleX: 1 }, { scaleX: 0.35, opacity: 0, duration: 0.6 }, 7.0);
@@ -172,20 +175,18 @@ export function initContact(ctx) {
   tl.to(shadow, { scale: 1, duration: 0.9 }, 7.7);
   steamPaths.forEach((p, i) => {
     const at = 7.2 + i * 0.25;
-    tl.to(p, { strokeDashoffset: -100, duration: 1.6 }, at);
+    tl.to(p, { strokeDashoffset: -(70 + i * 30), duration: 1.6 }, at);
     tl.to(p, { y: -12, duration: 1.6 }, at);
     tl.to(p, { opacity: 0.75, duration: 0.5 }, at);
     tl.to(p, { opacity: 0.4, duration: 0.5 }, 9.4);
   });
   steamUnder.forEach((p, i) => {
     const at = 7.2 + i * 0.25;
-    tl.to(p, { strokeDashoffset: -100, duration: 1.6 }, at);
+    tl.to(p, { strokeDashoffset: -(70 + i * 30), duration: 1.6 }, at);
     tl.to(p, { y: -12, duration: 1.6 }, at);
     tl.to(p, { opacity: 0.22, duration: 0.5 }, at);
     tl.to(p, { opacity: 0.12, duration: 0.5 }, 9.4);
   });
-  tl.fromTo(lemon, { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.8 }, 7.8);
-
   // كشف الفوتر بالتمرير (choreo §9)
   gsap.from('.footer-inner > *', {
     y: 36,

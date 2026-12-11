@@ -80,7 +80,7 @@ export function initHero(ctx) {
       trigger: scope,
       start: 'top top',
       end: '+=200%',
-      scrub: 0.6,
+      scrub: 0.5,
       pin: true,
       pinSpacing: true,
       anticipatePin: 1,
@@ -108,8 +108,13 @@ export function initHero(ctx) {
   }, 0);
   tl.to(shadow, { scale: 0.82, transformOrigin: '50% 50%', duration: 1.3 }, 0.3);
 
-  // 15–26%: الميل نحو الكوباية (الدوران حول شفة الفوهة محليًا)
-  tl.to(tilt, { rotation: 16, duration: 1.1 }, 1.5);
+  // غبار الهواء ينساب مع الزووم (عمق مكاني) + الأغصان تنجرف قليلًا + حلقة القهوة مع اكتمال الصبّ
+  tl.to(scope.querySelectorAll('.motes span'), { y: -110, x: 24, duration: 10, ease: 'none', stagger: 0.3 }, 0);
+  tl.to(scope.querySelectorAll('.hero-leaf'), { y: -16, x: 10, duration: 10, ease: 'none', stagger: 1.5 }, 0);
+  tl.to(scope.querySelector('.coffee-ring'), { opacity: 0.18, duration: 0.8 }, 3.4);
+
+  // 15–26%: الميل نحو الكوباية (الدوران حول شفة الفوهة محليًا، بإيقاع دخول مميز)
+  tl.to(tilt, { rotation: 16, duration: 1.1, ease: 'power1.inOut' }, 1.5);
   tl.to(lid, { rotation: -10, duration: 1.0 }, 1.9);
 
   // 24–42%: الصبّ — شريط مدبّب ينمو من الفوهة + تدفق منقّط + تموّج + امتلاء
@@ -150,8 +155,8 @@ export function initHero(ctx) {
       { opacity: 0, scale: 1.7, duration: 0.45 }, at);
   });
   // تعميق لون الشاي + تسطير العنوان مع اكتمال الصبّ
-  tl.to(stopA, { attr: { 'stop-color': '#35D99E' }, duration: 1.3 }, 2.9);
-  tl.to(stopB, { attr: { 'stop-color': '#095C3F' }, duration: 1.3 }, 2.9);
+  tl.to(stopA, { attr: { 'stop-color': '#B33A22' }, duration: 1.3 }, 2.9);
+  tl.to(stopB, { attr: { 'stop-color': '#641708' }, duration: 1.3 }, 2.9);
   tl.fromTo(underline, { scaleX: 0 }, { scaleX: 1, duration: 0.9 }, 3.5);
 
   // 43–56%: انتهاء الصبّ — استقامة، تراجع التيار من الفوهة، عودة البراد، بخار متحرك
@@ -173,14 +178,14 @@ export function initHero(ctx) {
   tl.to(shadow, { scale: 1, duration: 0.8 }, 4.9);
   steamPaths.forEach((p, i) => {
     const at = 4.9 + i * 0.25;
-    tl.to(p, { strokeDashoffset: -100, duration: 1.3 }, at);
+    tl.to(p, { strokeDashoffset: -(70 + i * 30), duration: 1.3 }, at);
     tl.to(p, { y: -12, duration: 1.3 }, at);
     tl.to(p, { opacity: 0.75, duration: 0.5 }, at);
     tl.to(p, { opacity: 0.3, duration: 0.5 }, 6.15);
   });
   steamUnder.forEach((p, i) => {
     const at = 4.9 + i * 0.25;
-    tl.to(p, { strokeDashoffset: -100, duration: 1.3 }, at);
+    tl.to(p, { strokeDashoffset: -(70 + i * 30), duration: 1.3 }, at);
     tl.to(p, { y: -12, duration: 1.3 }, at);
     tl.to(p, { opacity: 0.22, duration: 0.5 }, at);
     tl.to(p, { opacity: 0.08, duration: 0.5 }, 6.15);
@@ -206,9 +211,9 @@ export function initHero(ctx) {
       { x: () => -window.innerWidth * 0.09, y: 48, rotation: 25, duration: 0.6 },
     ],
   }, 8.1);
-  tl.to(closed, { scaleX: 0.08, duration: 0.8 }, 8.3);
-  tl.to(closed, { opacity: 0, duration: 0.25 }, 8.95);
-  tl.fromTo(open, { opacity: 0, scaleX: 0.08 }, { opacity: 1, scaleX: 1, duration: 1.0 }, 8.85);
+  tl.to(closed, { scaleX: 0.35, duration: 0.8 }, 8.3);
+  tl.to(closed, { opacity: 0, duration: 0.35 }, 8.85);
+  tl.fromTo(open, { opacity: 0, scaleX: 0.35 }, { opacity: 1, scaleX: 1, duration: 1.0 }, 8.85);
   // الطائرة تعبر المشهد في النهاية
   tl.fromTo(
     plane,

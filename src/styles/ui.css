@@ -4,7 +4,8 @@
 
 /* ---------- الخدمات: مسرح لاصق داخل قسم طويل ---------- */
 .scene-services {
-  block-size: 320svh;
+  block-size: 260svh;
+  background: #fde8f0;
 }
 
 .services-stage {
@@ -27,6 +28,8 @@
 .notes-pile {
   position: relative;
   flex: 1;
+  /* العنوان يتداخل بصريًا مع الكومة (إيقاع بشري لا شبكي) */
+  margin-block-start: -14px;
 }
 
 /* ظل كل ملاحظة ابنٌ لها (ينمو لحظة الهبوط) — لا blur حيّ على عنصر متحرك */
@@ -61,6 +64,22 @@
 .note-2 { background: var(--tea-50); z-index: 22; }
 .note-3 { background: var(--paper-300); z-index: 23; }
 
+.note-tag {
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline-start: 22px;
+  transform: rotate(-4deg);
+  padding: 3px 12px;
+  background: var(--paper-50);
+  border: 1.5px solid var(--ink-900);
+  border-radius: 3px;
+  color: var(--text-accent-small);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  z-index: 2;
+}
+
 .note-tape {
   position: absolute;
   inset-block-start: -13px;
@@ -68,7 +87,7 @@
   transform: translateX(50%) rotate(-4deg);
   inline-size: 88px;
   block-size: 26px;
-  background: rgb(143 227 188 / 0.8);
+  background: rgb(242 161 147 / 0.8);
 }
 
 .note h3 {
@@ -101,6 +120,13 @@
   font-weight: 700;
 }
 
+.contact-note {
+  margin-block-start: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  transform: rotate(-1deg);
+}
+
 .services-footnote {
   padding-block-end: var(--space-6);
   color: var(--text-muted);
@@ -116,11 +142,15 @@
   .scene-services .section-title br { display: none; }
 }
 
-/* ---------- الأدوات: ماركي مزدوج ---------- */
+/* ---------- الأدوات: ماركي مزدوج على أرضية داكنة ---------- */
 .scene-tools {
   padding-block: var(--space-9) var(--space-10);
   overflow: hidden;
+  background: var(--ink-900);
 }
+
+.scene-tools .section-title { color: var(--paper-50); }
+.scene-tools .eyebrow { color: var(--tea-300); }
 
 .tools-head { margin-block-end: var(--space-7); }
 
@@ -153,29 +183,30 @@
   line-height: 1.2;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 2px var(--ink-900);
+  -webkit-text-stroke: 2px var(--tea-300);
 }
 
 @supports not (-webkit-text-stroke: 1px black) {
-  .marquee-group span { color: var(--graphite-200); }
+  .marquee-group span { color: #7a4a52; }
 }
 
 .marquee-group i {
   inline-size: 11px;
   block-size: 11px;
   border-radius: 50%;
-  background: var(--tea-500);
+  background: var(--tea-400);
   flex: none;
 }
 
 .marquee--rev .marquee-group span {
-  -webkit-text-stroke-color: var(--tea-800);
+  -webkit-text-stroke-color: #f6cfc8;
 }
 
 /* ---------- التواصل ---------- */
 .scene-contact {
   padding-block: var(--space-9) var(--space-10);
   overflow: hidden;
+  background: var(--tea-50);
 }
 
 .contact-grid {

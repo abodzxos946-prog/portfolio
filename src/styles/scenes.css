@@ -26,6 +26,63 @@
   will-change: clip-path, transform;
 }
 
+/* حافة المكتب: خط أرضي خلف الدفتر يرسّخ المشهد كسطح حقيقي */
+.desk-edge {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 7%;
+  block-size: 46px;
+  background: var(--paper-300);
+  border-block-start: 2px dashed rgb(33 17 20 / 0.35);
+  opacity: 0.55;
+}
+
+/* غبار عائم في هواء المكتب — ينساب مع الزووم (scrubbed) */
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.motes span {
+  position: absolute;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: rgb(33 17 20 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motes { display: none; }
+}
+
+/* أغصان نباتية مرسومة في زوايا المكتب (روح مرجعيات TAB) */
+.hero-leaf {
+  position: absolute;
+  inline-size: 96px;
+  block-size: auto;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf-a {
+  inset-inline-end: 2%;
+  inset-block-start: 5%;
+  transform: rotate(14deg);
+}
+
+.leaf-b {
+  inset-inline-start: 1.5%;
+  inset-block-end: 9%;
+  inline-size: 80px;
+  transform: scaleX(-1) rotate(24deg);
+}
+
+@media (max-width: 767px) {
+  .hero-leaf { display: none; }
+}
+
 .pour-scene {
   position: absolute;
   inset-inline-start: 2.5%;
@@ -70,10 +127,12 @@
 
 .hero-phone {
   position: absolute;
-  inset-inline-start: 4%;
-  inset-block-start: 63%;
-  inline-size: 6%;
-  transform: rotate(-8deg);
+  /* مسنود على ركن الدفتر كصور سطح مكتب حقيقية — لا جسم عائم وحيد */
+  inset-inline-start: 45%;
+  inset-block-start: 55%;
+  inline-size: 7%;
+  transform: rotate(-14deg);
+  z-index: 3;
 }
 
 .hero-plane {
@@ -107,17 +166,41 @@
   white-space: nowrap;
 }
 
-/* التسطير عنصر حقيقي يُرسم بـ scrub مع اكتمال الصبّ (لا ثابت من أول إطار) */
+/* التسطير خط موجي مرسوم يدويًا يُرسم بـ scrub مع اكتمال الصبّ */
 .hero-underline {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-end: 0.02em;
-  inline-size: 100%;
-  block-size: 0.07em;
-  background: var(--tea-500);
-  border-radius: 2px;
+  inset-block-end: -0.06em;
+  inline-size: 104%;
+  block-size: 0.16em;
+  overflow: visible;
   transform: scaleX(0);
   transform-origin: 100% 50%;
+}
+
+/* هامشية مكتوبة بخط اليد فوق المكتب */
+.hero-doodle {
+  position: absolute;
+  inset-inline-end: 5%;
+  inset-block-end: 64px;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transform: rotate(-3deg);
+  color: var(--text-accent-small);
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+
+.hero-doodle svg {
+  inline-size: 34px;
+  block-size: 20px;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 767px) {
+  .hero-doodle { display: none; }
 }
 
 .hero-sub {
@@ -159,7 +242,7 @@
   .hero-copy { inline-size: 52%; inset-block-start: 10%; }
   .hero-notebook { inline-size: 34%; inset-inline-start: 48%; inset-block-start: 57%; }
   .hero-pencil { inline-size: 28%; inset-inline-start: 42%; }
-  .hero-phone { inline-size: 8%; inset-inline-start: 4%; inset-block-start: 60%; }
+  .hero-phone { inline-size: 9%; inset-inline-start: 42%; inset-block-start: 49%; }
 }
 
 /* جوّال: إعادة تركيب عمودية لا تصغير (Choreographer §11) */
@@ -205,6 +288,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
+  background: #fff6ee;
 }
 
 .sketch-stage {
@@ -221,7 +305,9 @@
 
 .sketch-title {
   font-size: clamp(2rem, 3.6vw, 3.4rem);
+  font-weight: 700;
   line-height: 1.38;
+  transform: rotate(-0.6deg);
 }
 
 .stage-words {
@@ -396,6 +482,28 @@
   display: flex;
   flex-direction: column;
   padding-block-start: var(--space-7);
+  background: var(--paper-50);
+}
+
+/* عنوان الطائرة أصغر حتى لا يصطدم ببطاقات الخطوات */
+.scene-plane .section-title {
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+}
+
+.plane-scribble {
+  position: absolute;
+  inset-inline-start: 56%;
+  inset-block-start: 47%;
+  transform: rotate(-4deg);
+  color: var(--text-accent-small);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  z-index: 4;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .plane-scribble { display: none; }
 }
 
 .plane-field {

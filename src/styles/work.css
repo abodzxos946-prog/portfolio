@@ -8,6 +8,24 @@
   overflow: hidden;
 }
 
+/* عالم ليلي للوحات الأعمال (بأسلوب لوحات المشاريع المشبعة في المرجعيات):
+   كل لوحة بدرجة برقوقية مختلفة قليلًا، والنصوص فاتحة فوقها */
+.work-section {
+  background: var(--ink-900);
+}
+
+[data-project-panel="2"] { background: #2b161d; }
+[data-project-panel="3"] { background: #22141c; }
+[data-project-panel="4"] { background: #2e1116; }
+
+.work-section .eyebrow { color: var(--tea-300); }
+.work-section .work-name { color: var(--paper-50); }
+.work-section .work-type { color: var(--paper-100); }
+.work-section .work-did { color: #d8c2bc; }
+.work-section .work-num { -webkit-text-stroke-color: #c98a84; }
+.work-section .work-link { border-color: var(--paper-50); }
+.work-section .device { box-shadow: 0 26px 44px -12px rgb(0 0 0 / 0.55); }
+
 .work-stage {
   position: relative;
   block-size: 100%;
@@ -64,6 +82,22 @@
 .device-laptop {
   inline-size: min(780px, 54vw);
 }
+
+/* ميلانات بشرية خفيفة مختلفة لكل لوحة (خاصية rotate مستقلة عن transform السكرول) */
+[data-project-panel="1"] .device-laptop { rotate: -1deg; }
+[data-project-panel="1"] .device-phone { rotate: 2deg; }
+[data-project-panel="2"] .device-laptop { rotate: 1.2deg; }
+[data-project-panel="2"] .device-phone { rotate: -2deg; }
+[data-project-panel="3"] .device-laptop { rotate: -0.6deg; }
+[data-project-panel="3"] .device-phone { rotate: 1.5deg; }
+[data-project-panel="4"] .device-laptop { rotate: 1deg; }
+[data-project-panel="4"] .device-phone { rotate: -1.5deg; }
+
+/* تفاعل لمسي على الشاشة الداخلية فقط (لا يصارع transform السكرول على الجهاز) */
+.laptop-screen { transition: transform 0.35s ease; }
+.device-laptop:hover .laptop-screen { transform: scale(1.015); }
+.device-phone .shot-viewport { transition: transform 0.35s ease; }
+.device-phone:hover .shot-viewport { transform: scale(1.03); }
 
 [data-side="odd"] .device-laptop {
   inset-inline-start: 5%;
@@ -169,6 +203,13 @@
   font-size: var(--fs-display-lg);
   line-height: 1.18;
 }
+
+/* تنويعات بشريّة بين اللوحات: لا أربع لوحات متطابقة الإيقاع */
+[data-project-panel="2"] .device-laptop { inline-size: min(700px, 48vw); }
+[data-project-panel="3"] .work-info { inset-block-start: 38%; }
+[data-project-panel="4"] .work-num { inset-block-start: auto; inset-block-end: 2%; }
+[data-project-panel="2"] .work-name,
+[data-project-panel="4"] .work-name { font-size: calc(var(--fs-display-lg) * 0.82); }
 
 .work-type {
   margin-block-start: var(--space-3);

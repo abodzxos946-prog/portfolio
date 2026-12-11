@@ -51,14 +51,14 @@ export function initServices(ctx) {
   const grounds = section.querySelectorAll('.note-ground');
   gsap.set(grounds, { opacity: 0, scaleX: 0.7, transformOrigin: '50% 50%' });
 
-  const startY = () => window.innerHeight * 0.72;
+  const startY = () => window.innerHeight * 0.48;
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: section,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 0.6,
+      scrub: 0.55,
       invalidateOnRefresh: true,
       onToggle: (self) => section.classList.toggle('is-animating', self.isActive),
     },
@@ -72,7 +72,10 @@ export function initServices(ctx) {
       {
         y: () => noteFinals(section, notes)[i].y,
         x: () => noteFinals(section, notes)[i].x,
-        rotation: finals[i].rotation,
+        keyframes: [
+          { rotation: finals[i].rotation + 1.2, duration: 2.2 },
+          { rotation: finals[i].rotation, duration: 0.8 },
+        ],
         duration: 3,
       },
       at,
@@ -128,7 +131,7 @@ function buildPlaneTimeline(ctx, svg, pointsKey) {
     const f = progressAtPoint(drawPath, points[i].x, points[i].y);
     const at = Math.max(0, f * FLIGHT_SPAN - 0.25);
     arrivals.push(at);
-    tl.fromTo(step, { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, at);
+    tl.fromTo(step, { opacity: 0, y: 18, scale: 1.08, rotation: 1.5 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.55 }, at);
   });
   // الخطوات السابقة تبهت تدريجيًا مع مرور الكاميرا (لا تختفي فجأة، ولا تزاحم العنوان)
   steps.forEach((step, i) => {
@@ -145,7 +148,7 @@ function buildPlaneTimeline(ctx, svg, pointsKey) {
     if (i < 0 || !world) return 0;
     const fieldH = world.clientHeight || 600;
     const planeY = (points[i].y / vbH) * fieldH;
-    const shift = Math.max(0, Math.min(planeY - fieldH * 0.45, fieldH * 0.55));
+    const shift = Math.max(0, Math.min(planeY - fieldH * 0.45, fieldH * 0.38));
     return -shift;
   };
   if (world) {
@@ -197,7 +200,7 @@ export function initPlane(ctx) {
         trigger: section,
         start: 'top top',
         end: '+=200%',
-        scrub: 0.6,
+        scrub: 0.8,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,

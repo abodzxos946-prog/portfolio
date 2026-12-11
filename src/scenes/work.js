@@ -65,7 +65,7 @@ export function initWork(ctx) {
       scrollTrigger: {
         trigger: panel,
         start: 'top top',
-        end: '+=170%',
+        end: '+=150%',
         scrub: 0.6,
         pin: true,
         pinSpacing: true,
@@ -84,7 +84,10 @@ export function initWork(ctx) {
     // الدخول (0–22%)
     tl.fromTo(laptop, { x: laptopFromX(), opacity: 0 }, { x: 0, opacity: 1, duration: 2.2 }, 0);
     tl.fromTo(phone, { x: phoneFromX(), opacity: 0 }, { x: 0, opacity: 1, duration: 2.2 }, 0.35);
-    tl.fromTo(lines, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.35 }, 0.7);
+    const lineOffsets = [0, 0.18, 0.45, 0.7];
+    lines.forEach((line, i) => {
+      tl.fromTo(line, { yPercent: 115 }, { yPercent: 0, duration: 0.9 }, 0.7 + (lineOffsets[i] ?? i * 0.35));
+    });
 
     // تمرير لقطات الشاشة داخل الجهازين متزامنًا، الهاتف متأخرًا قليلًا عن اللابتوب
     shots.forEach((img, i) => {
