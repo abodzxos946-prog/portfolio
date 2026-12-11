@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صُبحيّة — فطورٌ يجمع العائلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'IBM Plex Sans Arabic',sans-serif;background:#FFF6E5;color:#4A3520;line-height:1.8}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  header{background:#FFF6E5;padding:18px 0;border-bottom:2px solid #F0DCB4}
+  .bar{display:flex;justify-content:space-between;align-items:center}
+  .logo{display:flex;align-items:center;gap:12px;font-family:Alexandria;font-weight:800;font-size:30px;color:#C25E3A}
+  .logo small{display:block;font-family:'IBM Plex Sans Arabic';font-weight:400;font-size:12px;color:#6B7F3E}
+  nav{display:flex;gap:26px;font-weight:500;color:#6B7F3E}
+  .hero{text-align:center;padding:100px 0 112px;background:radial-gradient(circle at 50% 0%, #FFEECB 0%, #FFF6E5 65%)}
+  h1{font-family:Alexandria;font-weight:800;font-size:56px;line-height:1.3;color:#C25E3A}
+  .hero p{max-width:580px;margin:20px auto 34px;color:#7A5E3D;font-size:18px}
+  .cta{display:inline-block;background:#C25E3A;color:#fff;font-weight:700;padding:14px 38px;border-radius:8px;text-decoration:none}
+  .hours{display:inline-block;margin-top:22px;background:#F0DCB4;color:#6B7F3E;font-weight:700;padding:8px 22px;border-radius:999px}
+  section{padding:84px 0}
+  h2{font-family:Alexandria;font-weight:800;font-size:34px;text-align:center;margin-bottom:12px;color:#4A3520}
+  .sub{text-align:center;color:#9A7B52;margin-bottom:44px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:2px solid #F0DCB4;border-radius:14px;padding:28px}
+  .plate{width:58px;height:58px;border-radius:50%;border:4px solid #E9A331;margin-bottom:16px;display:grid;place-items:center}
+  .plate::after{content:"";width:18px;height:18px;border-radius:50%;background:#6B7F3E}
+  .card h3{font-family:Alexandria;font-size:20px;margin-bottom:8px}
+  .card p{color:#7A5E3D;font-size:15px}
+  .price{display:block;margin-top:14px;font-weight:700;font-size:19px;color:#C25E3A}
+  .visit{background:#6B7F3E;color:#FFF6E5;text-align:center}
+  .visit p{color:#E3EBCB}
+  footer{background:#4A3520;color:#F0DCB4;padding:34px 0;text-align:center}
+  @media(max-width:640px){h1{font-size:36px}.cards{grid-template-columns:1fr}nav{display:none}.hero{padding:64px 0 78px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">
+    <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#E9A331" stroke-width="2.5" stroke-linecap="round"><path d="M8 26a12 12 0 0 1 24 0"/><path d="M4 30h32M14 12L11 6M26 12l3-6M20 9V3"/></svg>
+    <span>صُبحيّة<small>فطورٌ يجمع العائلة</small></span>
+  </div>
+  <nav><span>القائمة</span><span>منيو الفطور</span><span>زورونا</span></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <h1>صباحك… أجمل معنا</h1>
+  <p>فطور شرقي وغربي يُحضّر طازجًا كل صباح، من الساعة السابعة حتى الثانية ظهرًا.</p>
+  <a class="cta" href="#">تصفّح القائمة</a><br>
+  <span class="hours">يوميًا 7 صباحًا – 2 ظهرًا</span>
+</div></div>
+<section><div class="wrap">
+  <h2>أطباق مميزة</h2>
+  <p class="sub">من فرننا ومطبخنا كل صباح</p>
+  <div class="cards">
+    <div class="card"><div class="plate"></div><h3>فطور صُبحيّة المشكّل</h3><p>لبنة وحمص وزيتون وبيض وخضار — تشكيلة تكفي الجميع.</p><span class="price">65 ر.س</span></div>
+    <div class="card"><div class="plate"></div><h3>مناقيش الفرن</h3><p>زعتر وجبنة ومحمرة تُخبز فور طلبك في فرن حجر.</p><span class="price">من 18 ر.س</span></div>
+    <div class="card"><div class="plate"></div><h3>عصير برتقال طازج</h3><p>يُعصر عند الطلب من برتقال الموسم، بلا سكر مضاف.</p><span class="price">16 ر.س</span></div>
+  </div>
+</div></section>
+<section class="visit"><div class="wrap">
+  <h2 style="color:#FFF6E5">زورونا</h2>
+  <p>نفتح أبوابنا كل يوم من الساعة السابعة صباحًا حتى الثانية ظهرًا — الفطور عندنا موعد عائلي.</p>
+</div></section>
+<footer><div class="wrap">صُبحيّة — نبدأ صباحك معنا · جميع الحقوق محفوظة 2026</div></footer>
+</body>
+</html>

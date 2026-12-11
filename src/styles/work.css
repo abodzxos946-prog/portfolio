@@ -1,0 +1,282 @@
+/* ============================================================
+   قسم الأعمال: لوحات مثبتة ×4 — لابتوب وهاتف ورقم عملاق
+   ============================================================ */
+
+.work-panel {
+  position: relative;
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+.work-stage {
+  position: relative;
+  block-size: 100%;
+  padding-inline: var(--edge);
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+}
+
+.work-intro {
+  position: absolute;
+  inset-block-start: var(--space-7);
+  inset-inline-start: var(--edge);
+  z-index: 30;
+}
+
+.work-num {
+  position: absolute;
+  inset-block-start: 4%;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-num);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--graphite-400);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .work-num { color: var(--graphite-200); }
+}
+
+[data-side="odd"] .work-num { inset-inline-end: 0; }
+[data-side="even"] .work-num { inset-inline-start: 0; }
+
+.work-devices {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene);
+}
+
+.device {
+  position: absolute;
+  /* ظل صندوق ثابت يتحرك مع العنصر كطبقة مركّبة (لا filter يعاد تصييره كل إطار) */
+  box-shadow: 0 26px 40px -14px rgb(18 18 18 / 0.3);
+}
+
+.work-panel.is-animating .device,
+.work-panel.is-animating .shot-img {
+  will-change: transform;
+}
+
+.device-laptop {
+  inline-size: min(780px, 54vw);
+}
+
+[data-side="odd"] .device-laptop {
+  inset-inline-start: 5%;
+  inset-block-start: 17%;
+}
+
+[data-side="even"] .device-laptop {
+  inset-inline-end: 5%;
+  inset-block-start: 17%;
+}
+
+.laptop-screen {
+  border: 2px solid var(--device-bezel);
+  border-radius: var(--device-radius-laptop) var(--device-radius-laptop) 0 0;
+  background: var(--device-screen);
+  aspect-ratio: 16 / 10.2;
+  overflow: hidden;
+}
+
+.laptop-base {
+  block-size: 16px;
+  inline-size: 106%;
+  margin-inline-start: -3%;
+  background: var(--paper-300);
+  border: 2px solid var(--device-bezel);
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+.device-phone {
+  inline-size: min(215px, 15.5vw);
+  z-index: 5;
+  border: 2px solid var(--device-bezel);
+  border-radius: var(--device-radius-phone);
+  background: var(--device-screen);
+  aspect-ratio: 9 / 18.4;
+  overflow: hidden;
+}
+
+[data-side="odd"] .device-phone {
+  inset-inline-start: 46%;
+  inset-block-start: 44%;
+}
+
+[data-side="even"] .device-phone {
+  inset-inline-end: 46%;
+  inset-block-start: 44%;
+}
+
+.phone-frame {
+  position: relative;
+  border: 2px solid var(--device-bezel);
+  border-radius: var(--device-radius-phone);
+  background: var(--device-screen);
+  aspect-ratio: 9 / 18.4;
+  overflow: hidden;
+}
+
+.phone-notch {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  inline-size: 36%;
+  block-size: 16px;
+  border-radius: 10px;
+  background: var(--ink-900);
+  z-index: 6;
+}
+
+.shot-viewport {
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.device-phone .shot-viewport {
+  padding-block-start: 26px;
+}
+
+.shot-img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.work-info {
+  position: absolute;
+  z-index: 20;
+  inline-size: min(400px, 31vw);
+}
+
+[data-side="odd"] .work-info {
+  inset-inline-end: 5%;
+  inset-block-start: 30%;
+}
+
+[data-side="even"] .work-info {
+  inset-inline-start: 5%;
+  inset-block-start: 30%;
+}
+
+.work-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-display-lg);
+  line-height: 1.18;
+}
+
+.work-type {
+  margin-block-start: var(--space-3);
+  font-weight: 600;
+  font-size: var(--fs-lead);
+  color: var(--text-primary);
+}
+
+.work-did {
+  margin-block-start: var(--space-2);
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 52px;
+  margin-block-start: var(--space-5);
+  padding-inline: var(--space-5);
+  padding-block: var(--space-2);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--btn-radius);
+  background: var(--paper-50);
+  color: var(--ink-900);
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.work-link svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.work-link:hover { background: var(--btn-ghost-hover-bg); }
+.work-link:active { transform: scale(0.97); }
+
+/* تابلت */
+@media (max-width: 1023px) {
+  .device-laptop { inline-size: 60vw; }
+  .device-phone { inline-size: 19vw; }
+  [data-side="odd"] .device-phone { inset-inline-start: 52%; }
+  [data-side="even"] .device-phone { inset-inline-end: 52%; }
+  .work-info { inline-size: 38vw; }
+}
+
+/* جوّال: تكديس — معلومات أعلى، أجهزة أسفلها */
+@media (max-width: 767px) {
+  .work-stage {
+    display: flex;
+    flex-direction: column;
+    padding-block-start: 12svh;
+  }
+
+  .work-intro { inset-block-start: var(--space-5); }
+
+  .work-num {
+    font-size: clamp(6rem, 34vw, 9rem);
+    inset-block-start: 9%;
+  }
+
+  .work-info,
+  [data-side="odd"] .work-info,
+  [data-side="even"] .work-info {
+    position: relative;
+    inset: auto;
+    inline-size: 100%;
+    margin-block-start: var(--space-3);
+  }
+
+  .work-name { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .work-type { font-size: 1.0625rem; margin-block-start: var(--space-2); }
+  .work-did { font-size: 0.9375rem; line-height: 1.7; }
+  .work-link { margin-block-start: var(--space-3); min-block-size: 48px; }
+
+  .work-devices {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    margin-block-start: var(--space-4);
+    min-block-size: 0;
+  }
+
+  .device-laptop { inline-size: 96%; }
+
+  [data-side="odd"] .device-laptop,
+  [data-side="even"] .device-laptop {
+    inset-inline-start: 2%;
+    inset-inline-end: auto;
+    inset-block-start: 0;
+  }
+
+  .device-phone { inline-size: 34%; }
+
+  [data-side="odd"] .device-phone {
+    inset-inline-start: auto;
+    inset-inline-end: 3%;
+    inset-block-start: auto;
+    inset-block-end: 0;
+  }
+
+  [data-side="even"] .device-phone {
+    inset-inline-end: auto;
+    inset-inline-start: 3%;
+    inset-block-start: auto;
+    inset-block-end: 0;
+  }
+}

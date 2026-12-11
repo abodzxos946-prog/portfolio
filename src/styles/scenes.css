@@ -1,0 +1,486 @@
+/* ============================================================
+   مشاهد: الهيرو (مكتب) · سكتش→موقع · مسار الطائرة
+   ============================================================ */
+
+/* ---------- الهيرو ---------- */
+.scene-hero {
+  position: relative;
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+.hero-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 36% 85%;
+}
+
+/* will-change فقط أثناء نشاط المشهد المثبت (choreo §12) */
+.scene-hero.is-animating .hero-zoom,
+.scene-sketch.is-animating .laptop-reveal,
+.scene-plane.is-animating .paper-plane {
+  will-change: transform;
+}
+
+.scene-sketch.is-animating .laptop-reveal {
+  will-change: clip-path, transform;
+}
+
+.pour-scene {
+  position: absolute;
+  inset-inline-start: 2.5%;
+  inset-block-start: 1%;
+  inline-size: 44%;
+  block-size: auto;
+  /* انعكاس أفقي على الجذر: الإبريق يمينًا والصبّ نحو المركز.
+     دوران الإبريق بـ transformOrigin نسبي محلي (لا svgOrigin) حتى لا يتأثر بالانعكاس الخارجي. */
+  transform: scaleX(-1);
+  overflow: visible;
+}
+
+.hero-notebook {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 68%;
+  inline-size: 25%;
+  transform: rotate(-4deg);
+}
+
+.hero-notebook svg {
+  overflow: visible;
+}
+
+.nb-open {
+  opacity: 0;
+  transform-origin: 100% 50%;
+}
+
+.nb-closed {
+  transform-origin: 100% 50%;
+}
+
+.hero-pencil {
+  position: absolute;
+  inset-inline-start: 44%;
+  inset-block-start: 89%;
+  inline-size: 22%;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 10px 10px rgb(18 18 18 / 0.18));
+}
+
+.hero-phone {
+  position: absolute;
+  inset-inline-start: 4%;
+  inset-block-start: 63%;
+  inline-size: 6%;
+  transform: rotate(-8deg);
+}
+
+.hero-plane {
+  position: absolute;
+  inset-inline-start: 52%;
+  inset-block-start: 30%;
+  inline-size: 64px;
+  opacity: 0;
+}
+
+.hero-copy {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-start: 11%;
+  inline-size: 52%;
+  z-index: var(--z-content);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-display-xl);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+/* تسطير الشاي مرسومًا أسفل الكلمات المفتاحية — لا تلوين نصي */
+.hero-title-tea {
+  font-style: normal;
+  position: relative;
+  white-space: nowrap;
+}
+
+/* التسطير عنصر حقيقي يُرسم بـ scrub مع اكتمال الصبّ (لا ثابت من أول إطار) */
+.hero-underline {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0.02em;
+  inline-size: 100%;
+  block-size: 0.07em;
+  background: var(--tea-500);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+.hero-sub {
+  margin-block-start: var(--space-5);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.scroll-hint {
+  position: absolute;
+  inset-inline-end: 4%;
+  inset-block-end: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-accent-small);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  z-index: var(--z-content);
+}
+
+.scroll-hint-line {
+  inline-size: 56px;
+  block-size: 2px;
+  background: var(--tea-500);
+}
+
+/* تابلت */
+@media (max-width: 1023px) {
+  .pour-scene { inline-size: 56%; }
+  .hero-copy { inline-size: 52%; inset-block-start: 10%; }
+  .hero-notebook { inline-size: 34%; inset-inline-start: 48%; inset-block-start: 57%; }
+  .hero-pencil { inline-size: 28%; inset-inline-start: 42%; }
+  .hero-phone { inline-size: 8%; inset-inline-start: 4%; inset-block-start: 60%; }
+}
+
+/* جوّال: إعادة تركيب عمودية لا تصغير (Choreographer §11) */
+@media (max-width: 767px) {
+  .hero-copy {
+    inset-inline: var(--edge);
+    inset-block-start: 10.5svh;
+    inline-size: auto;
+  }
+
+  .hero-title { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .eyebrow { font-size: 0.75rem; margin-block-end: var(--space-2); }
+  .hero-sub { margin-block-start: var(--space-2); font-size: 1.0625rem; }
+  .hero-actions { margin-block-start: var(--space-3); flex-wrap: nowrap; }
+  .hero-actions .btn { flex: 1 1 0; padding-inline: var(--space-3); min-block-size: 48px; }
+  .scroll-hint { display: none; }
+
+  .pour-scene {
+    inset-inline-start: 7%;
+    inset-block-start: 49%;
+    inline-size: 86%;
+  }
+
+  .hero-notebook {
+    inset-inline-start: 15%;
+    inset-block-start: 73%;
+    inline-size: 70%;
+  }
+
+  .hero-pencil {
+    inset-inline-start: 27%;
+    inset-block-start: 90%;
+    inline-size: 46%;
+  }
+
+  .hero-phone { display: none; }
+  .hero-zoom { transform-origin: 50% 80%; }
+}
+
+/* ---------- سكتش → موقع ---------- */
+.scene-sketch {
+  block-size: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.sketch-stage {
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.sketch-side {
+  padding-inline-start: var(--edge);
+}
+
+.sketch-title {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.38;
+}
+
+.stage-words {
+  position: relative;
+  block-size: 168px;
+  margin-block-start: var(--space-6);
+}
+
+.stage-word {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.stage-word.is-active { opacity: 1; }
+
+.stage-word strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--text-accent-small);
+  margin-block-end: var(--space-2);
+}
+
+.stage-word span {
+  color: var(--text-secondary);
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+}
+
+.sketch-side-note {
+  margin-block-start: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.sketch-page {
+  position: relative;
+  inline-size: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.sketch-svg { overflow: visible; }
+
+.fill-block,
+.ink-line,
+.real-text {
+  opacity: 0;
+}
+
+.laptop-reveal {
+  position: absolute;
+  inset-block-end: 4%;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  inline-size: 68%;
+  clip-path: inset(100% 0 0 0);
+}
+
+.mini-screen {
+  border: 2px solid var(--ink-900);
+  border-radius: var(--device-radius-laptop) var(--device-radius-laptop) 0 0;
+  background: var(--paper-50);
+  /* box-shadow ثابت على العنصر (لا filter على عنصر يتحرك/يُقصّ) */
+  box-shadow: 0 24px 32px -12px rgb(18 18 18 / 0.3);
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  padding: 6% 7%;
+}
+
+.mini-site-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 9%;
+}
+
+.mini-logo {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: var(--tea-500);
+  flex: none;
+}
+
+.mini-bar-line {
+  block-size: 8px;
+  inline-size: 64px;
+  border-radius: 4px;
+  background: var(--graphite-200);
+}
+
+.mini-bar-line.short { inline-size: 38px; }
+
+.mini-site-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.6vw, 1.9rem);
+  line-height: 1.3;
+  margin-block-end: 4%;
+}
+
+.mini-site-line {
+  block-size: 9px;
+  inline-size: 72%;
+  border-radius: 4px;
+  background: var(--graphite-200);
+  margin-block-end: 10px;
+}
+
+.mini-site-line.short { inline-size: 48%; }
+
+.mini-site-btn {
+  display: inline-block;
+  margin-block-start: 5%;
+  padding: 8px 20px;
+  border-radius: 4px;
+  /* tea-800: تباين AA مع النص الورقي (tea-500 كان 3.60:1 — D-23) */
+  background: var(--tea-800);
+  color: var(--paper-50);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.mini-site-cards {
+  display: flex;
+  gap: 10px;
+  margin-block-start: 6%;
+}
+
+.mini-site-cards span {
+  flex: 1;
+  block-size: 34px;
+  border: 1.5px solid var(--graphite-300);
+  border-radius: 4px;
+  background: var(--paper-100);
+}
+
+.mini-base {
+  block-size: 16px;
+  inline-size: 106%;
+  margin-inline-start: -3%;
+  background: var(--paper-300);
+  border: 2px solid var(--ink-900);
+  border-block-start: none;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 1023px) {
+  .sketch-stage { grid-template-columns: minmax(240px, 320px) 1fr; }
+}
+
+@media (max-width: 767px) {
+  .scene-sketch { block-size: auto; min-block-size: 100svh; padding-block: var(--space-8); }
+  .sketch-side { padding-inline: var(--edge); }
+  .sketch-stage {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .stage-words { block-size: 132px; margin-block-start: var(--space-4); }
+  .sketch-side-note { display: none; }
+  .laptop-reveal { inline-size: 80%; inset-block-end: 2%; }
+}
+
+/* ---------- مسار الطائرة الورقية ---------- */
+.scene-plane {
+  block-size: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--space-7);
+}
+
+.plane-field {
+  position: relative;
+  inline-size: min(1180px, 94vw);
+  margin-inline: auto;
+  aspect-ratio: 1200 / 620;
+  margin-block-start: var(--space-4);
+}
+
+.plane-svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.plane-svg--mobile { display: none; }
+
+.paper-plane {
+  /* نقطة الانطلاق تُضبط بـ GSAP MotionPath؛ will-change عند نشاط المشهد فقط */
+}
+
+.plane-step {
+  position: absolute;
+  inline-size: 252px;
+  opacity: 0;
+  background: var(--paper-50);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 3px;
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-paper);
+}
+
+.plane-step h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-1);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--tea-500);
+  color: var(--text-accent-small);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  flex: none;
+}
+
+.plane-step p {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+}
+
+.step-1 { inset-inline-start: 1%; inset-block-start: 2%; }
+.step-2 { inset-inline-start: 47%; inset-block-start: 30%; }
+.step-3 { inset-inline-start: 65%; inset-block-start: 55%; }
+.step-4 { inset-inline-end: 52%; inset-block-start: 74%; }
+
+@media (max-width: 767px) {
+  .scene-plane { block-size: auto; min-block-size: 100svh; padding-block-end: var(--space-8); }
+  .plane-svg--desktop { display: none; }
+  .plane-svg--mobile { display: block; }
+
+  .plane-field {
+    /* مقيدة بالارتفاع أيضًا حتى لا يتجاوز المشهد شاشة الجوال (D-05) */
+    inline-size: min(420px, 92vw, 42svh);
+    aspect-ratio: 420 / 720;
+  }
+
+  .plane-step { inline-size: 58%; padding: var(--space-2) var(--space-3); }
+  .plane-step h3 { font-size: 1.0625rem; }
+  .step-1 { inset-inline-start: 4%; inset-block-start: 1%; }
+  .step-2 { inset-inline-start: 40%; inset-block-start: 29%; }
+  .step-3 { inset-inline-start: 5%; inset-block-start: 52%; }
+  .step-4 { inset-inline-start: 36%; inset-block-start: 72%; }
+}

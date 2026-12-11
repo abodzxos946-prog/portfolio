@@ -1,0 +1,96 @@
+// Sec3 — كل مشروع يبدأ بخط (pinned ≈180%vh، scrubbed)
+// 0–30% قلم يرسم (DrawSVG) · 30–55% تحبير · 55–80% ألوان ونصوص حقيقية · 80–100% كشف اللابتوب
+
+export function initSketch(ctx) {
+  const { gsap, ScrollTrigger, reduced } = ctx;
+  const scope = document.querySelector('#sketch');
+  if (!scope) return;
+
+  const drawLines = scope.querySelectorAll('.draw-line');
+  const inkLines = scope.querySelectorAll('.ink-line');
+  const fillBlocks = scope.querySelectorAll('.fill-block');
+  const realHero = scope.querySelector('.real-text-hero');
+  const realBtn = scope.querySelector('.real-text-btn');
+  const realCards = scope.querySelectorAll('.real-text-cards text');
+  const pencil = scope.querySelector('.pencil-sketch');
+  const reveal = scope.querySelector('#laptopReveal');
+  const words = scope.querySelectorAll('.stage-word');
+
+  if (reduced) {
+    // الحالة النهائية: موقع حقيقي ظاهر والكلمة الأخيرة مهيمنة
+    gsap.set(drawLines, { drawSVG: '100%' });
+    gsap.set(inkLines, { opacity: 1 });
+    gsap.set(fillBlocks, { opacity: 1 });
+    gsap.set([realHero, realBtn, ...realCards], { opacity: 1 });
+    gsap.set(reveal, { clipPath: 'inset(0% 0 0 0)', y: 0 });
+    gsap.set(pencil, { opacity: 0 });
+    gsap.set(words, { opacity: 0 });
+    gsap.set(words[words.length - 1], { opacity: 1 });
+    return;
+  }
+
+  gsap.set(pencil, { opacity: 1 });
+
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: scope,
+      start: 'top top',
+      end: '+=180%',
+      scrub: 0.6,
+      pin: true,
+      pinSpacing: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onToggle: (self) => scope.classList.toggle('is-animating', self.isActive),
+    },
+  });
+
+  // 0–30%: القلم يمشي على المسار الموجه والخطوط تُرسم تزامنًا
+  tl.to(pencil, {
+    motionPath: {
+      path: '#sketchGuide',
+      align: '#sketchGuide',
+      alignOrigin: [0.007, 0.5],
+      autoRotate: '+=180',
+      start: 0,
+      end: 1,
+    },
+    duration: 3,
+  }, 0);
+  drawLines.forEach((line, i) => {
+    tl.fromTo(line, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.55 }, 0.12 + i * 0.17);
+  });
+  tl.to(pencil, { opacity: 0, duration: 0.4 }, 3.0);
+  tl.to(scope.querySelectorAll('.draw-line'), { opacity: 0.35, duration: 0.5 }, 3.2);
+
+  // تبديل كلمة المرحلة مع انزلاق: فكرة → تخطيط عند 30%
+  tl.fromTo(words[0], { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -12, duration: 0.4 }, 2.7);
+  tl.fromTo(words[1], { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 3.0);
+
+  // 30–55%: التحبير فوق الرصاص (تعبير بصري واحد بأقنعة مزدوجة — انحراف موثق في PLAN)
+  inkLines.forEach((line, i) => {
+    tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 3.2 + i * 0.28);
+  });
+  tl.fromTo(words[1], { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -12, duration: 0.4 }, 4.9);
+  tl.fromTo(words[2], { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 5.2);
+
+  // 55–80%: الألوان ثم النصوص الحقيقية تباعًا مع كتلها
+  fillBlocks.forEach((block, i) => {
+    tl.fromTo(block, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6 + i * 0.3);
+  });
+  tl.fromTo(realHero, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.6);
+  realCards.forEach((t, i) => {
+    tl.fromTo(t, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 7.0 + i * 0.25);
+  });
+  tl.fromTo(realBtn, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.6);
+  tl.fromTo(words[2], { opacity: 1, yPercent: 0 }, { opacity: 0, yPercent: -12, duration: 0.4 }, 7.7);
+  tl.fromTo(words[3], { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: 0.4 }, 8.0);
+
+  // 80–100%: اللابتوب يصعد من الأسفل بكشف clip-path
+  tl.fromTo(
+    reveal,
+    { clipPath: 'inset(100% 0% 0% 0%)', y: 48 },
+    { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 2.0 }, 8.0,
+  );
+}

@@ -1,0 +1,127 @@
+/* ============================================================
+   رموز التصميم — ثلاث طبقات (DESIGN.md §2)
+   Primitive ← Semantic ← Component. لا ألوان خارج هذه الأسماء.
+   ============================================================ */
+
+:root {
+  /* ــ Primitive: Paper (قيم DESIGN.md §2.1 كما هي) */
+  --paper-50: #fbf9f6;
+  --paper-100: #f8f6f1;
+  --paper-200: #f4f0e8;
+  --paper-300: #e8e4dc;
+  --paper-400: #dcd8d1;
+  --paper-0: #ffffff;
+
+  /* ــ Primitive: Ink */
+  --ink-500: #83817d;
+  --ink-600: #565552;
+  --ink-700: #3f3e3d;
+  --ink-800: #292827;
+  --ink-900: #121212;
+
+  /* ــ Primitive: Tea (الأصل #C8691C) */
+  --tea-50: #f4e1d2;
+  --tea-100: #e9c3a4;
+  --tea-200: #deac82;
+  --tea-300: #d38749;
+  --tea-400: #ce7833;
+  --tea-500: #c8691c;
+  --tea-600: #b45e19;
+  --tea-700: #a05416;
+  --tea-800: #8c4a14;
+  --tea-900: #64340e;
+  /* درجات مشهد الشاي (svg-scenes §0.1) — ألوان سائل/تيار فقط */
+  --tea-light: #e59a4e;
+  --tea-pale: #f0c48a;
+  --tea-stop-deep: #d98f3e;
+  --tea-stop-deepest: #6e3208;
+  --blush-eraser: #d9a08f;
+
+  /* ــ Primitive: Graphite (الأصل #8A8780) */
+  --graphite-100: #d0cfcc;
+  --graphite-200: #bfbcb4;
+  --graphite-300: #a19f99;
+  --graphite-400: #8a8780;
+  --graphite-500: #7c7a73;
+  --graphite-600: #6e6c66;
+  --graphite-700: #615e5a;
+  --graphite-800: #53514d;
+  --graphite-900: #454440;
+
+  /* ــ الخطوط */
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Alexandria", sans-serif;
+
+  /* ــ Semantic */
+  --bg-page: var(--paper-200);
+  --bg-surface: var(--paper-50);
+  --bg-surface-sunken: var(--paper-300);
+  --bg-inverse: var(--ink-900);
+  --bg-tea-wash: var(--tea-50);
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--graphite-700);
+  --text-muted: var(--ink-600);
+  --text-on-inverse: var(--paper-200);
+  --text-on-inverse-muted: var(--graphite-400);
+  --text-accent-large: var(--tea-500);
+  --text-accent-small: var(--tea-800);
+  --text-accent-on-dark: var(--tea-400);
+  --text-on-tea: var(--ink-900);
+  --line-strong: var(--ink-900);
+  --line-subtle: var(--paper-400);
+  --line-sketch: var(--graphite-400);
+  --line-tea: var(--tea-500);
+  --focus-ring: var(--tea-700);
+  --focus-ring-on-dark: var(--tea-300);
+
+  /* ــ Component: أزرار ختم */
+  --btn-bg: var(--ink-900);
+  --btn-bg-hover: var(--tea-700);
+  --btn-bg-active: var(--tea-900);
+  --btn-ghost-border: var(--ink-900);
+  --btn-ghost-hover-bg: var(--tea-50);
+  --btn-radius: 4px;
+  --shadow-btn: 0 6px 0 -2px var(--ink-900);
+
+  /* ــ Component: ملاحظات / أجهزة / ظلال */
+  --shadow-note: 0 1px 2px rgb(18 18 18 / 0.12), 0 10px 24px -8px rgb(18 18 18 / 0.22);
+  --shadow-device: 0 2px 6px rgb(18 18 18 / 0.16), 0 32px 64px -16px rgb(18 18 18 / 0.3);
+  --shadow-paper: 0 1px 0 rgb(18 18 18 / 0.08), 0 12px 32px -12px rgb(18 18 18 / 0.18);
+  --device-bezel: var(--ink-900);
+  --device-screen: var(--paper-50);
+  --device-radius-laptop: 10px;
+  --device-radius-phone: 28px;
+
+  /* ــ التباعد */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --edge: clamp(20px, 5vw, 96px);
+  --container-max: 1440px;
+
+  /* ــ الخط (DESIGN.md §2.6) */
+  --fs-display-xl: clamp(2.75rem, 6.2vw, 6.5rem);
+  --fs-display-lg: clamp(2.25rem, 6vw, 5.5rem);
+  --fs-h3: clamp(1.5rem, 3vw, 2.75rem);
+  --fs-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-eyebrow: 0.8125rem;
+  --fs-num: clamp(8rem, 20vw, 18rem);
+
+  /* ــ z-index */
+  --z-scene: 1;
+  --z-content: 10;
+  --z-nav: 100;
+  --z-grain: 200;
+  --z-loader: 300;
+  --z-cursor: 400;
+}

@@ -1,0 +1,468 @@
+/* ============================================================
+   الأساس — إعادة ضبط منطقية RTL، هيكل الصفحة، كروم عام
+   كل الاتجاهات بخصائص منطقية (DESIGN.md §3.1). الاستثناء
+   الوحيد الموثّق: إحداثيات مشاهد SVG الفيزيائية (رسم لا تخطيط).
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* قصّ أفقي بـ clip لا hidden: حتى لا تتكسر الـ pins الثابتة (Choreographer §10.3) */
+  overflow-x: clip;
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.85;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GSAP pinning panel safety */
+body,
+main {
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--tea-500);
+  color: var(--paper-50);
+}
+
+/* فوكس مرئي دائمًا (DESIGN.md §8.2) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.on-dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--focus-ring-on-dark);
+}
+
+/* رابط التخطي */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: var(--edge);
+  z-index: var(--z-cursor);
+  padding: var(--space-3) var(--space-5);
+  background: var(--ink-900);
+  color: var(--paper-200);
+  font-weight: 600;
+  border-radius: var(--btn-radius);
+  transition: inset-block-start 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: var(--space-4);
+}
+
+/* غلاف موحّد الحواف لكل الأقسام */
+.shell {
+  padding-inline: var(--edge);
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  inline-size: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ــ حبيبات الورق: طبقة ثابتة، opacity ≤ 0.05، لا تتحرك أبدًا */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+.grain svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ــ شريط تقدم القراءة: خط شاي يملأ مع التمرير، مرساة اليمين (بداية السطر في RTL) */
+.progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 3px;
+  z-index: calc(var(--z-nav) + 1);
+  background: transparent;
+  pointer-events: none;
+}
+
+.progress-fill {
+  block-size: 100%;
+  inline-size: 100%;
+  background: var(--tea-500);
+  transform: scaleX(0);
+  /* مرساة فيزيائية يمينًا (= inline-start في RTL): النمو من اليمين لليسار */
+  transform-origin: 100% 50%;
+}
+
+/* ــ الهيدر: يختفي نزولًا ويظهر صعودًا */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  z-index: var(--z-nav);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  padding-block: var(--space-2);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 48px;
+  padding-inline: var(--space-5);
+  padding-block: var(--space-2);
+  border: 1.5px solid var(--btn-ghost-border);
+  border-radius: var(--btn-radius);
+  background: var(--paper-50);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-cta:hover {
+  background: var(--btn-ghost-hover-bg);
+}
+
+/* ــ الأزرار (ختم المكتب) */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: 52px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--btn-radius);
+  border: 1.5px solid var(--ink-900);
+  background: var(--btn-bg);
+  color: var(--paper-200);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+.btn:active {
+  background: var(--btn-bg-active);
+  transform: scale(0.97);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-900);
+}
+
+.btn--ghost:hover {
+  background: var(--btn-ghost-hover-bg);
+}
+
+.btn--ghost:active {
+  background: var(--tea-100);
+}
+
+.btn svg {
+  inline-size: 22px;
+  block-size: 22px;
+  flex: none;
+}
+
+/* تموّج اللمس بلون الشاي من نقطة اللمس */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--tea-500);
+  opacity: 0.35;
+  transform: translate(-50%, -50%) scale(0);
+  inline-size: 14px;
+  block-size: 14px;
+  pointer-events: none;
+  animation: ripple-grow 0.55s ease-out forwards;
+}
+
+@keyframes ripple-grow {
+  to {
+    transform: translate(-50%, -50%) scale(14);
+    opacity: 0;
+  }
+}
+
+/* ــ اللودر: الاسم يُرسم بقلم، ثم تنزلق الصفحة. أقصى 1.5s */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  background: var(--bg-page);
+  display: grid;
+  place-items: center;
+}
+
+.loader-stage {
+  inline-size: min(560px, 84vw);
+}
+
+.loader-name {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.loader-hint {
+  margin-block-start: var(--space-4);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+}
+
+/* ــ المؤشر المخصص (ديسكتوب فقط) */
+.cursor {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-cursor);
+  inline-size: 10px;
+  block-size: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transition: inline-size 0.25s ease, block-size 0.25s ease, margin 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.cursor-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--paper-200);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  line-height: 1;
+}
+
+.cursor.is-link {
+  inline-size: 40px;
+  block-size: 40px;
+  margin: -20px 0 0 -20px;
+  background: transparent;
+  border: 2px solid var(--ink-900);
+}
+
+.cursor.is-open {
+  inline-size: 76px;
+  block-size: 76px;
+  margin: -38px 0 0 -38px;
+  /* tea-800: نص ورقي عليه بتباين 5.95:1 (AA) بدل tea-500 الفاشل للنص الصغير */
+  background: var(--tea-800);
+  border: 2px solid var(--tea-800);
+}
+
+.cursor.is-open .cursor-label {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor input,
+  body.has-cursor textarea,
+  body.has-cursor select,
+  body.has-cursor label {
+    cursor: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+/* عناوين الأقسام المشتركة */
+.section-head {
+  max-inline-size: 720px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-accent-small);
+  font-weight: 600;
+  font-size: var(--fs-eyebrow);
+  line-height: 1.6;
+  margin-block-end: var(--space-3);
+}
+
+.eyebrow::before {
+  content: "";
+  inline-size: 28px;
+  block-size: 2px;
+  background: var(--tea-500);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-display-lg);
+  line-height: 1.14;
+  overflow-wrap: break-word;
+}
+
+.section-lead {
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-lead);
+  line-height: 1.85;
+  color: var(--text-secondary);
+  max-inline-size: 34em;
+}
+
+/* كشف الأسطر المقنّع: حشوة تعوّض قصّ نقاط/همزات Alexandria (DESIGN.md §2.6) */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+.mask-line-inner {
+  display: block;
+  /* will-change يُضاف فقط أثناء حركة المشهد (.is-animating) — choreo §12 */
+}
+
+.is-animating .mask-line-inner {
+  will-change: transform;
+}
+
+/* SVG مشترك: ألوان عبر كلاسات لا خصائص مباشرة */
+.fill-tea { fill: var(--tea-500); }
+.fill-tea-deep { fill: var(--tea-900); }
+.fill-tea-light { fill: var(--tea-light); }
+.fill-tea-pale { fill: var(--tea-pale); }
+.fill-paper { fill: var(--paper-50); }
+.fill-paper-shade { fill: var(--paper-300); }
+.fill-ink { fill: var(--ink-900); }
+.fill-ink-soft { fill: var(--ink-700); }
+.fill-graphite { fill: var(--graphite-700); }
+.fill-graphite-light { fill: var(--graphite-200); }
+.fill-lemon { fill: #e3b93b; }
+.fill-eraser { fill: var(--blush-eraser); }
+.fill-none { fill: none; }
+
+.stroke-ink { stroke: var(--ink-900); }
+.stroke-tea { stroke: var(--tea-500); }
+.stroke-tea-deep { stroke: var(--tea-900); }
+.stroke-tea-light { stroke: var(--tea-light); }
+.stroke-graphite { stroke: var(--graphite-400); }
+.stroke-graphite-dark { stroke: var(--graphite-600); }
+.stroke-paper { stroke: var(--paper-50); }
+.stroke-graphite-light { stroke: var(--graphite-200); }
+
+/* حركة مخفّضة: لا انتقالات زمنية، والحالات النهائية تُفرض في scenes عبر .is-reduced */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .loader {
+    display: none;
+  }
+
+  .cursor {
+    display: none;
+  }
+
+  .ripple {
+    display: none;
+  }
+}

@@ -1,0 +1,419 @@
+// ============================================================
+// main.js — منسّق الموقع: GSAP + Lenis + كل التفاعلات العامة
+// القاعدة الذهبية: كل حركة تمرير scrubbed وقابلة للعكس بدقة.
+// الاستثناءات الزمنية الوحيدة: اللودر، طيران النموذج، الماركي، الهيدر/المؤشر/المغناطيسية.
+// ============================================================
+
+import './style.css';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+import Lenis from 'lenis';
+import { CONFIG } from './content.js';
+import { initHero } from './scenes/hero.js';
+import { initSketch } from './scenes/sketch.js';
+// ملحوظة أداء: مشاهد ما تحت الطية (أعمال/خدمات/طائرة/تواصل) تُحمّل كسيسات منفصلة
+// وتُهيّأ بعد اللودر/في الخمول — حتى لا تتنافس تهيئة الـpins مع أول رسم (LCP/TBT).
+
+gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const mm = gsap.matchMedia();
+
+const waLink = (msg) =>
+  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+// رقم واتساب الافتراضي رمز placeholder: الروابط تبقى معطّلة حتى يُستبدل برقم حقيقي
+const WA_PLACEHOLDER = '966500000000';
+const waIsPlaceholder = !CONFIG.whatsapp || CONFIG.whatsapp === WA_PLACEHOLDER;
+
+function inertLink(a) {
+  // يُبقى href="#" (قابل للزحف) لكنه معطّل عن التبويب والنقر — المعالج العام يمنع القفز
+  a.setAttribute('href', '#');
+  a.setAttribute('aria-disabled', 'true');
+  a.tabIndex = -1;
+}
+
+// ---------- تطبيق CONFIG (الاستبدال المستقبلي في مكان واحد) ----------
+function applyConfig() {
+  document.querySelectorAll('[data-name]').forEach((el) => {
+    el.textContent = CONFIG.name;
+  });
+  document.title = document.title.replaceAll('[الاسم]', CONFIG.name);
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', metaDesc.getAttribute('content').replaceAll('[الاسم]', CONFIG.name));
+
+  document.querySelectorAll('[data-wa]').forEach((a) => {
+    if (waIsPlaceholder) inertLink(a);
+    else a.setAttribute('href', waLink('مرحبًا، عندي مشروع وأرغب في الاستشارة.'));
+  });
+  document.querySelectorAll('[data-platform]').forEach((a) => {
+    const url = CONFIG[a.dataset.platform];
+    if (url && url !== '#') a.setAttribute('href', url);
+    else inertLink(a);
+  });
+  document.querySelectorAll('[data-svc-price]').forEach((el) => {
+    const svc = CONFIG.services?.[Number(el.dataset.svcPrice)];
+    if (svc) el.textContent = svc.price;
+  });
+  document.querySelectorAll('[data-svc-time]').forEach((el) => {
+    const svc = CONFIG.services?.[Number(el.dataset.svcTime)];
+    if (svc) el.textContent = svc.time;
+  });
+  document.querySelectorAll('[data-project-panel]').forEach((panel, i) => {
+    const p = CONFIG.projects[i];
+    if (!p) return;
+    const nameEl = panel.querySelector('[data-project="name"]');
+    const typeEl = panel.querySelector('[data-project="type"]');
+    const didEl = panel.querySelector('[data-project="did"]');
+    const linkEl = panel.querySelector('[data-project-link]');
+    if (nameEl) nameEl.textContent = p.name;
+    if (typeEl) typeEl.textContent = p.type;
+    if (didEl) didEl.textContent = p.did;
+    if (linkEl && p.link && p.link !== '#') linkEl.setAttribute('href', p.link);
+    else if (linkEl) inertLink(linkEl);
+  });
+  const yearEl = document.querySelector('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+applyConfig();
+
+// ---------- Lenis + ScrollTrigger (تكامل قياسي) ----------
+let lenis = null;
+if (!reduced) {
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+const ctx = { gsap, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, reduced, mm, lenis };
+
+// ---------- مشاهد التمرير ----------
+// الهيرو والسكتش (أول شاشتين) فورًا؛ الباقي مؤجّلًا (انظر ملحوظة الأداء بالأعلى)
+initHero(ctx);
+initSketch(ctx);
+
+let deferredStarted = false;
+function initDeferredScenes() {
+  if (deferredStarted) return;
+  deferredStarted = true;
+  Promise.all([
+    import('./scenes/work.js'),
+    import('./scenes/services-plane.js'),
+    import('./scenes/contact.js'),
+  ])
+    .then(([work, servicesPlane, contact]) => {
+      work.initWork(ctx);
+      servicesPlane.initServices(ctx);
+      servicesPlane.initPlane(ctx);
+      contact.initContact(ctx);
+      ScrollTrigger.refresh();
+    })
+    .catch(() => {
+      /* فشل تحميل كسيسة: تبقى الأقسام مقروءة بحالتها الثابتة الافتراضية */
+    });
+}
+if (window.requestIdleCallback) window.requestIdleCallback(initDeferredScenes, { timeout: 1800 });
+else window.setTimeout(initDeferredScenes, 700);
+
+// ---------- اللودر (استثناء زمني #1: ≤1.5s) ----------
+function initLoader() {
+  const loader = document.querySelector('#loader');
+  if (!loader) return;
+  let seen = false;
+  try {
+    seen = window.sessionStorage.getItem('portfolio-loader-seen') === '1';
+  } catch {
+    seen = false; // sessionStorage محجوب: شغّل اللودر طبيعيًا
+  }
+  if (reduced || seen) {
+    loader.remove();
+    ScrollTrigger.refresh();
+    return;
+  }
+
+  lenis?.stop();
+  // أثناء اللودر لا شيء خلفه قابل للتركيز (inert على main والهيدر)
+  const mainEl = document.querySelector('main');
+  const headerEl = document.querySelector('#siteHeader');
+  if (mainEl) mainEl.inert = true;
+  if (headerEl) headerEl.inert = true;
+  const path = loader.querySelector('#loaderNamePath');
+  const dots = loader.querySelector('#loaderDotsPath');
+  const pencil = loader.querySelector('.loader-pencil');
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    onComplete: () => {
+      loader.remove();
+      if (mainEl) mainEl.inert = false;
+      if (headerEl) headerEl.inert = false;
+      lenis?.start();
+      ScrollTrigger.refresh();
+    },
+  });
+  tl.fromTo(path, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.55 }, 0);
+  tl.to(pencil, {
+    motionPath: {
+      path: '#loaderNamePath',
+      align: '#loaderNamePath',
+      alignOrigin: [0.011, 0.5],
+      autoRotate: '+=180',
+      start: 0,
+      end: 1,
+    },
+    duration: 0.55,
+  }, 0);
+  // نقاط الحروف تُرسم أخيرًا (لو رُسمت مع الضربة لظهرت قبل حروفها)
+  if (dots) tl.fromTo(dots, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.16 }, 0.48);
+  tl.to(pencil, { y: -28, opacity: 0, duration: 0.12 }, 0.57);
+  tl.to(loader, { yPercent: -100, duration: 0.42, ease: 'power4.inOut' }, 0.66);
+  // مفتاح التخطي يُكتب عند بدء الانزلاق (لا عند القراءة) حتى لا يُحذف عرضٌ لم يكتمل
+  tl.call(() => {
+    try { window.sessionStorage.setItem('portfolio-loader-seen', '1'); } catch { /* تجاهل */ }
+  }, null, 0.66);
+}
+initLoader();
+
+// ---------- شريط التقدم + الهيدر ----------
+gsap.to('#progressFill', {
+  scaleX: 1,
+  ease: 'none',
+  scrollTrigger: { start: 0, end: 'max', scrub: 0.6 },
+});
+
+const header = document.querySelector('#siteHeader');
+ScrollTrigger.create({
+  start: 0,
+  end: 'max',
+  onUpdate: (self) => {
+    const hide = self.direction === 1 && window.scrollY > 160;
+    header?.classList.toggle('is-hidden', hide);
+  },
+});
+
+// ---------- روابط المراسي مع Lenis ----------
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (!id || id === '#') { e.preventDefault(); return; }
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(target, { offset: -64, duration: 1.4 });
+    else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    history.pushState(null, '', id);
+  });
+});
+
+// ---------- المؤشر المخصص (ديسكتوب فقط) ----------
+if (finePointer && !reduced) {
+  document.body.classList.add('has-cursor');
+  const cursor = document.querySelector('#cursor');
+  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
+  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
+  window.addEventListener('mousemove', (e) => {
+    xTo(e.clientX);
+    yTo(e.clientY);
+  }, { passive: true });
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest('[data-cursor-open]')) {
+      cursor.classList.add('is-open');
+      cursor.classList.remove('is-link');
+    } else if (e.target.closest('a, button, input, select, textarea, label')) {
+      cursor.classList.add('is-link');
+      cursor.classList.remove('is-open');
+    } else {
+      cursor.classList.remove('is-link', 'is-open');
+    }
+  });
+}
+
+// ---------- التأثير المغناطيسي على الأزرار الرئيسية ----------
+if (finePointer && !reduced) {
+  document.querySelectorAll('.magnetic').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      gsap.to(el, {
+        x: (e.clientX - (r.left + r.width / 2)) * 0.28,
+        y: (e.clientY - (r.top + r.height / 2)) * 0.28,
+        duration: 0.4,
+        ease: 'power3.out',
+      });
+    });
+    el.addEventListener('mouseleave', () => {
+      gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'power3.out' });
+    });
+  });
+}
+
+// ---------- تموّج اللمس + اهتزاز عند الأزرار الرئيسية ----------
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-ripple]');
+  if (!el || reduced) return;
+  const r = el.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.left = `${e.clientX - r.left}px`;
+  ripple.style.top = `${e.clientY - r.top}px`;
+  el.appendChild(ripple);
+  window.setTimeout(() => ripple.remove(), 650);
+  if (el.closest('.btn, .to-top, .work-link') && 'vibrate' in navigator) {
+    navigator.vibrate(10);
+  }
+});
+
+// ---------- الماركي المزدوج: سرعة واتجاه حسب سرعة التمرير ----------
+(function initMarquee() {
+  if (reduced) return;
+  const t1 = document.querySelector('#marqueeTrack1');
+  const t2 = document.querySelector('#marqueeTrack2');
+  const section = document.querySelector('#tools');
+  if (!t1 || !t2 || !section) return;
+
+  let o1 = 0;
+  let o2 = 0;
+  let vel = 0; // سرعة تمرير مُنعّمة (px/s)
+  let skew = 0;
+  let running = false;
+  let gw1 = 0;
+  let gw2 = 0;
+
+  // عرض نصف المسار يُقاس مرة ويُخزّن (لا قراءة layout كل إطار)
+  function measure() {
+    gw1 = t1.scrollWidth / 2 || 1;
+    gw2 = t2.scrollWidth / 2 || gw1;
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+
+  new IntersectionObserver((entries) => {
+    running = entries[0].isIntersecting;
+  }, { threshold: 0.05 }).observe(section);
+
+  // السرعة من مثيل Lenis إن وُجد، وإلا من دلتا scrollY
+  let lenisVel = null;
+  if (lenis) {
+    lenis.on('scroll', (e) => { lenisVel = e.velocity ?? null; });
+  }
+  let lastY = window.scrollY;
+
+  let lastT = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (lenisVel === null) {
+      const y = window.scrollY;
+      const inst = dt > 0 ? (y - lastY) / dt : 0;
+      lastY = y;
+      vel += (inst - vel) * 0.12;
+    } else {
+      // velocity الخاص بـLenis بوحدة px/frame تقريبًا عند 60fps — تحويل تقريبي للثانية
+      vel += (lenisVel * 60 - vel) * 0.12;
+    }
+
+    if (running && gw1 > 0) {
+      const boost = Math.min(Math.abs(vel) * 0.22, 340);
+      const sign = vel < -40 ? -1 : 1; // التمرير صعودًا يعكس الاتجاه
+      const speed = 55 + boost;
+      o1 -= speed * dt * sign;
+      o2 += speed * dt * sign;
+      while (o1 <= -gw1) o1 += gw1;
+      while (o1 > 0) o1 -= gw1;
+      while (o2 >= 0) o2 -= gw2;
+      while (o2 <= -gw2) o2 += gw2;
+      // انحناءة ضوئية خفيفة مع السرعة (أداة DESIGN §5.7)
+      const targetSkew = Math.max(-6, Math.min(6, -vel * 0.004));
+      skew += (targetSkew - skew) * 0.08;
+      t1.style.transform = `translate3d(${o1}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+      t2.style.transform = `translate3d(${o2}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ---------- نموذج التواصل → واتساب + طيران الطائرة (استثناء زمني #2) ----------
+(function initForm() {
+  const form = document.querySelector('#contactForm');
+  if (!form) return;
+  const fold = document.querySelector('#formFold');
+  const plane = document.querySelector('#formPlane');
+  const success = document.querySelector('#formSuccess');
+  const error = document.querySelector('#formError');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fields = {
+      name: document.querySelector('#cf-name'),
+      phone: document.querySelector('#cf-phone'),
+      type: document.querySelector('#cf-type'),
+      details: document.querySelector('#cf-details'),
+    };
+    let firstInvalid = null;
+    for (const el of Object.values(fields)) {
+      const invalid = !el.value.trim();
+      el.setAttribute('aria-invalid', String(invalid));
+      if (invalid && !firstInvalid) firstInvalid = el;
+    }
+    if (firstInvalid) {
+      error.hidden = false;
+      firstInvalid.focus();
+      return;
+    }
+    error.hidden = true;
+
+    const msg = `مرحبًا، أنا ${fields.name.value.trim()}.\nرقم واتساب: ${fields.phone.value.trim()}\nنوع المشروع: ${fields.type.value.trim()}\nتفاصيل المشروع: ${fields.details.value.trim()}`;
+    // مع الرقم النائب لا نفتح محادثة حقيقية — الطيران والنجاح يعملان، الفتح بعد الاستبدال
+    if (!waIsPlaceholder) window.open(waLink(msg), '_blank', 'noopener');
+
+    if (reduced) {
+      success.hidden = false;
+      return;
+    }
+
+    const tl = gsap.timeline();
+    tl.to(fold, {
+      scaleY: 0.08,
+      opacity: 0,
+      transformOrigin: '50% 100%',
+      duration: 0.5,
+      ease: 'power2.in',
+    })
+      .fromTo(plane,
+        { opacity: 0, x: 0, y: 0, scale: 0.4, rotation: 0 },
+        { opacity: 1, scale: 1, duration: 0.2, ease: 'power2.out' },
+        '-=0.1',
+      )
+      .to(plane, {
+        motionPath: {
+          path: [
+            { x: 0, y: 0 },
+            { x: -90, y: -70 },
+            { x: () => -window.innerWidth * 0.42, y: () => -window.innerHeight * 0.42 },
+          ],
+          autoRotate: false,
+        },
+        rotation: -24,
+        opacity: 0,
+        duration: 1.1,
+        ease: 'power2.in',
+      })
+      .add(() => {
+        success.hidden = false;
+      });
+  });
+})();
+
+// ---------- ارجع للأعلى: إعادة لفّ القصة كلها ----------
+document.querySelector('#toTop')?.addEventListener('click', () => {
+  if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+  else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+});
+
+// ---------- تحديث القياسات بعد الخطوط والصور ----------
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
+window.addEventListener('load', () => ScrollTrigger.refresh());
