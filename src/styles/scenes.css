@@ -12,7 +12,8 @@
 .hero-zoom {
   position: absolute;
   inset: 0;
-  transform-origin: 36% 85%;
+  /* مركز الزووم = مركز الدفتر بعد نقله يمينًا تحت البراد والكوباية */
+  transform-origin: 51% 82%;
 }
 
 /* will-change فقط أثناء نشاط المشهد المثبت (choreo §12) */
@@ -97,8 +98,9 @@
 
 .hero-notebook {
   position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 68%;
+  /* منقول يمينًا ليستقر تحت البراد والكوباية (ملاحظة مالك v4) */
+  inset-inline-start: 37%;
+  inset-block-start: 63%;
   inline-size: 25%;
   transform: rotate(-4deg);
 }
@@ -118,8 +120,8 @@
 
 .hero-pencil {
   position: absolute;
-  inset-inline-start: 44%;
-  inset-block-start: 89%;
+  inset-inline-start: 33%;
+  inset-block-start: 84%;
   inline-size: 22%;
   transform: rotate(16deg);
   filter: drop-shadow(0 10px 10px rgb(18 18 18 / 0.18));
@@ -127,10 +129,10 @@
 
 .hero-phone {
   position: absolute;
-  /* مسنود على ركن الدفتر كصور سطح مكتب حقيقية — لا جسم عائم وحيد */
-  inset-inline-start: 45%;
-  inset-block-start: 55%;
-  inline-size: 7%;
+  /* مسنود على ركن الدفتر المنقول يمينًا — لا يغطي سطر الاسم في النص */
+  inset-inline-start: 33.5%;
+  inset-block-start: 56%;
+  inline-size: 6.2%;
   transform: rotate(-14deg);
   z-index: 3;
 }
@@ -240,9 +242,9 @@
 @media (max-width: 1023px) {
   .pour-scene { inline-size: 56%; }
   .hero-copy { inline-size: 52%; inset-block-start: 10%; }
-  .hero-notebook { inline-size: 34%; inset-inline-start: 48%; inset-block-start: 57%; }
-  .hero-pencil { inline-size: 28%; inset-inline-start: 42%; }
-  .hero-phone { inline-size: 9%; inset-inline-start: 42%; inset-block-start: 49%; }
+  .hero-notebook { inline-size: 34%; inset-inline-start: 38%; inset-block-start: 60%; }
+  .hero-pencil { inline-size: 28%; inset-inline-start: 32%; }
+  .hero-phone { inline-size: 7.5%; inset-inline-start: 34%; inset-block-start: 52%; }
 }
 
 /* جوّال: إعادة تركيب عمودية لا تصغير (Choreographer §11) */
@@ -267,14 +269,14 @@
   }
 
   .hero-notebook {
-    inset-inline-start: 15%;
-    inset-block-start: 73%;
+    inset-inline-start: 8%;
+    inset-block-start: 74%;
     inline-size: 70%;
   }
 
   .hero-pencil {
-    inset-inline-start: 27%;
-    inset-block-start: 90%;
+    inset-inline-start: 18%;
+    inset-block-start: 89%;
     inline-size: 46%;
   }
 
@@ -463,16 +465,35 @@
 }
 
 @media (max-width: 767px) {
-  .scene-sketch { block-size: auto; min-block-size: 100svh; padding-block: var(--space-8); }
+  .scene-sketch { block-size: auto; min-block-size: 100svh; padding-block: var(--space-6); }
   .sketch-side { padding-inline: var(--edge); }
   .sketch-stage {
     grid-template-columns: 1fr;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
-  .stage-words { block-size: 132px; margin-block-start: var(--space-4); }
+  .stage-words { block-size: 84px; margin-block-start: var(--space-2); }
+  .stage-word strong { font-size: 1.35rem; margin-block-end: 2px; }
+  .stage-word span { font-size: 0.95rem; line-height: 1.6; }
+  .sketch-title { font-size: 1.75rem; }
   .sketch-side-note { display: none; }
-  .laptop-reveal { inline-size: 80%; inset-block-end: 2%; }
+  .sketch-page { inline-size: 88%; }
+  /* اللابتوب داخل التدفق على الجوال (لا مطلقًا مقصوصًا أسفل الصفحة)
+     ونص موقعه مقروء بحجم كامل داخل شاشته */
+  .laptop-reveal {
+    position: relative;
+    inset: auto;
+    transform: none;
+    inline-size: 68%;
+    margin: -8px auto 0;
+  }
+}
+
+/* شاشات قصيرة جدًا: ضغط إضافي حتى لا يُقصّ اللابتوب */
+@media (max-width: 767px) and (max-height: 700px) {
+  .sketch-page { inline-size: 74%; }
+  .laptop-reveal { inline-size: 62%; }
+  .stage-words { block-size: 72px; }
 }
 
 /* ---------- مسار الطائرة الورقية ---------- */

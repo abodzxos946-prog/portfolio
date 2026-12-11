@@ -449,7 +449,6 @@ document.querySelector('#toTop')?.addEventListener('click', () => {
       current = el;
     }
     if (!current) return;
-    document.documentElement.style.setProperty('--cursor-accent', current.dataset.accent);
     if (numEl) numEl.textContent = current.dataset.chapter;
     if (nameEl) nameEl.textContent = current.dataset.chapterName;
   }

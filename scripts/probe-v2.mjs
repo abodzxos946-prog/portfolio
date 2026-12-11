@@ -35,6 +35,7 @@ async function shotsFor(width, height, mobile, tag) {
   await go('steam-return', offs.hero + offs.vh * 1.2);
   await go('notebook-roll', offs.hero + offs.vh * 1.78);
   await go('sketch-draw', offs.sketch + offs.vh * 0.32);
+  await go('sketch-end', offs.sketch + offs.vh * 1.38);
   await go('plane-mid', offs.plane + offs.vh * 1.0);
   await go('plane-end', offs.plane + offs.vh * 1.9);
   await go('contact-early', offs.contact + offs.vh * 0.25);
