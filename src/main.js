@@ -102,7 +102,16 @@ applyConfig();
 // (جرّبنا رفع scrub أيضًا فرفضه QA: المشاهد ظلت تتحرك بعد وقوف السكرول — أبقيناه أصليًا.)
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ duration: 2.4, smoothWheel: true, wheelMultiplier: 0.35, touchMultiplier: 0.35 });
+  // v16 (قرار مالك): إبطاء إضافي 60% على الجوال فقط — اللمس الطبيعي كان يتجاهل touchMultiplier،
+  // فـsyncTouch يُفعَّل للشاشات اللمسية/الجوال بمضاعف 0.4 (قياس قبل: سحبة 420px =‏ 405px سكرول)
+  const mobileScroll = matchMedia('(pointer: coarse), (max-width: 1023px)').matches;
+  lenis = new Lenis({
+    duration: 2.4,
+    smoothWheel: true,
+    wheelMultiplier: 0.35,
+    touchMultiplier: mobileScroll ? 0.4 : 0.35,
+    syncTouch: mobileScroll,
+  });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
