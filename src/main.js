@@ -118,7 +118,10 @@ Promise.all([import('./scenes/hero.js'), import('./scenes/sketch.js')])
     sketchMod.initSketch(ctx);
     ScrollTrigger.refresh();
   })
-  .catch(() => { /* تبقى الأقسام بحالتها الافتراضية المقروءة */ });
+  .catch(() => {
+    // فشل الحزمة: اكشف الهيرو بحالته الافتراضية المقروءة بدل إخفائه للأبد
+    document.querySelector('#hero')?.classList.remove('is-pending');
+  });
 
 let deferredStarted = false;
 function initDeferredScenes() {
@@ -309,76 +312,7 @@ document.addEventListener('pointerdown', (e) => {
   }
 });
 
-// ---------- الماركي المزدوج: سرعة واتجاه حسب سرعة التمرير ----------
-(function initMarquee() {
-  if (reduced) return;
-  const t1 = document.querySelector('#marqueeTrack1');
-  const t2 = document.querySelector('#marqueeTrack2');
-  const section = document.querySelector('#tools');
-  if (!t1 || !t2 || !section) return;
-
-  let o1 = 0;
-  let o2 = 0;
-  let vel = 0; // سرعة تمرير مُنعّمة (px/s)
-  let skew = 0;
-  let running = false;
-  let gw1 = 0;
-  let gw2 = 0;
-
-  // عرض نصف المسار يُقاس مرة ويُخزّن (لا قراءة layout كل إطار)
-  function measure() {
-    gw1 = t1.scrollWidth / 2 || 1;
-    gw2 = t2.scrollWidth / 2 || gw1;
-  }
-  measure();
-  window.addEventListener('resize', measure);
-  document.fonts?.ready.then(measure);
-
-  new IntersectionObserver((entries) => {
-    running = entries[0].isIntersecting;
-  }, { threshold: 0.05 }).observe(section);
-
-  // السرعة من مثيل Lenis إن وُجد، وإلا من دلتا scrollY
-  let lenisVel = null;
-  if (lenis) {
-    lenis.on('scroll', (e) => { lenisVel = e.velocity ?? null; });
-  }
-  let lastY = window.scrollY;
-
-  let lastT = performance.now();
-  function frame(now) {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-    if (lenisVel === null) {
-      const y = window.scrollY;
-      const inst = dt > 0 ? (y - lastY) / dt : 0;
-      lastY = y;
-      vel += (inst - vel) * 0.12;
-    } else {
-      // velocity الخاص بـLenis بوحدة px/frame تقريبًا عند 60fps — تحويل تقريبي للثانية
-      vel += (lenisVel * 60 - vel) * 0.12;
-    }
-
-    if (running && gw1 > 0) {
-      const boost = Math.min(Math.abs(vel) * 0.22, 340);
-      const sign = vel < -40 ? -1 : 1; // التمرير صعودًا يعكس الاتجاه
-      const speed = 55 + boost;
-      o1 -= speed * dt * sign;
-      o2 += speed * dt * sign;
-      while (o1 <= -gw1) o1 += gw1;
-      while (o1 > 0) o1 -= gw1;
-      while (o2 >= 0) o2 -= gw2;
-      while (o2 <= -gw2) o2 += gw2;
-      // انحناءة ضوئية خفيفة مع السرعة (أداة DESIGN §5.7)
-      const targetSkew = Math.max(-6, Math.min(6, -vel * 0.004));
-      skew += (targetSkew - skew) * 0.08;
-      t1.style.transform = `translate3d(${o1}px,0,0) skewX(${skew.toFixed(2)}deg)`;
-      t2.style.transform = `translate3d(${o2}px,0,0) skewX(${skew.toFixed(2)}deg)`;
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
+// الماركي يتحرك الآن بـCSS فقط (v15) — أُزيل محرك السرعة القديم من هنا عمدًا حتى لا يتصارع مع الأنيميشن.
 
 // ---------- نموذج التواصل → واتساب + طيران الطائرة (استثناء زمني #2) ----------
 (function initForm() {

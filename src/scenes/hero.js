@@ -41,6 +41,10 @@ export function initHero(ctx) {
   const LIQ_FULL_Y = 230; // امتلاء 80% من مقصّ الزجاج (≈206–329)
   const LIQ_BASE_Y = 328;
 
+  // v15: كشف الهيرو الآن — الحالات الابتدائية تُضبط في نفس المهمة قبل أي رسم تالٍ
+  // (رفع is-pending يمنع فلاش «الكوباية مصبوبة» على الاتصالات البطيئة قبل وصول هذه الحزمة)
+  scope.classList.remove('is-pending');
+
   if (reduced) {
     // الحالة النهائية الثابتة: شاي مملوء + بخار ساكن + دفتر مفتوح + عنوان ظاهر
     gsap.set(tilt, { rotation: 0, transformOrigin: '97% 4%' });

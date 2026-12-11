@@ -3,6 +3,11 @@
    ============================================================ */
 
 /* ---------- الهيرو ---------- */
+/* v15: الهيرو مخفي حتى تهيئة hero.js للحالات الابتدائية — يمنع فلاش الحالة النهائية
+   (كوباية ممتلئة/دفتر مفتوح) على الاتصالات البطيئة. يُرفع في hero.js أو شبكة الأمان. */
+.scene-hero.is-pending .hero-zoom,
+.scene-hero.is-pending .hero-copy { visibility: hidden; }
+
 .scene-hero {
   position: relative;
   block-size: 100svh;

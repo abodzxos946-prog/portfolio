@@ -165,8 +165,20 @@
 .marquee-track {
   display: flex;
   inline-size: max-content;
-  /* استثناء موثق: حلقة تعمل باستمرار أثناء الظهور (IO-gated) — choreo §12 */
+  /* v15 (قرار مالك): حركة تلقائية لا نهائية بلا سكرول — يدخل من اليمين ويخرج لليسار
+     ثم يعيد الكرة (مجموعتان متطابقتان، إزاحة ‏-50% = حلقة سلسة) — choreo §12 */
+  animation: marquee-auto 34s linear infinite;
   will-change: transform;
+}
+
+@keyframes marquee-auto {
+  to { transform: translateX(-50%); }
+}
+
+.marquee--rev .marquee-track { animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
 }
 
 .marquee-group {

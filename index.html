@@ -32,6 +32,7 @@
     .plane-svg{display:none!important}
     .stage-words{height:auto}.stage-word{position:static;margin-bottom:14px}
     .laptop-reveal{clip-path:none!important}
+    #hero.is-pending .hero-zoom,#hero.is-pending .hero-copy{visibility:visible!important}
     .scene-services{height:auto!important}.services-stage{position:static;height:auto;overflow:visible}
     .notes-pile{display:flex;flex-direction:column;gap:18px;padding:24px var(--edge) 40px}
     .note{position:static!important;transform:none!important;margin-inline:auto}
@@ -99,11 +100,11 @@
     </div>
   </div>
   <!-- شبكة أمان: إن فشل تحميل GSAP/الوحدة يبقى اللودر أبديًا — إزالة احتياطية بعد 2.5s -->
-  <script>setTimeout(function(){var l=document.getElementById('loader');if(l)l.remove();document.querySelectorAll('[inert]').forEach(function(e){e.removeAttribute('inert');});},2500);</script>
+  <script>setTimeout(function(){var l=document.getElementById('loader');if(l)l.remove();document.querySelectorAll('[inert]').forEach(function(e){e.removeAttribute('inert');});document.querySelectorAll('.is-pending').forEach(function(e){e.classList.remove('is-pending');});},2500);</script>
 
   <main id="main">
     <!-- ٢) الهيرو: مكتب من الأعلى — صبّ الشاي ثم زووم نحو الدفتر -->
-    <section class="scene scene-hero" id="hero" data-accent="#EE3524" data-chapter="٠١" data-chapter-name="المقدمة" aria-label="المقدمة — مكتبي">
+    <section class="scene scene-hero is-pending" id="hero" data-accent="#EE3524" data-chapter="٠١" data-chapter-name="المقدمة" aria-label="المقدمة — مكتبي">
       <div class="hero-zoom" id="heroZoom">
         <div class="desk-edge" aria-hidden="true"></div>
         <svg class="hero-leaf leaf-a" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><path d="M14,102 C36,68 64,36 106,12" fill="none" stroke="#8A7276" stroke-width="3" stroke-linecap="round"></path><path d="M34,74 q-18,-2 -26,-18 q16,-1 26,18Z" fill="#C4AFB2"></path><path d="M50,56 q-16,-8 -20,-24 q16,3 20,24Z" fill="#C98A84"></path><path d="M68,38 q-12,-12 -12,-28 q14,7 12,28Z" fill="#C4AFB2"></path><path d="M86,24 q-6,-16 -1,-28 q10,11 1,28Z" fill="#C98A84"></path></svg>
