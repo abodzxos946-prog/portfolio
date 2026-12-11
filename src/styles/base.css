@@ -554,6 +554,72 @@ textarea {
 .stroke-paper { stroke: var(--paper-50); }
 .stroke-graphite-light { stroke: var(--graphite-200); }
 
+/* ============================================================
+   نسخة الجوال الاستاتيكية (.is-static — تُضاف بـJS على الشاشات ≤767px):
+   كل مشهد بحالته النهائية الثابتة بلا JS مشاهد ولا pins — سكرول طبيعي خفيف.
+   ============================================================ */
+
+.is-static .fill-block,
+.is-static .ink-line,
+.is-static .real-text { opacity: 1 !important; }
+
+.is-static .laptop-reveal { clip-path: none !important; transform: none !important; }
+
+.is-static .stage-words { block-size: auto; }
+.is-static .stage-word { position: relative; opacity: 1 !important; margin-block-end: 12px; }
+
+.is-static .hero-underline { transform: none !important; }
+.is-static .nb-open { opacity: 1 !important; transform: none !important; }
+.is-static .nb-closed,
+.is-static .nb-strap { display: none !important; }
+.is-static .pencil-sketch { display: none !important; }
+
+.is-static .glass-liquid-rect { height: 98px !important; y: 230px !important; }
+.is-static #contact .glass-liquid-rect { height: 98px !important; y: 274px !important; }
+.is-static .glass-surface { opacity: 1 !important; cy: 230px !important; rx: 46px !important; }
+.is-static #contact .glass-surface { cy: 274px !important; }
+.is-static .steam-path { opacity: 0.7 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+.is-static .steam-under { opacity: 0.22 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+.is-static .coffee-ring { opacity: 0.18 !important; }
+
+.is-static .phone-screen-g { opacity: 1 !important; transform: none !important; }
+.is-static .phone-back-g { display: none !important; }
+.is-static .phone-bubble { opacity: 1 !important; transform: none !important; }
+.is-static .typing-dot { opacity: 1 !important; }
+.is-static .glass-lemon { opacity: 1 !important; transform: none !important; }
+
+.is-static .plane-step { opacity: 1 !important; }
+.is-static .paper-plane {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(50px, 478px) rotate(180deg);
+}
+.is-static .plane-svg--mobile .paper-plane {
+  transform: translate(12px, 644px) rotate(180deg);
+}
+
+/* الخدمات: ملاحظات متدفقة مقروءة بدل الكومة المطلقة */
+.is-static .scene-services { block-size: auto; }
+.is-static .services-stage { position: static; height: auto; overflow: visible; }
+.is-static .notes-pile {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 var(--edge) var(--space-8);
+  margin-block-start: 0;
+}
+.is-static .note {
+  position: relative;
+  inset: auto;
+  transform: none !important;
+  margin-inline: auto;
+}
+.is-static .note-ground { opacity: 1 !important; }
+
+.is-static .scene-plane { block-size: auto; min-block-size: 100svh; }
+.is-static .work-panel { block-size: auto; min-block-size: 100svh; padding-block: var(--space-8); }
+.is-static .scene-sketch { padding-block: var(--space-6); }
+
 /* حركة مخفّضة: لا انتقالات زمنية، والحالات النهائية تُفرض في scenes عبر .is-reduced */
 @media (prefers-reduced-motion: reduce) {
   *,

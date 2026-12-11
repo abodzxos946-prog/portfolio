@@ -11,14 +11,17 @@ import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import Lenis from 'lenis';
 import { CONFIG } from './content.js';
-import { initHero } from './scenes/hero.js';
-import { initSketch } from './scenes/sketch.js';
-// ملحوظة أداء: مشاهد ما تحت الطية (أعمال/خدمات/طائرة/تواصل) تُحمّل كسيسات منفصلة
-// وتُهيّأ بعد اللودر/في الخمول — حتى لا تتنافس تهيئة الـpins مع أول رسم (LCP/TBT).
+// ملحوظة أداء: كل المشاهد تُحمّل كحزم منفصلة (dynamic import) وتُهيّأ بعد اللودر/في الخمول
+// — حتى لا تتنافس تهيئة الـpins مع أول رسم (LCP/TBT)، وتُوفَّر كاملة على الجوال الاستاتيكي.
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// نسخة الجوال الاستاتيكية الخفيفة (طلب مالك v8): بلا لينيس ولا pins ولا مشاهد —
+// الحالات النهائية تُعرض عبر CSS ‏(.is-static) وسكرول طبيعي، والديسكتوب يبقى بالتجربة الكاملة.
+const isMobileStatic = window.matchMedia('(max-width: 767px)').matches;
+const effectiveReduced = reduced || isMobileStatic;
+if (isMobileStatic) document.documentElement.classList.add('is-static');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const mm = gsap.matchMedia();
 
@@ -85,23 +88,31 @@ applyConfig();
 
 // ---------- Lenis + ScrollTrigger (تكامل قياسي) ----------
 let lenis = null;
-if (!reduced) {
+if (!effectiveReduced) {
   lenis = new Lenis({ duration: 1.15, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 }
 
-const ctx = { gsap, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, reduced, mm, lenis };
+const ctx = { gsap, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, reduced: effectiveReduced, mm, lenis };
 
 // ---------- مشاهد التمرير ----------
-// الهيرو والسكتش (أول شاشتين) فورًا؛ الباقي مؤجّلًا (انظر ملحوظة الأداء بالأعلى)
-initHero(ctx);
-initSketch(ctx);
+// الهيرو والسكتش فورًا (حزمة منفصلة تُحمّل بالتوازي مع اللودر)؛ الباقي في الخمول.
+// على الجوال الاستاتيكي لا تُحمّل أي حزمة مشاهد (توفير تنزيل وتحليل كامل).
+if (!isMobileStatic) {
+  Promise.all([import('./scenes/hero.js'), import('./scenes/sketch.js')])
+    .then(([heroMod, sketchMod]) => {
+      heroMod.initHero(ctx);
+      sketchMod.initSketch(ctx);
+      ScrollTrigger.refresh();
+    })
+    .catch(() => { /* تبقى الأقسام بحالتها الافتراضية المقروءة */ });
+}
 
 let deferredStarted = false;
 function initDeferredScenes() {
-  if (deferredStarted) return;
+  if (deferredStarted || isMobileStatic) return;
   deferredStarted = true;
   Promise.all([
     import('./scenes/work.js'),
@@ -132,7 +143,7 @@ function initLoader() {
   } catch {
     seen = false; // sessionStorage محجوب: شغّل اللودر طبيعيًا
   }
-  if (reduced || seen) {
+  if (effectiveReduced || seen) {
     loader.remove();
     ScrollTrigger.refresh();
     return;
@@ -281,7 +292,7 @@ document.addEventListener('pointerdown', (e) => {
 
 // ---------- الماركي المزدوج: سرعة واتجاه حسب سرعة التمرير ----------
 (function initMarquee() {
-  if (reduced) return;
+  if (effectiveReduced) return; // الجوال الاستاتيكي: صفوف ساكنة بلا حلقة rAF
   const t1 = document.querySelector('#marqueeTrack1');
   const t2 = document.querySelector('#marqueeTrack2');
   const section = document.querySelector('#tools');
