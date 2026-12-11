@@ -17,6 +17,11 @@ import { CONFIG } from './content.js';
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// v14: دفاع ثانٍ بعد سكربت الهيدر — الموقع يفتح على الهيرو دائمًا (بلا استرجاع موضع سابق)
+try {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+} catch { /* بيئات مقيدة */ }
 // الجوال يأخذ نفس التجربة المتحركة المعاد تركيبها (قرار مالك v9: الاستاتيك أُلغي — الحركة مع السكرول أساسية)
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const mm = gsap.matchMedia();
@@ -93,11 +98,11 @@ applyConfig();
 
 // ---------- Lenis + ScrollTrigger (تكامل قياسي) ----------
 // v13 (قرار مالك): السكرول كان سريعًا جدًا — قياس قبل التعديل: 3360px في ~2.5s (ذروة ~1750px/s).
-// الإبطاء ~50%+: duration 1.15→2.0 ومضاعفا العجلة/اللمس 0.55.
+// الإبطاء: duration 1.15→2.4 ومضاعفا العجلة/اللمس 0.35 (المالك: لسه سريع، أبطأ كمان).
 // (جرّبنا رفع scrub أيضًا فرفضه QA: المشاهد ظلت تتحرك بعد وقوف السكرول — أبقيناه أصليًا.)
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ duration: 2.0, smoothWheel: true, wheelMultiplier: 0.55, touchMultiplier: 0.55 });
+  lenis = new Lenis({ duration: 2.4, smoothWheel: true, wheelMultiplier: 0.35, touchMultiplier: 0.35 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

@@ -14,6 +14,14 @@
   <!-- خطوط مستضافة ذاتيًا (src/fonts) — preload للوزنين الحرجين لأول رسم -->
   <link rel="preload" href="/src/fonts/alexandria-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/src/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // البداية دائمًا من الهيرو (قرار مالك v14): إلغاء استرجاع المتصفح لموضع السكرول السابق
+    // عند إعادة فتح الرابط، مع احترام الروابط العميقة (#قسم) إن وُجدت.
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!location.hash) window.scrollTo(0, 0);
+    } catch (e) { /* بيئات مقيدة */ }
+  </script>
   <noscript><style>
     #loader{display:none}
     .fill-block,.ink-line,.real-text,.nb-open,.phone-screen-g,.bubble,.stage-word{opacity:1!important}
