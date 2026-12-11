@@ -346,20 +346,17 @@
 }
 
 @media (max-width: 1023px) {
-  /* عمود واحد: المشهد شريط ثابت أعلى الشاشة يرافق السكرول (الكوباية والموبايل يبقون ظاهرين حتى يكتمل الصبّ) */
-  .contact-grid { display: flex; flex-direction: column; gap: var(--space-6); }
+  /* v10 أُلغي على الجوال (قرار مالك بعد فيديو 7): الشريط الثابت كان يخفي الكلام والفورم تحته أثناء السكرول.
+     رجعنا لتخطيط ما قبل v10 حرفيًا: مشهد عادي غير ثابت فوق النص — وsticky الديسكتوب فقط يبقى كما هو (مظبوط على الكمبيوتر). */
+  .contact-grid { grid-template-columns: 1fr; gap: var(--space-6); }
   .contact-scene {
     order: -1;
-    position: sticky;
-    top: 58px;
-    z-index: 6;
-    padding-block: 10px;
+    position: static;
+    top: auto;
+    padding-block: var(--space-3);
     margin-block-end: var(--space-2);
-    background: var(--tea-50);
-    border-block-end: 1.5px dashed var(--line-subtle);
   }
-  .contact-pour { max-inline-size: 300px; margin-inline: auto; }
-  .contact-copy { inline-size: 100%; }
+  .contact-pour { max-inline-size: 520px; margin-inline: auto; }
 }
 
 /* ---------- الفوتر ---------- */
