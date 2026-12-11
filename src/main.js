@@ -92,9 +92,12 @@ function applyConfig() {
 applyConfig();
 
 // ---------- Lenis + ScrollTrigger (تكامل قياسي) ----------
+// v13 (قرار مالك): السكرول كان سريعًا جدًا — قياس قبل التعديل: 3360px في ~2.5s (ذروة ~1750px/s).
+// الإبطاء ~50%+: duration 1.15→2.0 ومضاعفا العجلة/اللمس 0.55.
+// (جرّبنا رفع scrub أيضًا فرفضه QA: المشاهد ظلت تتحرك بعد وقوف السكرول — أبقيناه أصليًا.)
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  lenis = new Lenis({ duration: 2.0, smoothWheel: true, wheelMultiplier: 0.55, touchMultiplier: 0.55 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
