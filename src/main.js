@@ -144,9 +144,10 @@ function initLoader() {
   const headerEl = document.querySelector('#siteHeader');
   if (mainEl) mainEl.inert = true;
   if (headerEl) headerEl.inert = true;
-  const path = loader.querySelector('#loaderNamePath');
-  const dots = loader.querySelector('#loaderDotsPath');
-  const pencil = loader.querySelector('.loader-pencil');
+  // الشعار يترسم خطوة خطوة ثم يمتلئ شايًا أحمر (بديل الخربشة الاسمية — طلب مالك)
+  const drawPaths = loader.querySelectorAll('.lg-draw');
+  const fadeDots = loader.querySelectorAll('.lg-fade');
+  const teaLevel = loader.querySelector('.lg-tea-level');
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     onComplete: () => {
@@ -157,26 +158,20 @@ function initLoader() {
       ScrollTrigger.refresh();
     },
   });
-  tl.fromTo(path, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.55 }, 0);
-  tl.to(pencil, {
-    motionPath: {
-      path: '#loaderNamePath',
-      align: '#loaderNamePath',
-      alignOrigin: [0.011, 0.5],
-      autoRotate: '+=180',
-      start: 0,
-      end: 1,
-    },
-    duration: 0.55,
-  }, 0);
-  // نقاط الحروف تُرسم أخيرًا (لو رُسمت مع الضربة لظهرت قبل حروفها)
-  if (dots) tl.fromTo(dots, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.16 }, 0.48);
-  tl.to(pencil, { y: -28, opacity: 0, duration: 0.12 }, 0.57);
-  tl.to(loader, { yPercent: -100, duration: 0.42, ease: 'power4.inOut' }, 0.66);
+  drawPaths.forEach((p, i) => {
+    tl.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.22 }, i * 0.09);
+  });
+  tl.fromTo(fadeDots, { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.06 }, 0.5);
+  if (teaLevel) {
+    tl.fromTo(teaLevel,
+      { attr: { y: 48, height: 0 } },
+      { attr: { y: 32, height: 16 }, duration: 0.45, ease: 'power1.inOut' }, 0.35);
+  }
+  tl.to(loader, { yPercent: -100, duration: 0.42, ease: 'power4.inOut' }, 0.95);
   // مفتاح التخطي يُكتب عند بدء الانزلاق (لا عند القراءة) حتى لا يُحذف عرضٌ لم يكتمل
   tl.call(() => {
     try { window.sessionStorage.setItem('portfolio-loader-seen', '1'); } catch { /* تجاهل */ }
-  }, null, 0.66);
+  }, null, 0.95);
 }
 initLoader();
 

@@ -328,11 +328,13 @@ textarea {
 }
 
 .loader-stage {
-  inline-size: min(560px, 84vw);
+  display: grid;
+  place-items: center;
+  gap: var(--space-4);
 }
 
-.loader-name {
-  inline-size: 100%;
+.loader-logo {
+  inline-size: 168px;
   block-size: auto;
   overflow: visible;
 }

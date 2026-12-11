@@ -122,7 +122,8 @@
   position: absolute;
   inset-inline-start: 24%;
   inset-block-start: 84%;
-  inline-size: 22%;
+  /* تناسب: القلم أصغر من عرض الدفتر بوضوح (مبدأ التناسب من ملف المبادئ) */
+  inline-size: 17%;
   transform: rotate(16deg);
   filter: drop-shadow(0 10px 10px rgb(18 18 18 / 0.18));
 }
@@ -243,7 +244,7 @@
   .pour-scene { inline-size: 56%; }
   .hero-copy { inline-size: 52%; inset-block-start: 10%; }
   .hero-notebook { inline-size: 34%; inset-inline-start: 29%; inset-block-start: 60%; }
-  .hero-pencil { inline-size: 28%; inset-inline-start: 23%; }
+  .hero-pencil { inline-size: 22%; inset-inline-start: 23%; }
   .hero-phone { inline-size: 7.5%; inset-inline-start: 25%; inset-block-start: 52%; }
 }
 
@@ -277,7 +278,7 @@
   .hero-pencil {
     inset-inline-start: 9%;
     inset-block-start: 89%;
-    inline-size: 46%;
+    inline-size: 38%;
   }
 
   .hero-phone { display: none; }
