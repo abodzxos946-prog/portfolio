@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[الاسم] — مصمم ومطوّر مواقع | من أول خط… لموقع شغّال</title>
   <meta name="description" content="بورتفوليو [الاسم]، مصمم ومطوّر مواقع. أصمم مواقع تشتغل وتبيع: صفحات هبوط ومواقع شركات وتطوير مواقع قائمة.">
-  <meta name="theme-color" content="#F4F0E8">
+  <meta name="theme-color" content="#F2F7F3">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:title" content="[الاسم] — مصمم ومطوّر مواقع">
   <meta property="og:description" content="من أول خط… لموقع شغّال. صفحات هبوط ومواقع شركات وتطوير مواقع.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23C8691C'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M26 6C13 6 6 13 6 26c13 0 20-7 20-20Z' fill='%2335D99E' stroke='%2312211B' stroke-width='2'/%3E%3C/svg%3E">
   <!-- خطوط مستضافة ذاتيًا (src/fonts) — preload للوزنين الحرجين لأول رسم -->
   <link rel="preload" href="/src/fonts/alexandria-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/src/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,8 @@
     .notes-pile{display:flex;flex-direction:column;gap:18px;padding:24px var(--edge) 40px}
     .note{position:static!important;transform:none!important;margin-inline:auto}
     .note-ground{opacity:1!important}
-    .glass-liquid-rect{height:90px!important;y:238px!important}
+    .glass-liquid-rect{height:98px!important;y:230px!important}
+    #contact .glass-liquid-rect{height:98px!important;y:274px!important}
   </style></noscript>
 </head>
 <body>
@@ -54,24 +55,29 @@
     </div>
   </header>
 
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label">افتح</span></div>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor-leaf">
+      <svg viewBox="0 0 40 40" focusable="false"><path d="M35 5C19 5 7 15 5 35c20-2 30-14 30-30Z" fill="#35D99E" stroke="#12211B" stroke-width="2" stroke-linejoin="round"></path><path d="M6 34C13 25 22 16 33 7" fill="none" stroke="#12211B" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </span>
+    <span class="cursor-label">افتح</span>
+  </div>
 
   <!-- ١) اللودر: الاسم يُرسم بقلم رصاص في ≤1.5s -->
   <div class="loader" id="loader" role="status" aria-label="جارٍ التحميل">
     <div class="loader-stage">
       <svg class="loader-name" viewBox="0 0 600 160" aria-hidden="true" focusable="false">
-        <line x1="20" y1="104" x2="580" y2="104" stroke="#C7C3BB" stroke-width="2"></line>
+        <line x1="20" y1="104" x2="580" y2="104" stroke="#C9DCD0" stroke-width="2"></line>
         <!-- اسم مؤقت: استبدل قيمة d فقط باسمك الحقيقي بنفس الاستراتيجية (docs/svg-scenes.md §1.9) -->
-        <path id="loaderNamePath" d="M548,74 C528,56 506,84 486,80 C466,76 470,58 450,68 C432,77 420,96 404,92 C388,88 392,66 374,72 C356,78 350,96 334,92 C318,88 322,64 304,72 C286,80 288,104 268,100 C248,96 252,70 232,78 C214,85 206,102 190,96 C174,90 180,66 162,74 C144,82 148,104 128,98 C108,92 112,68 94,76 C78,83 74,100 62,94" fill="none" stroke="#121212" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path id="loaderDotsPath" d="M492,52 l4,-8 l4,8 z M338,52 l4,-8 l4,8 z M150,44 l4,-8 l4,8 z M84,118 l4,7 l4,-7 z" fill="#121212" stroke="none"></path>
+        <path id="loaderNamePath" d="M548,74 C528,56 506,84 486,80 C466,76 470,58 450,68 C432,77 420,96 404,92 C388,88 392,66 374,72 C356,78 350,96 334,92 C318,88 322,64 304,72 C286,80 288,104 268,100 C248,96 252,70 232,78 C214,85 206,102 190,96 C174,90 180,66 162,74 C144,82 148,104 128,98 C108,92 112,68 94,76 C78,83 74,100 62,94" fill="none" stroke="#12211B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path id="loaderDotsPath" d="M492,52 l4,-8 l4,8 z M338,52 l4,-8 l4,8 z M150,44 l4,-8 l4,8 z M84,118 l4,7 l4,-7 z" fill="#12211B" stroke="none"></path>
         <g class="loader-pencil" aria-hidden="true">
           <g transform="translate(2 15) scale(0.62) translate(-2 -15)">
-            <polygon points="2,15 16,9 16,21" fill="#121212" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"></polygon>
-            <polygon points="16,7 54,3 54,27 16,23" fill="#E9E2D3" stroke="#121212" stroke-width="2" stroke-linejoin="round"></polygon>
-            <rect x="54" y="7" width="204" height="16" fill="#C8691C" stroke="#121212" stroke-width="2"></rect>
-            <line x1="62" y1="11" x2="250" y2="11" stroke="#FBF8F0" stroke-width="2" opacity="0.35"></line>
-            <rect x="258" y="7" width="18" height="16" fill="#C7C3BB" stroke="#121212" stroke-width="2"></rect>
-            <rect x="276" y="7" width="22" height="16" rx="7" fill="#D9A08F" stroke="#121212" stroke-width="2"></rect>
+            <polygon points="2,15 16,9 16,21" fill="#12211B" stroke="#12211B" stroke-width="1.5" stroke-linejoin="round"></polygon>
+            <polygon points="16,7 54,3 54,27 16,23" fill="#D9E8DD" stroke="#12211B" stroke-width="2" stroke-linejoin="round"></polygon>
+            <rect x="54" y="7" width="204" height="16" fill="#35D99E" stroke="#12211B" stroke-width="2"></rect>
+            <line x1="62" y1="11" x2="250" y2="11" stroke="#FFFFFF" stroke-width="2" opacity="0.35"></line>
+            <rect x="258" y="7" width="18" height="16" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></rect>
+            <rect x="276" y="7" width="22" height="16" rx="7" fill="#FFB59E" stroke="#12211B" stroke-width="2"></rect>
           </g>
         </g>
       </svg>
@@ -89,8 +95,8 @@
         <svg class="pour-scene" id="pourScene" viewBox="0 0 640 360" role="img" aria-label="إبريق شاي يصبّ الشاي في كوب" focusable="false">
           <defs>
             <linearGradient id="teaGradHero" x1="0" y1="0" x2="0" y2="1">
-              <stop class="tea-stop-a" offset="0" stop-color="#E9B877"></stop>
-              <stop class="tea-stop-b" offset="1" stop-color="#8F4710"></stop>
+              <stop class="tea-stop-a" offset="0" stop-color="#A7F3D0"></stop>
+              <stop class="tea-stop-b" offset="1" stop-color="#0B6B4A"></stop>
             </linearGradient>
             <clipPath id="glassClipHero">
               <path d="M415,206 C421,234 435,246 435,262 C435,284 427,300 430,314 C432,326 442,329 475,329 C508,329 518,326 520,314 C523,300 515,284 515,262 C515,246 529,234 535,206 Z"></path>
@@ -98,66 +104,81 @@
           </defs>
 
 
-          <ellipse cx="95" cy="294" rx="108" ry="12" fill="#121212" opacity="0.1"></ellipse>
-          <ellipse cx="475" cy="346" rx="92" ry="9" fill="#121212" opacity="0.1"></ellipse>
+          <ellipse cx="475" cy="346" rx="92" ry="9" fill="#12211B" opacity="0.1"></ellipse>
 
-          <!-- بخار الكوب (يُكشف في مرحلة 40–55%) -->
-          <g fill="none" stroke="#C7C3BB" stroke-width="4" stroke-linecap="round">
-            <path class="steam-path" d="M448,190 C438,170 458,154 448,134 C438,114 458,102 450,80"></path>
-            <path class="steam-path" d="M475,194 C463,170 487,152 475,128 C463,104 487,92 477,66"></path>
-            <path class="steam-path" d="M502,190 C492,170 512,154 502,134 C492,114 512,102 504,80"></path>
-          </g>
-
-          <!-- الإبريق: الدوران حول شفة الفوهة (190,128) -->
-          <g class="part-tilt">
-            <path d="M38,195 C8,200 4,240 34,252" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round"></path>
-            <path d="M42,208 C22,212 20,234 38,242" fill="none" stroke="#8F4710" stroke-width="2.5" stroke-linecap="round"></path>
-            <path d="M30,250 C20,205 40,170 78,158 C110,148 140,160 152,190 C162,215 158,245 142,262 C120,282 52,282 30,250 Z" fill="#FBF8F0" stroke="#121212" stroke-width="4" stroke-linejoin="round"></path>
-            <path d="M138,178 C158,160 172,142 186,126 C190,121 196,124 195,132 C193,150 180,172 158,190 Z" fill="#FBF8F0" stroke="#121212" stroke-width="4" stroke-linejoin="round"></path>
-            <path d="M62,176 C54,196 54,214 62,230" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.5" stroke-linecap="round"></path>
-            <path d="M36,232 C80,246 120,246 150,230" fill="none" stroke="#8F4710" stroke-width="4" stroke-linecap="round"></path>
-            <circle cx="70" cy="240" r="3" fill="#8F4710"></circle>
-            <circle cx="95" cy="243" r="3" fill="#8F4710"></circle>
-            <circle cx="120" cy="239" r="3" fill="#8F4710"></circle>
-            <g class="part-lid">
-              <path d="M72,160 C82,144 108,144 118,160 Z" fill="#8F4710" stroke="#121212" stroke-width="3" stroke-linejoin="round"></path>
-              <circle cx="95" cy="146" r="7" fill="#C8691C" stroke="#121212" stroke-width="3"></circle>
+          <!-- بخار الكوب: خيوط متحركة (dashoffset scrubbed) — طبقة عريضة شفافة + لبّ -->
+          <g fill="none" stroke-linecap="round">
+            <g stroke="#9DB4A7" stroke-width="7" opacity="0.22">
+              <path class="steam-under" pathLength="100" d="M448,190 C438,170 458,154 448,134 C438,114 458,102 450,80"></path>
+              <path class="steam-under" pathLength="100" d="M475,194 C463,170 487,152 475,128 C463,104 487,92 477,66"></path>
+              <path class="steam-under" pathLength="100" d="M502,190 C492,170 512,154 502,134 C492,114 512,102 504,80"></path>
+            </g>
+            <g stroke="#C9DCD0" stroke-width="3.5">
+              <path class="steam-path" pathLength="100" d="M448,190 C438,170 458,154 448,134 C438,114 458,102 450,80"></path>
+              <path class="steam-path" pathLength="100" d="M475,194 C463,170 487,152 475,128 C463,104 487,92 477,66"></path>
+              <path class="steam-path" pathLength="100" d="M502,190 C492,170 512,154 502,134 C492,114 512,102 504,80"></path>
             </g>
           </g>
 
-          <!-- تيار الصبّ -->
-          <path class="tea-stream" d="M192,130 C272,152 362,162 430,180 C455,187 468,196 475,208" fill="none" stroke="#E59A4E" stroke-width="5" stroke-linecap="round"></path>
-          <path class="tea-stream-core" d="M192,130 C272,152 362,162 430,180 C455,187 468,196 475,208" fill="none" stroke="#8F4710" stroke-width="2" stroke-linecap="round"></path>
+          <!-- مسار انتقال الإبريق من مكانه إلى فوق الكوب (خفي) -->
+          <path id="heroPourPath" d="M100,210 C190,178 270,196 340,232" fill="none" stroke="none" aria-hidden="true"></path>
+
+          <!-- الإبريق: مجموعة سفر (MotionPath) بداخلها مجموعة ميل تدور حول شفة الفوهة -->
+          <g class="teapot-travel">
+            <ellipse class="teapot-shadow" cx="95" cy="294" rx="108" ry="12" fill="#12211B" opacity="0.12"></ellipse>
+            <g class="part-tilt">
+            <path d="M38,195 C8,200 4,240 34,252" fill="none" stroke="#12211B" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M42,208 C22,212 20,234 38,242" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M30,250 C20,205 40,170 78,158 C110,148 140,160 152,190 C162,215 158,245 142,262 C120,282 52,282 30,250 Z" fill="#FFFFFF" stroke="#12211B" stroke-width="4" stroke-linejoin="round"></path>
+            <path d="M138,178 C158,160 172,142 186,126 C190,121 196,124 195,132 C193,150 180,172 158,190 Z" fill="#FFFFFF" stroke="#12211B" stroke-width="4" stroke-linejoin="round"></path>
+            <path d="M62,176 C54,196 54,214 62,230" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.5" stroke-linecap="round"></path>
+            <path d="M36,232 C80,246 120,246 150,230" fill="none" stroke="#0B6B4A" stroke-width="4" stroke-linecap="round"></path>
+            <circle cx="70" cy="240" r="3" fill="#0B6B4A"></circle>
+            <circle cx="95" cy="243" r="3" fill="#0B6B4A"></circle>
+            <circle cx="120" cy="239" r="3" fill="#0B6B4A"></circle>
+            <g class="part-lid">
+              <path d="M72,160 C82,144 108,144 118,160 Z" fill="#0B6B4A" stroke="#12211B" stroke-width="3" stroke-linejoin="round"></path>
+              <circle cx="95" cy="146" r="7" fill="#35D99E" stroke="#12211B" stroke-width="3"></circle>
+            </g>
+            </g>
+          </g>
+
+          <!-- تيار الصبّ: شريط مدبّب مملوء (أعرض عند الفوهة) + خط تدفق منقّط متحرك -->
+          <path class="tea-ribbon" d="M426,146 C440,162 448,178 453,191 C458,202 464,208 470,211 C477,213 482,211 480,205 C472,188 462,168 447,156 C438,149 430,147 426,146 Z" fill="#35D99E" opacity="0"></path>
+          <path class="tea-flow" d="M430,150 C448,175 462,195 475,212" pathLength="100" fill="none" stroke="#DFF9EC" stroke-width="2.5" stroke-dasharray="9 13" stroke-linecap="round" opacity="0"></path>
 
           <!-- الكوب الاستكان -->
           <g class="obj-glass">
-            <ellipse class="glass-saucer" cx="475" cy="340" rx="78" ry="10" fill="#D0CFCC" stroke="#A19F99" stroke-width="2"></ellipse>
+            <ellipse class="glass-saucer" cx="475" cy="340" rx="78" ry="10" fill="#C9DCD0" stroke="#9DB4A7" stroke-width="2"></ellipse>
             <g clip-path="url(#glassClipHero)">
               <rect class="glass-liquid-rect" x="430" y="328" width="90" height="0" fill="url(#teaGradHero)"></rect>
             </g>
-            <ellipse class="glass-surface" cx="475" cy="328" rx="30" ry="6" fill="#E9B877" opacity="0"></ellipse>
-            <path d="M409,200 C415,232 429,244 429,262 C429,282 420,296 423,314 C425,328 435,334 475,334 C515,334 525,328 527,314 C530,296 521,282 521,262 C521,244 535,232 541,200 Z" fill="#FBF8F0" fill-opacity="0.18" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></path>
-            <path d="M438,215 C443,245 449,260 449,285" fill="none" stroke="#FBF8F0" stroke-width="5" opacity="0.6" stroke-linecap="round"></path>
-            <path d="M413,222 C440,230 510,230 537,222" fill="none" stroke="#8F4710" stroke-width="3" stroke-linecap="round"></path>
-            <circle cx="445" cy="226" r="2" fill="#8F4710"></circle>
-            <circle cx="475" cy="228" r="2" fill="#8F4710"></circle>
-            <circle cx="505" cy="226" r="2" fill="#8F4710"></circle>
-            <ellipse class="tea-splash" cx="475" cy="212" rx="14" ry="4" fill="#E59A4E" opacity="0"></ellipse>
+            <ellipse class="glass-surface" cx="475" cy="328" rx="30" ry="6" fill="#A7F3D0" opacity="0"></ellipse>
+            <ellipse class="pour-ring" cx="475" cy="310" rx="6" ry="2" fill="none" stroke="#DFF9EC" stroke-width="2" opacity="0"></ellipse>
+            <ellipse class="pour-ring" cx="475" cy="270" rx="6" ry="2" fill="none" stroke="#DFF9EC" stroke-width="2" opacity="0"></ellipse>
+            <ellipse class="pour-ring" cx="475" cy="239" rx="6" ry="2" fill="none" stroke="#DFF9EC" stroke-width="2" opacity="0"></ellipse>
+            <path d="M409,200 C415,232 429,244 429,262 C429,282 420,296 423,314 C425,328 435,334 475,334 C515,334 525,328 527,314 C530,296 521,282 521,262 C521,244 535,232 541,200 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></path>
+            <path d="M438,215 C443,245 449,260 449,285" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.6" stroke-linecap="round"></path>
+            <path d="M413,222 C440,230 510,230 537,222" fill="none" stroke="#0B6B4A" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="445" cy="226" r="2" fill="#0B6B4A"></circle>
+            <circle cx="475" cy="228" r="2" fill="#0B6B4A"></circle>
+            <circle cx="505" cy="226" r="2" fill="#0B6B4A"></circle>
+            <ellipse class="tea-splash" cx="475" cy="212" rx="14" ry="4" fill="#7FE3B0" opacity="0"></ellipse>
           </g>
         </svg>
 
         <!-- دفتر Hero: مغلق ثم مفتوح (عمود أيمن — القياس المسطّح scaleX) -->
         <div class="hero-notebook" id="heroNotebook">
           <svg viewBox="0 0 460 330" role="img" aria-label="دفتر ملاحظات على المكتب" focusable="false">
-            <ellipse cx="230" cy="322" rx="205" ry="11" fill="#121212" opacity="0.12"></ellipse>
+            <ellipse cx="230" cy="322" rx="205" ry="11" fill="#12211B" opacity="0.12"></ellipse>
             <g class="nb-open">
-              <rect x="18" y="18" width="212" height="296" rx="6" fill="#FBF8F0" stroke="#121212" stroke-width="3"></rect>
-              <rect x="230" y="18" width="212" height="296" rx="6" fill="#FBF8F0" stroke="#121212" stroke-width="3"></rect>
-              <rect x="446" y="18" width="13" height="296" rx="6" fill="#2E2B26" stroke="#121212" stroke-width="3"></rect>
-              <line x1="230" y1="18" x2="230" y2="314" stroke="#8A8780" stroke-width="3"></line>
-              <line x1="246" y1="32" x2="246" y2="300" stroke="#C8691C" stroke-width="2.5"></line>
-              <line x1="214" y1="32" x2="214" y2="300" stroke="#C8691C" stroke-width="2.5"></line>
-              <g stroke="#D0CFCC" stroke-width="2">
+              <rect x="18" y="18" width="212" height="296" rx="6" fill="#FFFFFF" stroke="#12211B" stroke-width="3"></rect>
+              <rect x="230" y="18" width="212" height="296" rx="6" fill="#FFFFFF" stroke="#12211B" stroke-width="3"></rect>
+              <rect x="446" y="18" width="13" height="296" rx="6" fill="#1E332B" stroke="#12211B" stroke-width="3"></rect>
+              <line x1="230" y1="18" x2="230" y2="314" stroke="#6E8578" stroke-width="3"></line>
+              <line x1="246" y1="32" x2="246" y2="300" stroke="#35D99E" stroke-width="2.5"></line>
+              <line x1="214" y1="32" x2="214" y2="300" stroke="#35D99E" stroke-width="2.5"></line>
+              <g stroke="#C9DCD0" stroke-width="2">
                 <line x1="262" y1="96" x2="420" y2="96"></line>
                 <line x1="262" y1="140" x2="420" y2="140"></line>
                 <line x1="262" y1="184" x2="420" y2="184"></line>
@@ -166,52 +187,52 @@
                 <line x1="42" y1="184" x2="198" y2="184"></line>
                 <line x1="42" y1="228" x2="170" y2="228"></line>
               </g>
-              <path d="M262,64 C290,54 320,70 350,60 C380,52 405,66 428,58" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" opacity="0.85"></path>
-              <circle cx="54" cy="100" r="4" fill="#C8691C"></circle>
-              <circle cx="54" cy="140" r="4" fill="#C8691C"></circle>
-              <circle cx="54" cy="180" r="4" fill="#C8691C"></circle>
+              <path d="M262,64 C290,54 320,70 350,60 C380,52 405,66 428,58" fill="none" stroke="#12211B" stroke-width="3" stroke-linecap="round" opacity="0.85"></path>
+              <circle cx="54" cy="100" r="4" fill="#35D99E"></circle>
+              <circle cx="54" cy="140" r="4" fill="#35D99E"></circle>
+              <circle cx="54" cy="180" r="4" fill="#35D99E"></circle>
             </g>
             <g class="nb-closed">
-              <rect x="235" y="15" width="207" height="302" rx="8" fill="#2E2B26" stroke="#121212" stroke-width="3.5"></rect>
-              <g stroke="#EDE5D3" stroke-width="2">
+              <rect x="235" y="15" width="207" height="302" rx="8" fill="#1E332B" stroke="#12211B" stroke-width="3.5"></rect>
+              <g stroke="#DCEDE2" stroke-width="2">
                 <line x1="248" y1="304" x2="430" y2="304"></line>
                 <line x1="248" y1="310" x2="430" y2="310"></line>
                 <line x1="248" y1="316" x2="430" y2="316"></line>
               </g>
-              <rect class="nb-strap" x="398" y="15" width="14" height="302" fill="#C8691C"></rect>
-              <circle cx="260" cy="42" r="7" fill="#F0C48A"></circle>
+              <rect class="nb-strap" x="398" y="15" width="14" height="302" fill="#35D99E"></rect>
+              <circle cx="260" cy="42" r="7" fill="#B9F2D4"></circle>
             </g>
           </svg>
         </div>
 
         <svg class="hero-pencil" viewBox="0 0 300 30" aria-hidden="true" focusable="false">
-          <polygon points="2,15 16,9 16,21" fill="#121212" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"></polygon>
-          <polygon points="16,7 54,3 54,27 16,23" fill="#E9E2D3" stroke="#121212" stroke-width="2" stroke-linejoin="round"></polygon>
-          <rect x="54" y="7" width="204" height="16" fill="#C8691C" stroke="#121212" stroke-width="2"></rect>
-          <line x1="62" y1="11" x2="250" y2="11" stroke="#FBF8F0" stroke-width="2" opacity="0.35"></line>
-          <rect x="258" y="7" width="18" height="16" fill="#C7C3BB" stroke="#121212" stroke-width="2"></rect>
-          <line x1="264" y1="7" x2="264" y2="23" stroke="#121212" stroke-width="1.5"></line>
-          <line x1="270" y1="7" x2="270" y2="23" stroke="#121212" stroke-width="1.5"></line>
-          <rect x="276" y="7" width="22" height="16" rx="7" fill="#D9A08F" stroke="#121212" stroke-width="2"></rect>
+          <polygon points="2,15 16,9 16,21" fill="#12211B" stroke="#12211B" stroke-width="1.5" stroke-linejoin="round"></polygon>
+          <polygon points="16,7 54,3 54,27 16,23" fill="#D9E8DD" stroke="#12211B" stroke-width="2" stroke-linejoin="round"></polygon>
+          <rect x="54" y="7" width="204" height="16" fill="#35D99E" stroke="#12211B" stroke-width="2"></rect>
+          <line x1="62" y1="11" x2="250" y2="11" stroke="#FFFFFF" stroke-width="2" opacity="0.35"></line>
+          <rect x="258" y="7" width="18" height="16" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></rect>
+          <line x1="264" y1="7" x2="264" y2="23" stroke="#12211B" stroke-width="1.5"></line>
+          <line x1="270" y1="7" x2="270" y2="23" stroke="#12211B" stroke-width="1.5"></line>
+          <rect x="276" y="7" width="22" height="16" rx="7" fill="#FFB59E" stroke="#12211B" stroke-width="2"></rect>
         </svg>
 
         <svg class="hero-phone" viewBox="0 0 150 305" aria-hidden="true" focusable="false">
-          <ellipse cx="75" cy="299" rx="64" ry="8" fill="#121212" opacity="0.12"></ellipse>
-          <rect x="5" y="5" width="140" height="292" rx="22" fill="#2E2B26" stroke="#121212" stroke-width="4"></rect>
-          <rect x="96" y="18" width="36" height="60" rx="18" fill="#121212" stroke="#D0CFCC" stroke-width="2.5"></rect>
-          <circle cx="114" cy="38" r="9" fill="#D0CFCC" stroke="#121212" stroke-width="2"></circle>
-          <circle cx="114" cy="38" r="4" fill="#121212"></circle>
-          <circle cx="114" cy="60" r="9" fill="#D0CFCC" stroke="#121212" stroke-width="2"></circle>
-          <circle cx="114" cy="60" r="4" fill="#121212"></circle>
-          <circle cx="86" cy="30" r="4" fill="#F0C48A"></circle>
-          <circle cx="75" cy="168" r="11" fill="none" stroke="#D0CFCC" stroke-width="2.5" opacity="0.5"></circle>
+          <ellipse cx="75" cy="299" rx="64" ry="8" fill="#12211B" opacity="0.12"></ellipse>
+          <rect x="5" y="5" width="140" height="292" rx="22" fill="#1E332B" stroke="#12211B" stroke-width="4"></rect>
+          <rect x="96" y="18" width="36" height="60" rx="18" fill="#12211B" stroke="#C9DCD0" stroke-width="2.5"></rect>
+          <circle cx="114" cy="38" r="9" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></circle>
+          <circle cx="114" cy="38" r="4" fill="#12211B"></circle>
+          <circle cx="114" cy="60" r="9" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></circle>
+          <circle cx="114" cy="60" r="4" fill="#12211B"></circle>
+          <circle cx="86" cy="30" r="4" fill="#B9F2D4"></circle>
+          <circle cx="75" cy="168" r="11" fill="none" stroke="#C9DCD0" stroke-width="2.5" opacity="0.5"></circle>
         </svg>
 
         <svg class="hero-plane" id="heroPlane" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
-          <polygon points="114,42 18,10 36,40" fill="#FBF8F0" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-          <polygon points="114,42 30,74 42,44" fill="#EDE5D3" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-          <polygon points="114,42 52,58 42,44" fill="#D0CFCC" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"></polygon>
-          <path d="M114,42 L36,40" stroke="#121212" stroke-width="2.5" stroke-linecap="round"></path>
+          <polygon points="114,42 18,10 36,40" fill="#FFFFFF" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+          <polygon points="114,42 30,74 42,44" fill="#DCEDE2" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+          <polygon points="114,42 52,58 42,44" fill="#C9DCD0" stroke="#12211B" stroke-width="2.5" stroke-linejoin="round"></polygon>
+          <path d="M114,42 L36,40" stroke="#12211B" stroke-width="2.5" stroke-linecap="round"></path>
         </svg>
       </div>
 
@@ -249,7 +270,7 @@
 
         <div class="sketch-page" id="sketchPage">
           <svg class="sketch-svg" viewBox="0 0 720 520" role="img" aria-label="رسم تخطيطي لموقع بقلم رصاص يتحول تدريجيًا إلى تصميم ملون" focusable="false">
-            <rect x="10" y="10" width="700" height="500" rx="6" fill="#FBF8F0" stroke="#121212" stroke-width="3"></rect>
+            <rect x="10" y="10" width="700" height="500" rx="6" fill="#FFFFFF" stroke="#12211B" stroke-width="3"></rect>
             <g stroke="#E3DCCB" stroke-width="2">
               <line x1="30" y1="150" x2="690" y2="150"></line>
               <line x1="30" y1="195" x2="690" y2="195"></line>
@@ -260,20 +281,20 @@
               <line x1="30" y1="420" x2="690" y2="420"></line>
               <line x1="30" y1="465" x2="690" y2="465"></line>
             </g>
-            <line x1="48" y1="20" x2="48" y2="500" stroke="#C8691C" stroke-width="2.5"></line>
+            <line x1="48" y1="20" x2="48" y2="500" stroke="#35D99E" stroke-width="2.5"></line>
 
             <!-- كتل الألوان (تظهر 55–80%) -->
             <g class="fill-blocks">
               <rect class="fill-block" x="62" y="52" width="596" height="52" fill="#E9C3A4"></rect>
               <rect class="fill-block" x="62" y="132" width="596" height="168" fill="#F4E1D2"></rect>
-              <rect class="fill-block" x="62" y="332" width="180" height="118" fill="#FBF8F0"></rect>
-              <rect class="fill-block" x="270" y="332" width="180" height="118" fill="#FBF8F0"></rect>
-              <rect class="fill-block" x="478" y="332" width="180" height="118" fill="#FBF8F0"></rect>
-              <rect class="fill-block fill-block-btn" x="520" y="238" width="118" height="36" rx="6" fill="#C8691C"></rect>
+              <rect class="fill-block" x="62" y="332" width="180" height="118" fill="#FFFFFF"></rect>
+              <rect class="fill-block" x="270" y="332" width="180" height="118" fill="#FFFFFF"></rect>
+              <rect class="fill-block" x="478" y="332" width="180" height="118" fill="#FFFFFF"></rect>
+              <rect class="fill-block fill-block-btn" x="520" y="238" width="118" height="36" rx="6" fill="#35D99E"></rect>
             </g>
 
             <!-- خطوط الرصاص -->
-            <g fill="none" stroke="#8A8780" stroke-width="3" stroke-linecap="round">
+            <g fill="none" stroke="#6E8578" stroke-width="3" stroke-linecap="round">
               <rect class="draw-line" x="62" y="52" width="596" height="52"></rect>
               <rect class="draw-line" x="62" y="132" width="596" height="168"></rect>
               <path class="draw-line" d="M620,175 H340"></path>
@@ -290,7 +311,7 @@
             </g>
 
             <!-- التحبير: نفس الخطوط بالحبر -->
-            <g fill="none" stroke="#121212" stroke-width="3.5" stroke-linecap="round">
+            <g fill="none" stroke="#12211B" stroke-width="3.5" stroke-linecap="round">
               <rect class="ink-line" x="62" y="52" width="596" height="52"></rect>
               <rect class="ink-line" x="62" y="132" width="596" height="168"></rect>
               <rect class="ink-line" x="62" y="332" width="180" height="118"></rect>
@@ -300,28 +321,30 @@
             </g>
 
             <!-- نصوص حقيقية (55–80%): كل نص يتبع كتلته -->
-            <g class="real-text real-text-hero" font-family="Alexandria, 'IBM Plex Sans Arabic', sans-serif" fill="#121212">
+            <g class="real-text real-text-hero" font-family="Alexandria, 'IBM Plex Sans Arabic', sans-serif" fill="#12211B">
               <text x="640" y="196" text-anchor="end" font-size="40" font-weight="800">موقعك القادم</text>
             </g>
             <g class="real-text real-text-btn">
-              <text x="579" y="263" text-anchor="middle" font-size="19" font-weight="600" fill="#FBF8F0" font-family="'IBM Plex Sans Arabic', sans-serif">ابدأ مشروعك</text>
+              <text x="579" y="263" text-anchor="middle" font-size="19" font-weight="600" fill="#FFFFFF" font-family="'IBM Plex Sans Arabic', sans-serif">ابدأ مشروعك</text>
             </g>
-            <g class="real-text real-text-cards" font-family="Alexandria, 'IBM Plex Sans Arabic', sans-serif" fill="#121212">
+            <g class="real-text real-text-cards" font-family="Alexandria, 'IBM Plex Sans Arabic', sans-serif" fill="#12211B">
               <text x="152" y="398" text-anchor="middle" font-size="21" font-weight="700">الخدمة الأولى</text>
               <text x="360" y="398" text-anchor="middle" font-size="21" font-weight="700">الخدمة الثانية</text>
               <text x="568" y="398" text-anchor="middle" font-size="21" font-weight="700">الخدمة الثالثة</text>
             </g>
 
-            <!-- مسار القلم المرئي (موجه الرسم 0–30%) -->
-            <path id="sketchGuide" d="M658,52 H62 V104 H658 M658,132 H62 V300 H658 M620,175 H340 M636,208 H400 M420,262 H180 M658,238 H520 V274 H658 M658,332 H62 M478,332 V450 H658 M270,332 V450 M242,332 V450 H62" fill="none" stroke="none" aria-hidden="true"></path>
+            <!-- مسار القلم الموجه: مسار واحد متصل يرسم كل خط ثم يقفز بقوس للخط التالي -->
+            <path id="sketchGuide" d="M62,52 H658 V104 H62 V52 C40,84 44,112 62,132 H658 V300 H62 V132 C220,118 480,138 620,175 H340 Q488,150 636,208 H400 Q410,240 420,262 H180 Q420,214 520,238 H638 V274 H520 V238 C380,300 180,300 62,332 H242 V450 H62 V332 C150,318 190,318 270,332 H450 V450 H270 V332 C340,318 400,318 478,332 H658 V450 H478 V332 Q280,340 82,372 H200 C230,360 260,360 290,372 H408 C440,360 470,360 498,372 H616 Q340,450 62,478 H658" fill="none" stroke="none" aria-hidden="true"></path>
 
             <g class="pencil-sketch" aria-hidden="true">
-              <polygon points="2,15 16,9 16,21" fill="#121212" stroke="#121212" stroke-width="1.5" stroke-linejoin="round"></polygon>
-              <polygon points="16,7 54,3 54,27 16,23" fill="#E9E2D3" stroke="#121212" stroke-width="2" stroke-linejoin="round"></polygon>
-              <rect x="54" y="7" width="204" height="16" fill="#C8691C" stroke="#121212" stroke-width="2"></rect>
-              <line x1="62" y1="11" x2="250" y2="11" stroke="#FBF8F0" stroke-width="2" opacity="0.35"></line>
-              <rect x="258" y="7" width="18" height="16" fill="#C7C3BB" stroke="#121212" stroke-width="2"></rect>
-              <rect x="276" y="7" width="22" height="16" rx="7" fill="#D9A08F" stroke="#121212" stroke-width="2"></rect>
+              <g transform="translate(2 15) rotate(-38) scale(0.8) translate(-2 -15)">
+                <polygon points="2,15 16,9 16,21" fill="#12211B" stroke="#12211B" stroke-width="1.5" stroke-linejoin="round"></polygon>
+                <polygon points="16,7 54,3 54,27 16,23" fill="#D9E8DD" stroke="#12211B" stroke-width="2" stroke-linejoin="round"></polygon>
+                <rect x="54" y="7" width="204" height="16" fill="#35D99E" stroke="#12211B" stroke-width="2"></rect>
+                <line x1="62" y1="11" x2="250" y2="11" stroke="#FFFFFF" stroke-width="2" opacity="0.35"></line>
+                <rect x="258" y="7" width="18" height="16" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></rect>
+                <rect x="276" y="7" width="22" height="16" rx="7" fill="#FFB59E" stroke="#12211B" stroke-width="2"></rect>
+              </g>
             </g>
           </svg>
 
@@ -496,24 +519,25 @@
         </div>
 
         <div class="plane-field" id="planeField">
+          <div class="plane-world" id="planeWorld">
           <svg class="plane-svg plane-svg--desktop" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-            <path class="plane-base" d="M1120,90 C980,140 900,60 770,110 C640,160 660,250 520,240 C380,230 330,150 250,210 C170,270 220,360 340,370 C460,380 520,320 560,410 C600,500 480,560 360,540 C240,520 150,560 110,520" fill="none" stroke="#8A8780" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"></path>
-            <path class="plane-draw" d="M1120,90 C980,140 900,60 770,110 C640,160 660,250 520,240 C380,230 330,150 250,210 C170,270 220,360 340,370 C460,380 520,320 560,410 C600,500 480,560 360,540 C240,520 150,560 110,520" fill="none" stroke="#C8691C" stroke-width="4" stroke-linecap="round"></path>
+            <path class="plane-base" d="M1120,90 C980,140 900,60 770,110 C640,160 660,250 520,240 C380,230 330,150 250,210 C170,270 220,360 340,370 C460,380 520,320 560,410 C600,500 480,560 360,540 C240,520 150,560 110,520" fill="none" stroke="#6E8578" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"></path>
+            <path class="plane-draw" d="M1120,90 C980,140 900,60 770,110 C640,160 660,250 520,240 C380,230 330,150 250,210 C170,270 220,360 340,370 C460,380 520,320 560,410 C600,500 480,560 360,540 C240,520 150,560 110,520" fill="none" stroke="#35D99E" stroke-width="4" stroke-linecap="round"></path>
             <g class="paper-plane">
-              <polygon points="114,42 18,10 36,40" fill="#FBF8F0" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-              <polygon points="114,42 30,74 42,44" fill="#EDE5D3" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-              <polygon points="114,42 52,58 42,44" fill="#D0CFCC" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"></polygon>
-              <path d="M114,42 L36,40" stroke="#121212" stroke-width="2.5" stroke-linecap="round"></path>
+              <polygon points="114,42 18,10 36,40" fill="#FFFFFF" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+              <polygon points="114,42 30,74 42,44" fill="#DCEDE2" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+              <polygon points="114,42 52,58 42,44" fill="#C9DCD0" stroke="#12211B" stroke-width="2.5" stroke-linejoin="round"></polygon>
+              <path d="M114,42 L36,40" stroke="#12211B" stroke-width="2.5" stroke-linecap="round"></path>
             </g>
           </svg>
           <svg class="plane-svg plane-svg--mobile" viewBox="0 0 420 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-            <path class="plane-base" d="M358,58 C262,118 302,198 212,248 C122,298 142,378 222,428 C302,478 262,558 182,598 C122,628 82,656 72,686" fill="none" stroke="#8A8780" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"></path>
-            <path class="plane-draw" d="M358,58 C262,118 302,198 212,248 C122,298 142,378 222,428 C302,478 262,558 182,598 C122,628 82,656 72,686" fill="none" stroke="#C8691C" stroke-width="4" stroke-linecap="round"></path>
+            <path class="plane-base" d="M358,58 C262,118 302,198 212,248 C122,298 142,378 222,428 C302,478 262,558 182,598 C122,628 82,656 72,686" fill="none" stroke="#6E8578" stroke-width="4" stroke-dasharray="0.1 12" stroke-linecap="round"></path>
+            <path class="plane-draw" d="M358,58 C262,118 302,198 212,248 C122,298 142,378 222,428 C302,478 262,558 182,598 C122,628 82,656 72,686" fill="none" stroke="#35D99E" stroke-width="4" stroke-linecap="round"></path>
             <g class="paper-plane">
-              <polygon points="114,42 18,10 36,40" fill="#FBF8F0" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-              <polygon points="114,42 30,74 42,44" fill="#EDE5D3" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-              <polygon points="114,42 52,58 42,44" fill="#D0CFCC" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"></polygon>
-              <path d="M114,42 L36,40" stroke="#121212" stroke-width="2.5" stroke-linecap="round"></path>
+              <polygon points="114,42 18,10 36,40" fill="#FFFFFF" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+              <polygon points="114,42 30,74 42,44" fill="#DCEDE2" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+              <polygon points="114,42 52,58 42,44" fill="#C9DCD0" stroke="#12211B" stroke-width="2.5" stroke-linejoin="round"></polygon>
+              <path d="M114,42 L36,40" stroke="#12211B" stroke-width="2.5" stroke-linecap="round"></path>
             </g>
           </svg>
 
@@ -532,6 +556,7 @@
           <div class="plane-step step-4" data-step>
             <h3><span class="step-num">٤</span> نسلّم ونتابع</h3>
             <p>إطلاق الموقع، ثم دعم وتعديلات لاحقة.</p>
+          </div>
           </div>
         </div>
       </div>
@@ -572,48 +597,115 @@
     <section class="scene scene-contact" id="contact" aria-label="التواصل">
       <div class="shell contact-grid">
         <div class="contact-scene">
-          <svg class="contact-glass" viewBox="0 0 200 340" role="img" aria-label="كوب شاي فارغ بشريحة ليمون" focusable="false">
-            <ellipse cx="100" cy="322" rx="84" ry="10" fill="#121212" opacity="0.1"></ellipse>
-            <ellipse cx="100" cy="314" rx="74" ry="10" fill="#D0CFCC" stroke="#A19F99" stroke-width="2"></ellipse>
-            <path d="M28,60 C34,92 48,104 48,122 C48,142 39,156 42,174 C44,188 54,194 100,194 C146,194 156,188 158,174 C161,156 152,142 152,122 C152,104 166,92 172,60 Z" fill="#FBF8F0" fill-opacity="0.18" stroke="#121212" stroke-width="3.5" stroke-linejoin="round" transform="translate(0,104)"></path>
-            <path d="M36,190 C62,198 138,198 164,190" fill="none" stroke="#8F4710" stroke-width="3" stroke-linecap="round" transform="translate(0,104)"></path>
-            <path d="M62,74 C66,96 70,112 70,132" fill="none" stroke="#FBF8F0" stroke-width="5" opacity="0.6" stroke-linecap="round" transform="translate(0,104)"></path>
-            <g transform="translate(160,158) rotate(35)">
-              <g class="glass-lemon">
-                <path d="M-27,0 A27,27 0 0 1 27,0 Z" fill="#E3B93B" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"></path>
-                <path d="M-19,0 A19,19 0 0 1 19,0 Z" fill="#F0C48A"></path>
-                <path d="M0,0 L0,-19 M-13,-13 L0,0 M13,-13 L0,0" stroke="#8F4710" stroke-width="1.8" stroke-linecap="round"></path>
+          <!-- مشهد الصبّ والهاتف في SVG واحد: البراد يصبّ من بداية تمرير القسم
+               والكوباية بجانب الموبايل تمتلئ حتى نهايته (قرار المالك v2) -->
+          <svg class="contact-pour" viewBox="0 0 760 420" role="img" aria-label="إبريق شاي يصبّ في كوباية بجانب هاتف تظهر عليه رسالة: عندي مشروع" focusable="false">
+            <defs>
+              <linearGradient id="teaGradContact" x1="0" y1="0" x2="0" y2="1">
+                <stop class="contact-stop-a" offset="0" stop-color="#A7F3D0"></stop>
+                <stop class="contact-stop-b" offset="1" stop-color="#0B6B4A"></stop>
+              </linearGradient>
+              <clipPath id="glassClipContact">
+                <path d="M260,250 C266,278 280,290 280,306 C280,328 272,344 275,358 C277,370 287,373 320,373 C353,373 363,370 365,358 C368,344 360,328 360,306 C360,290 374,278 380,250 Z"></path>
+              </clipPath>
+            </defs>
+
+            <ellipse cx="320" cy="390" rx="92" ry="9" fill="#12211B" opacity="0.1"></ellipse>
+
+            <!-- بخار الكوباية: خيوط دارة dashoffset متحركة مع التمرير -->
+            <g fill="none" stroke-linecap="round">
+              <g stroke="#9DB4A7" stroke-width="7" opacity="0.22">
+                <path class="steam-under" pathLength="100" d="M293,232 C283,214 303,200 293,182 C283,164 303,154 295,134"></path>
+                <path class="steam-under" pathLength="100" d="M320,236 C308,214 332,198 320,176 C308,154 332,144 322,120"></path>
+                <path class="steam-under" pathLength="100" d="M347,232 C337,214 357,200 347,182 C337,164 357,154 349,134"></path>
+              </g>
+              <g stroke="#C9DCD0" stroke-width="3.5">
+                <path class="steam-path" pathLength="100" d="M293,232 C283,214 303,200 293,182 C283,164 303,154 295,134"></path>
+                <path class="steam-path" pathLength="100" d="M320,236 C308,214 332,198 320,176 C308,154 332,144 322,120"></path>
+                <path class="steam-path" pathLength="100" d="M347,232 C337,214 357,200 347,182 C337,164 357,154 349,134"></path>
               </g>
             </g>
-          </svg>
 
-          <svg class="contact-phone" id="contactPhone" viewBox="0 0 170 340" role="img" aria-label="هاتف يظهر عليه رسالة واردة: عندي مشروع" focusable="false">
-            <ellipse cx="85" cy="332" rx="70" ry="8" fill="#121212" opacity="0.12"></ellipse>
+            <!-- مسار سفر البراد (خفي) -->
+            <path id="contactPourPath" d="M111,265 C140,255 165,268 187,287" fill="none" stroke="none" aria-hidden="true"></path>
+
+            <g class="teapot-travel">
+              <ellipse class="teapot-shadow" cx="111" cy="346" rx="108" ry="12" fill="#12211B" opacity="0.12"></ellipse>
+              <g class="part-tilt">
+                <path d="M54,247 C24,252 20,292 50,304" fill="none" stroke="#12211B" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M58,260 C38,264 36,286 54,294" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M36,302 C26,257 46,222 84,210 C116,200 146,212 158,242 C168,267 164,297 148,314 C126,334 58,334 36,302 Z" fill="#FFFFFF" stroke="#12211B" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M154,230 C174,212 188,194 202,178 C206,173 212,176 211,184 C209,202 196,224 174,242 Z" fill="#FFFFFF" stroke="#12211B" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M78,228 C70,248 70,266 78,282" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.5" stroke-linecap="round"></path>
+                <path d="M52,284 C96,298 136,298 166,282" fill="none" stroke="#0B6B4A" stroke-width="4" stroke-linecap="round"></path>
+                <circle cx="86" cy="292" r="3" fill="#0B6B4A"></circle>
+                <circle cx="111" cy="295" r="3" fill="#0B6B4A"></circle>
+                <circle cx="136" cy="291" r="3" fill="#0B6B4A"></circle>
+                <g class="part-lid">
+                  <path d="M88,212 C98,196 124,196 134,212 Z" fill="#0B6B4A" stroke="#12211B" stroke-width="3" stroke-linejoin="round"></path>
+                  <circle cx="111" cy="198" r="7" fill="#35D99E" stroke="#12211B" stroke-width="3"></circle>
+                </g>
+              </g>
+            </g>
+
+            <!-- تيار الصبّ النعناعي المدبّب + خط التدفق -->
+            <path class="tea-ribbon" d="M278,198 C290,218 300,234 306,247 C310,255 314,259 320,260 C326,261 330,258 328,252 C320,234 310,214 296,204 C288,199 281,197 278,198 Z" fill="#35D99E" opacity="0"></path>
+            <path class="tea-flow" d="M282,202 C296,226 308,242 320,256" pathLength="100" fill="none" stroke="#DFF9EC" stroke-width="2.5" stroke-dasharray="9 13" stroke-linecap="round" opacity="0"></path>
+
+            <!-- الكوباية (تتملى بالتمرير) بجانب الموبايل -->
+            <g class="obj-glass">
+              <ellipse class="glass-saucer" cx="320" cy="384" rx="78" ry="10" fill="#C9DCD0" stroke="#9DB4A7" stroke-width="2"></ellipse>
+              <g clip-path="url(#glassClipContact)">
+                <rect class="glass-liquid-rect" x="275" y="372" width="90" height="0" fill="url(#teaGradContact)"></rect>
+              </g>
+              <ellipse class="glass-surface" cx="320" cy="372" rx="30" ry="6" fill="#A7F3D0" opacity="0"></ellipse>
+              <ellipse class="pour-ring" cx="320" cy="352" rx="6" ry="2" fill="none" stroke="#DFF9EC" stroke-width="2" opacity="0"></ellipse>
+              <ellipse class="pour-ring" cx="320" cy="323" rx="6" ry="2" fill="none" stroke="#DFF9EC" stroke-width="2" opacity="0"></ellipse>
+              <ellipse class="pour-ring" cx="320" cy="294" rx="6" ry="2" fill="none" stroke="#DFF9EC" stroke-width="2" opacity="0"></ellipse>
+              <path d="M254,244 C260,276 274,288 274,306 C274,326 265,340 268,358 C270,372 280,378 320,378 C360,378 370,372 372,358 C375,340 366,326 366,306 C366,288 380,276 386,244 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></path>
+              <path d="M283,259 C288,289 294,304 294,329" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.6" stroke-linecap="round"></path>
+              <path d="M258,266 C285,274 355,274 382,266" fill="none" stroke="#0B6B4A" stroke-width="3" stroke-linecap="round"></path>
+              <circle cx="290" cy="270" r="2" fill="#0B6B4A"></circle>
+              <circle cx="320" cy="272" r="2" fill="#0B6B4A"></circle>
+              <circle cx="350" cy="270" r="2" fill="#0B6B4A"></circle>
+              <ellipse class="tea-splash" cx="320" cy="256" rx="14" ry="4" fill="#7FE3B0" opacity="0"></ellipse>
+              <g transform="translate(392,244) rotate(35)">
+                <g class="glass-lemon">
+                  <path d="M-27,0 A27,27 0 0 1 27,0 Z" fill="#E3B93B" stroke="#12211B" stroke-width="2.5" stroke-linejoin="round"></path>
+                  <path d="M-19,0 A19,19 0 0 1 19,0 Z" fill="#B9F2D4"></path>
+                  <path d="M0,0 L0,-19 M-13,-13 L0,0 M13,-13 L0,0" stroke="#0B6B4A" stroke-width="1.8" stroke-linecap="round"></path>
+                </g>
+              </g>
+            </g>
+
+            <svg class="contact-phone" id="contactPhone" x="508" y="22" width="196" height="392" viewBox="0 0 170 340" aria-label="هاتف تظهر عليه رسالة واردة: عندي مشروع" focusable="false">
+            <ellipse cx="85" cy="332" rx="70" ry="8" fill="#12211B" opacity="0.12"></ellipse>
             <g class="phone-back-g">
-              <rect x="6" y="6" width="158" height="320" rx="24" fill="#2E2B26" stroke="#121212" stroke-width="4"></rect>
-              <rect x="108" y="20" width="40" height="66" rx="20" fill="#121212" stroke="#D0CFCC" stroke-width="2.5"></rect>
-              <circle cx="128" cy="42" r="10" fill="#D0CFCC" stroke="#121212" stroke-width="2"></circle>
-              <circle cx="128" cy="42" r="4.5" fill="#121212"></circle>
-              <circle cx="128" cy="66" r="10" fill="#D0CFCC" stroke="#121212" stroke-width="2"></circle>
-              <circle cx="128" cy="66" r="4.5" fill="#121212"></circle>
-              <circle cx="85" cy="190" r="12" fill="none" stroke="#D0CFCC" stroke-width="2.5" opacity="0.5"></circle>
+              <rect x="6" y="6" width="158" height="320" rx="24" fill="#1E332B" stroke="#12211B" stroke-width="4"></rect>
+              <rect x="108" y="20" width="40" height="66" rx="20" fill="#12211B" stroke="#C9DCD0" stroke-width="2.5"></rect>
+              <circle cx="128" cy="42" r="10" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></circle>
+              <circle cx="128" cy="42" r="4.5" fill="#12211B"></circle>
+              <circle cx="128" cy="66" r="10" fill="#C9DCD0" stroke="#12211B" stroke-width="2"></circle>
+              <circle cx="128" cy="66" r="4.5" fill="#12211B"></circle>
+              <circle cx="85" cy="190" r="12" fill="none" stroke="#C9DCD0" stroke-width="2.5" opacity="0.5"></circle>
             </g>
             <g class="phone-screen-g">
-              <rect x="6" y="6" width="158" height="320" rx="24" fill="#2E2B26" stroke="#121212" stroke-width="4"></rect>
-              <rect x="16" y="16" width="138" height="300" rx="16" fill="#FBF8F0"></rect>
-              <line x1="34" y1="34" x2="74" y2="34" stroke="#D0CFCC" stroke-width="3" stroke-linecap="round"></line>
-              <line x1="96" y1="34" x2="136" y2="34" stroke="#D0CFCC" stroke-width="3" stroke-linecap="round"></line>
+              <rect x="6" y="6" width="158" height="320" rx="24" fill="#1E332B" stroke="#12211B" stroke-width="4"></rect>
+              <rect x="16" y="16" width="138" height="300" rx="16" fill="#FFFFFF"></rect>
+              <line x1="34" y1="34" x2="74" y2="34" stroke="#C9DCD0" stroke-width="3" stroke-linecap="round"></line>
+              <line x1="96" y1="34" x2="136" y2="34" stroke="#C9DCD0" stroke-width="3" stroke-linecap="round"></line>
               <g class="phone-bubble">
-                <polygon points="38,118 52,118 40,134" fill="#F0C48A"></polygon>
-                <rect x="24" y="66" width="122" height="54" rx="14" fill="#F0C48A"></rect>
-                <text x="85" y="101" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="20" font-weight="600" fill="#121212">عندي مشروع…</text>
+                <polygon points="38,118 52,118 40,134" fill="#B9F2D4"></polygon>
+                <rect x="24" y="66" width="122" height="54" rx="14" fill="#B9F2D4"></rect>
+                <text x="85" y="101" text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-size="20" font-weight="600" fill="#12211B">عندي مشروع…</text>
               </g>
-              <g fill="#8A8780">
+              <g fill="#6E8578">
                 <circle class="typing-dot" cx="52" cy="150" r="4"></circle>
                 <circle class="typing-dot" cx="70" cy="150" r="4"></circle>
                 <circle class="typing-dot" cx="88" cy="150" r="4"></circle>
               </g>
             </g>
+            </svg>
           </svg>
         </div>
 
@@ -662,10 +754,10 @@
               </button>
             </div>
             <svg class="form-plane" id="formPlane" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
-              <polygon points="114,42 18,10 36,40" fill="#FBF8F0" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-              <polygon points="114,42 30,74 42,44" fill="#EDE5D3" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"></polygon>
-              <polygon points="114,42 52,58 42,44" fill="#D0CFCC" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"></polygon>
-              <path d="M114,42 L36,40" stroke="#121212" stroke-width="2.5" stroke-linecap="round"></path>
+              <polygon points="114,42 18,10 36,40" fill="#FFFFFF" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+              <polygon points="114,42 30,74 42,44" fill="#DCEDE2" stroke="#12211B" stroke-width="3.5" stroke-linejoin="round"></polygon>
+              <polygon points="114,42 52,58 42,44" fill="#C9DCD0" stroke="#12211B" stroke-width="2.5" stroke-linejoin="round"></polygon>
+              <path d="M114,42 L36,40" stroke="#12211B" stroke-width="2.5" stroke-linecap="round"></path>
             </svg>
             <p class="form-success" id="formSuccess" aria-live="polite" hidden>وصل طلبك. هرد عليك على واتساب في أقرب وقت.</p>
           </form>

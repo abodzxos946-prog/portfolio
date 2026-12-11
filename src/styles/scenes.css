@@ -404,6 +404,23 @@
   margin-inline: auto;
   aspect-ratio: 1200 / 620;
   margin-block-start: var(--space-4);
+  z-index: 1;
+}
+
+/* العنوان فوق عالم الطائرة حتى لا تغطيه البطاقات المغادرة لأعلى */
+.plane-head {
+  position: relative;
+  z-index: 3;
+}
+
+/* عالم المشهد: الكاميرا تحرّكه عكس الطائرة فتبقى الرحلة داخل الإطار ببطء */
+.plane-world {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-plane.is-animating .plane-world {
+  will-change: transform;
 }
 
 .plane-svg {

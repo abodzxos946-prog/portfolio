@@ -46,20 +46,45 @@ export function initSketch(ctx) {
     },
   });
 
-  // 0–30%: القلم يمشي على المسار الموجه والخطوط تُرسم تزامنًا
+  // 0–30%: القلم يُقاد بمسار واحد متصل بمقبض ثابت (الدوران في transform الداخلية للرسم نفسه)،
+  // وكل خط يُرسم في مقطع المسار الذي يمرّ فيه فعليًا — السنّ على جبهة الرسم دائمًا.
   tl.to(pencil, {
     motionPath: {
       path: '#sketchGuide',
       align: '#sketchGuide',
-      alignOrigin: [0.007, 0.5],
-      autoRotate: '+=180',
+      alignOrigin: [0.008, 0.5],
+      autoRotate: false,
       start: 0,
       end: 1,
     },
     duration: 3,
   }, 0);
-  drawLines.forEach((line, i) => {
-    tl.fromTo(line, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.55 }, 0.12 + i * 0.17);
+
+  const guide = scope.querySelector('#sketchGuide');
+  const guideLen = guide.getTotalLength();
+  const guidePointAt = (f) => guide.getPointAtLength(f * guideLen);
+  // إيجاد كسر المسار الأقرب لنقطة (بدءًا من كسر أدنى اختياري) بالعيّنات
+  function fractionNear(pt, from = 0) {
+    let best = from;
+    let bestD = Infinity;
+    const N = 600;
+    for (let i = Math.floor(from * N); i <= N; i++) {
+      const f = i / N;
+      const p = guidePointAt(f);
+      const d = (p.x - pt.x) ** 2 + (p.y - pt.y) ** 2;
+      if (d < bestD) { bestD = d; best = f; }
+    }
+    return best;
+  }
+  let cursorF = 0;
+  drawLines.forEach((line) => {
+    const len = line.getTotalLength();
+    const f0 = fractionNear(line.getPointAtLength(0), cursorF);
+    const f1 = fractionNear(line.getPointAtLength(len), f0);
+    const at = f0 * 3;
+    const dur = Math.max(0.12, (f1 - f0) * 3);
+    tl.fromTo(line, { drawSVG: '0%' }, { drawSVG: '100%', duration: dur }, at);
+    cursorF = f1;
   });
   tl.to(pencil, { opacity: 0, duration: 0.4 }, 3.0);
   tl.to(scope.querySelectorAll('.draw-line'), { opacity: 0.35, duration: 0.5 }, 3.2);

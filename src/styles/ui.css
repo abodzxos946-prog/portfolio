@@ -68,7 +68,7 @@
   transform: translateX(50%) rotate(-4deg);
   inline-size: 88px;
   block-size: 26px;
-  background: rgb(222 172 130 / 0.85);
+  background: rgb(143 227 188 / 0.8);
 }
 
 .note h3 {
@@ -180,21 +180,28 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(300px, 440px) 1fr;
+  grid-template-columns: minmax(340px, 540px) 1fr;
   gap: var(--space-8);
   align-items: center;
 }
 
 .contact-scene {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--space-4);
+  min-width: 0;
   padding-block: var(--space-5);
 }
 
-.contact-glass { inline-size: 168px; block-size: auto; overflow: visible; }
-.contact-phone { inline-size: 158px; block-size: auto; overflow: visible; transform: rotate(-4deg); }
+.contact-pour {
+  inline-size: 100%;
+  max-inline-size: 560px;
+  block-size: auto;
+  overflow: visible;
+}
+
+.contact-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
 
 .phone-screen-g { opacity: 0; }
 
@@ -296,11 +303,14 @@
   font-weight: 600;
 }
 
+@media (max-width: 1279px) {
+  .contact-grid { grid-template-columns: minmax(300px, 460px) 1fr; gap: var(--space-6); }
+}
+
 @media (max-width: 1023px) {
   .contact-grid { grid-template-columns: 1fr; gap: var(--space-6); }
-  .contact-scene { order: -1; padding-block: var(--space-3); }
-  .contact-glass { inline-size: 132px; }
-  .contact-phone { inline-size: 124px; }
+  .contact-scene { order: -1; padding-block: var(--space-3); margin-block-end: var(--space-2); }
+  .contact-pour { max-inline-size: 520px; margin-inline: auto; }
 }
 
 /* ---------- الفوتر ---------- */

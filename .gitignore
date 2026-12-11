@@ -5,3 +5,5 @@ dist/
 *.log
 .taste-skill/
 shots/
+Videos/
+qa-*.log

@@ -297,65 +297,90 @@ textarea {
   font-size: var(--fs-small);
 }
 
-/* ــ المؤشر المخصص (ديسكتوب فقط) */
+/* ــ مؤشر ورقة النعناع (ديسكتوب فقط): ظاهر دائمًا بحجم مقروء وإطار داكن،
+      سنّ الورقة (أعلاه-يمينها) عند نقطة النقر عبر إزاحة داخلية ثابتة */
 .cursor {
   position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  /* مرساة فيزيائية يسار/أعلى: إحداثيات المؤشر فيزيائية بطبيعتها
+     (inset-inline-start في RTL كانت تدفعه خارج الشاشة يمينًا) */
+  left: 0;
+  top: 0;
   z-index: var(--z-cursor);
-  inline-size: 10px;
-  block-size: 10px;
-  margin: -5px 0 0 -5px;
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: 50%;
-  background: var(--ink-900);
   pointer-events: none;
   display: grid;
   place-items: center;
-  transition: inline-size 0.25s ease, block-size 0.25s ease, margin 0.25s ease,
-    background-color 0.25s ease;
+  transition: inline-size 0.25s ease, block-size 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease, opacity 0.15s ease;
+}
+
+.cursor-leaf {
+  display: block;
+  inline-size: 40px;
+  block-size: 40px;
+  transform: translate(-76%, -16%) rotate(10deg);
+  filter: drop-shadow(0 2px 5px rgb(18 18 18 / 0.4));
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.cursor-leaf svg {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .cursor-label {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: calc(100% - 4px);
+  transform: translateX(50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--ink-900);
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.8125rem;
   color: var(--paper-200);
+  line-height: 1.5;
+  white-space: nowrap;
   opacity: 0;
   transition: opacity 0.2s ease;
-  line-height: 1;
 }
 
-.cursor.is-link {
-  inline-size: 40px;
-  block-size: 40px;
-  margin: -20px 0 0 -20px;
-  background: transparent;
-  border: 2px solid var(--ink-900);
+.cursor.is-link .cursor-leaf {
+  transform: translate(-76%, -16%) rotate(-8deg) scale(1.3);
 }
 
 .cursor.is-open {
   inline-size: 76px;
   block-size: 76px;
-  margin: -38px 0 0 -38px;
-  /* tea-800: نص ورقي عليه بتباين 5.95:1 (AA) بدل tea-500 الفاشل للنص الصغير */
+  /* tea-800: نص ورقي عليه بتباين AA */
   background: var(--tea-800);
-  border: 2px solid var(--tea-800);
+}
+
+.cursor.is-open .cursor-leaf {
+  opacity: 0.3;
+  transform: translate(-76%, -16%) rotate(10deg) scale(0.7);
 }
 
 .cursor.is-open .cursor-label {
   opacity: 1;
 }
 
+/* فوق حقول النص: يختفي المؤشر النعناعي ويبقى مؤشر النظام النصي الأصلي */
+.cursor.is-field {
+  opacity: 0;
+}
+
 @media (hover: hover) and (pointer: fine) {
   body.has-cursor,
   body.has-cursor a,
   body.has-cursor button,
-  body.has-cursor input,
-  body.has-cursor textarea,
-  body.has-cursor select,
   body.has-cursor label {
     cursor: none;
   }
+  /* حقول النص تبقي مؤشر I-beam النظامي (الورقة تُخفى فوقها عبر .is-field) */
 }
 
 @media (hover: none), (pointer: coarse) {

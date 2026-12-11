@@ -212,17 +212,23 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 if (finePointer && !reduced) {
   document.body.classList.add('has-cursor');
   const cursor = document.querySelector('#cursor');
-  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
+  // ظاهر من أول لحظة في منتصف الشاشة (لا ينتظر أول حركة) — تتبع شبه فوري (0.12s)
+  gsap.set(cursor, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
+  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.12, ease: 'power3' });
+  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.12, ease: 'power3' });
   window.addEventListener('mousemove', (e) => {
     xTo(e.clientX);
     yTo(e.clientY);
   }, { passive: true });
   document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('[data-cursor-open]')) {
+    const field = e.target.closest('input, textarea, select');
+    cursor.classList.toggle('is-field', Boolean(field));
+    if (field) {
+      cursor.classList.remove('is-link', 'is-open');
+    } else if (e.target.closest('[data-cursor-open]')) {
       cursor.classList.add('is-open');
       cursor.classList.remove('is-link');
-    } else if (e.target.closest('a, button, input, select, textarea, label')) {
+    } else if (e.target.closest('a, button, label')) {
       cursor.classList.add('is-link');
       cursor.classList.remove('is-open');
     } else {

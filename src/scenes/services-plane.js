@@ -123,11 +123,42 @@ function buildPlaneTimeline(ctx, svg, pointsKey) {
   }, 0);
 
   const points = PLANE_POINTS[pointsKey];
+  const arrivals = [];
   steps.forEach((step, i) => {
     const f = progressAtPoint(drawPath, points[i].x, points[i].y);
     const at = Math.max(0, f * FLIGHT_SPAN - 0.25);
+    arrivals.push(at);
     tl.fromTo(step, { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, at);
   });
+  // الخطوات السابقة تبهت تدريجيًا مع مرور الكاميرا (لا تختفي فجأة، ولا تزاحم العنوان)
+  steps.forEach((step, i) => {
+    if (i < steps.length - 1) {
+      tl.to(step, { opacity: 0.18, duration: 1.1 }, arrivals[i + 1]);
+    }
+  });
+
+  // كاميرا التتبع: العالم ينزاح صعودًا مع تقدّم الطائرة فتبقى في الإطار وتنزل المشاهد ببطء.
+  // القيم دالة في القياس الحي (invalidateOnRefresh عبر ScrollTrigger) وقابلة للعكس بدقة.
+  const world = svg.closest('.plane-world');
+  const vbH = pointsKey === 'desktop' ? 620 : 720;
+  const camYAt = (i) => {
+    if (i < 0 || !world) return 0;
+    const fieldH = world.clientHeight || 600;
+    const planeY = (points[i].y / vbH) * fieldH;
+    const shift = Math.max(0, Math.min(planeY - fieldH * 0.45, fieldH * 0.55));
+    return -shift;
+  };
+  if (world) {
+    let prevAt = 0;
+    arrivals.forEach((at, i) => {
+      const dur = Math.max(0.01, at - prevAt);
+      tl.fromTo(world,
+        { y: () => camYAt(i - 1) },
+        { y: () => camYAt(i), duration: dur },
+        prevAt);
+      prevAt = at;
+    });
+  }
   return tl;
 }
 
