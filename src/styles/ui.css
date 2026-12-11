@@ -356,6 +356,17 @@
 
 .footer-inner { text-align: start; }
 
+.footer-logo {
+  inline-size: 104px;
+  block-size: 104px;
+  margin-block-end: var(--space-5);
+}
+
+.footer-logo svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .footer-name {
   font-family: var(--font-display);
   font-weight: 900;

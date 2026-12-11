@@ -49,6 +49,9 @@ function applyConfig() {
     if (waIsPlaceholder) inertLink(a);
     else a.setAttribute('href', waLink('مرحبًا، عندي مشروع وأرغب في الاستشارة.'));
   });
+  document.querySelectorAll('[data-email]').forEach((a) => {
+    if (CONFIG.email) a.setAttribute('href', `mailto:${CONFIG.email}`);
+  });
   document.querySelectorAll('[data-platform]').forEach((a) => {
     const url = CONFIG[a.dataset.platform];
     if (url && url !== '#') a.setAttribute('href', url);

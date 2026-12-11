@@ -172,12 +172,26 @@ textarea {
 .header-brand {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-3);
   min-block-size: 48px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.25rem;
   line-height: 1.3;
   padding-block: var(--space-2);
+}
+
+/* شعار كوباية الشاي-المتصفح بجانب الاسم (وكيل الشعار v7) */
+.brand-logo {
+  display: inline-flex;
+  inline-size: 46px;
+  block-size: 46px;
+  flex: none;
+}
+
+.brand-logo svg {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .header-meta {
