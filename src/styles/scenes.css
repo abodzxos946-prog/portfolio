@@ -478,12 +478,17 @@
   .stage-word span { font-size: 0.95rem; line-height: 1.6; }
   .sketch-title { font-size: 1.75rem; }
   .sketch-side-note { display: none; }
-  .sketch-page { inline-size: 88%; }
+  /* سقف بارتفاع الشاشة: في النوافذ العريضة القصيرة لا يتجاوز المحتوى الارتفاع المتاح */
+  .sketch-page { inline-size: min(88%, 56svh); }
   /* اللابتوب داخل التدفق على الجوال (لا مطلقًا مقصوصًا أسفل الصفحة)
      ونص موقعه مقروء بحجم كامل داخل شاشته */
-  .laptop-reveal {
+  /* محدد الأب يرفع الخصوصية (0,2,0) لتعادل قاعدة :lang(ar) المُصغّرة وتغلبها بالترتيب:
+     بدونها كانت inset-inline-start:50% من الديسكتوب تزيح اللابتوب يسارًا خارج الشاشة على الجوال */
+  .sketch-page .laptop-reveal {
     position: relative;
     inset: auto;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
     transform: none;
     inline-size: 68%;
     margin: -8px auto 0;
