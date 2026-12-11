@@ -219,16 +219,17 @@ if (finePointer && !reduced) {
   // هالة متأخرة تتبع الكرة ببطء — تُبرز الحركة في العين والتسجيلات
   const haloEl = document.querySelector('#cursorHalo');
   if (haloEl) gsap.set(haloEl, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
-  const haloXTo = haloEl ? gsap.quickTo(haloEl, 'x', { duration: 0.45, ease: 'power3' }) : null;
-  const haloYTo = haloEl ? gsap.quickTo(haloEl, 'y', { duration: 0.45, ease: 'power3' }) : null;
+  // الحلقة المفرّغة هي المؤشر الآن: تتبع دقيق سريع (0.12s) كالكرة سابقًا
+  const haloXTo = haloEl ? gsap.quickTo(haloEl, 'x', { duration: 0.12, ease: 'power3' }) : null;
+  const haloYTo = haloEl ? gsap.quickTo(haloEl, 'y', { duration: 0.12, ease: 'power3' }) : null;
   window.addEventListener('mousemove', (e) => {
-    // تثبيت المؤشر داخل الشاشة دائمًا: الكرة كاملة الظهور حتى عند الحواف
+    // تثبيت المؤشر داخل الشاشة دائمًا: الحلقة كاملة الظهور حتى عند الحواف
     const cx = Math.min(Math.max(e.clientX, 26), window.innerWidth - 26);
     const cy = Math.min(Math.max(e.clientY, 26), window.innerHeight - 26);
     xTo(cx);
     yTo(cy);
-    haloXTo?.(Math.min(Math.max(e.clientX, 12), window.innerWidth - 12));
-    haloYTo?.(Math.min(Math.max(e.clientY, 12), window.innerHeight - 12));
+    haloXTo?.(Math.min(Math.max(e.clientX, 16), window.innerWidth - 16));
+    haloYTo?.(Math.min(Math.max(e.clientY, 16), window.innerHeight - 16));
   }, { passive: true });
   document.addEventListener('mouseover', (e) => {
     const field = e.target.closest('input, textarea, select');
