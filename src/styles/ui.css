@@ -205,7 +205,8 @@
 /* ---------- التواصل ---------- */
 .scene-contact {
   padding-block: var(--space-9) var(--space-10);
-  overflow: hidden;
+  /* clip أفقي فقط: overflow:hidden يخلق حاوية تمرير ويكسر position:sticky داخل القسم */
+  overflow-x: clip;
   background: var(--tea-50);
 }
 
@@ -213,12 +214,15 @@
   display: grid;
   grid-template-columns: minmax(340px, 540px) 1fr;
   gap: var(--space-8);
-  align-items: center;
+  /* المشهد ثابت (sticky) أثناء مرور النص/النموذج: الصبّ يكتمل وأنت تراه (قرار مالك v10) */
+  align-items: start;
 }
 
 .contact-scene {
   min-width: 0;
   padding-block: var(--space-5);
+  position: sticky;
+  top: 112px;
 }
 
 .contact-pour {
@@ -342,9 +346,20 @@
 }
 
 @media (max-width: 1023px) {
-  .contact-grid { grid-template-columns: 1fr; gap: var(--space-6); }
-  .contact-scene { order: -1; padding-block: var(--space-3); margin-block-end: var(--space-2); }
-  .contact-pour { max-inline-size: 520px; margin-inline: auto; }
+  /* عمود واحد: المشهد شريط ثابت أعلى الشاشة يرافق السكرول (الكوباية والموبايل يبقون ظاهرين حتى يكتمل الصبّ) */
+  .contact-grid { display: flex; flex-direction: column; gap: var(--space-6); }
+  .contact-scene {
+    order: -1;
+    position: sticky;
+    top: 58px;
+    z-index: 6;
+    padding-block: 10px;
+    margin-block-end: var(--space-2);
+    background: var(--tea-50);
+    border-block-end: 1.5px dashed var(--line-subtle);
+  }
+  .contact-pour { max-inline-size: 300px; margin-inline: auto; }
+  .contact-copy { inline-size: 100%; }
 }
 
 /* ---------- الفوتر ---------- */

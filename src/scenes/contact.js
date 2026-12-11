@@ -170,9 +170,9 @@ export function initContact(ctx) {
       start: 1,
       end: 0,
     },
-    duration: 1.2,
-  }, 7.6);
-  tl.to(shadow, { scale: 1, duration: 0.9 }, 7.7);
+    duration: 1.1,
+  }, 7.3);
+  tl.to(shadow, { scale: 1, duration: 0.9 }, 7.4);
   steamPaths.forEach((p, i) => {
     const at = 7.2 + i * 0.25;
     tl.to(p, { strokeDashoffset: -(70 + i * 30), duration: 1.6 }, at);
