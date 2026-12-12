@@ -99,16 +99,38 @@
       </div>
     </section>
 
-    <!-- ====== 3 عطور أخرى ====== -->
+    <!-- ====== 3 منيو العطور الدائري: يدور تلقائيًا، يقف عند التأشير، والتفاصيل عند الضغط ====== -->
     <section class="scene collection" id="collection" data-pose="2">
       <div class="shell">
-        <p class="eyebrow">باقي المجموعة</p>
-        <h2 class="section-title">عطور <span class="latin-accent">أخرى</span> من الدار</h2>
-        <p class="section-desc">ست خلاصات تُقطّع من اللحاء والراتنج والجلد — مرّر لاستكشافها.</p>
+        <p class="eyebrow">منيو العطور</p>
+        <h2 class="section-title">عشرة عطور <span class="latin-accent">تدور</span> حولك</h2>
+        <p class="section-desc">مرّر المؤشر على أي عطر ليقف الدوران ويظهر اسمه — واضغط عليه لتفاصيله الكاملة.</p>
       </div>
-      <div class="collection-rail" id="collectionRail" role="region" aria-label="عطور المجموعة" tabindex="0">
-        <!-- تُبنى الكروت من src/data/fragrances.js -->
+      <div class="orbit-stage" id="orbitStage">
+        <canvas class="theme-particles" id="themeParticles" aria-hidden="true"></canvas>
+        <div class="orbit-decor decor-left" id="decorLeft" aria-hidden="true"></div>
+        <div class="orbit-decor decor-right" id="decorRight" aria-hidden="true"></div>
+        <button class="orbit-back" id="orbitBack" type="button" hidden>
+          <span aria-hidden="true">←</span> كل العطور
+        </button>
+        <div class="orbit-ring" id="orbitRing" role="group" aria-label="عطور الدار — اضغط أي عطر للتفاصيل"></div>
+        <div class="orbit-center" id="orbitCenter">
+          <img class="orbit-center-img" id="orbitCenterImg" src="images/collection/nuit-ambre.webp" width="700" height="900" alt="">
+          <p class="orbit-center-name" id="orbitCenterName">فانيليا دفء الليل</p>
+          <p class="orbit-center-latin" id="orbitCenterLatin" dir="ltr">Vanille de Minuit</p>
+        </div>
+        <aside class="orbit-specs" id="orbitSpecs" hidden aria-live="polite">
+          <p class="specs-eyebrow">التفاصيل الكاملة</p>
+          <h3 class="specs-name" id="specsName"></h3>
+          <p class="specs-notes" id="specsNotes"></p>
+          <p class="specs-fit">مناسب لـ: <strong id="specsFit"></strong></p>
+          <div class="specs-foot">
+            <span class="specs-price" id="specsPrice"></span>
+            <button class="btn btn-gold" id="specsAddBtn" type="button">أضف إلى السلة</button>
+          </div>
+        </aside>
       </div>
+      <p class="orbit-hint">عشرة عطور · عشر عوالم — اختر عطرًا لتدخل عالمه</p>
     </section>
 
     <!-- ====== 4 رحلة النوتات: كلمات عملاقة خلف الزجاجة ====== -->

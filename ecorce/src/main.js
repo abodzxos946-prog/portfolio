@@ -5,7 +5,8 @@ import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { FRAGRANCES, GALLERY } from './data/fragrances.js';
+import { GALLERY } from './data/fragrances.js';
+import { initOrbitMenu } from './scene/orbit-menu.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,8 +44,8 @@ if (!reduced) {
   lenis = new Lenis({
     duration: 2.2,
     smoothWheel: true,
-    wheelMultiplier: 0.6,
-    touchMultiplier: mobileScroll ? 0.6 : 0.55,
+    wheelMultiplier: 0.54,
+    touchMultiplier: mobileScroll ? 0.54 : 0.5,
     syncTouch: mobileScroll,
   });
   lenis.on('scroll', ScrollTrigger.update);
@@ -61,18 +62,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   });
 });
 
-/* ---------- المحتوى الديناميكي: كاروسيل العطور ومعرض الحملة ---------- */
-const money = (n) => `${n} ر.س`;
-document.querySelector('#collectionRail').innerHTML = FRAGRANCES.map((f) => `
-  <figure class="fragrance-card">
-    <img src="${f.image}" alt="عطر ${f.nameAr}" width="800" height="1000" loading="lazy" decoding="async">
-    <figcaption>
-      <p class="fragrance-name">${f.nameAr}</p>
-      <p class="fragrance-latin" dir="ltr">${f.nameLatin}</p>
-      <p class="fragrance-notes">${f.notes} · ${f.family}</p>
-      <p class="fragrance-price">${money(f.price)}</p>
-    </figcaption>
-  </figure>`).join('');
+/* ---------- منيو العطور الدائري + معرض الحملة ---------- */
+initOrbitMenu({ reduced });
 
 document.querySelector('#wornStrip').innerHTML = GALLERY.map((g) => `
   <figure class="worn-card"><img src="${g.src}" alt="${g.alt}" width="700" height="900" loading="lazy" decoding="async"></figure>`).join('');
@@ -147,7 +138,6 @@ if (!reduced) {
   });
   reveal('.signature-copy');
   reveal('.signature-photo');
-  reveal('.fragrance-card');
   reveal('.notes-copy');
   reveal('.diagram-copy');
   reveal('.worn-card');

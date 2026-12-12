@@ -140,32 +140,161 @@
 .signature-photo { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 5; }
 .signature-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
-/* ---------- المجموعة ---------- */
-.collection { padding-block: var(--space-9); }
-.collection-rail {
-  display: flex;
-  gap: var(--space-5);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: var(--space-6) var(--edge);
-  scrollbar-width: thin;
-}
-.fragrance-card {
-  flex: none;
-  inline-size: clamp(220px, 26vw, 300px);
-  scroll-snap-align: start;
-  background: #fff;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-l);
+/* ---------- منيو العطور الدائري (v21): حلقة دوّارة + وضع تفاصيل بثيم العطر ---------- */
+.collection { padding-block: var(--space-9); overflow: hidden; }
+
+.orbit-stage {
+  position: relative;
+  block-size: clamp(480px, 62vw, 640px);
+  margin-block-start: var(--space-6);
+  /* الثيم الافتراضي قبل الاختيار: كريمي هادئ */
+  background: linear-gradient(160deg, var(--theme-a, #f8efe2), var(--theme-b, #e5d5bd));
+  transition: background 0.8s ease;
   overflow: hidden;
-  margin: 0;
 }
-.fragrance-card img { inline-size: 100%; block-size: 300px; object-fit: cover; }
-.fragrance-card figcaption { padding: var(--space-4); }
-.fragrance-name { font-family: var(--font-ar-display); font-weight: 700; font-size: 1.35rem; }
-.fragrance-latin { font-family: var(--font-latin-serif); font-style: italic; color: var(--accent-red); }
-.fragrance-notes { color: var(--text-soft); font-size: 0.92rem; margin-block: var(--space-1) var(--space-2); }
-.fragrance-price { font-weight: 800; color: var(--shield); font-family: var(--font-condensed); letter-spacing: 0.06em; }
+
+.theme-particles {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.collection.is-detail .theme-particles { opacity: 1; }
+
+.orbit-decor {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: 34%;
+  block-size: 78%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.decor-left { inset-inline-start: 0; }
+.decor-right { inset-inline-end: 0; transform: translateY(30px) scaleX(-1); }
+.collection.is-detail .orbit-decor { opacity: 0.95; transform: translateY(0); }
+.collection.is-detail .decor-right { transform: translateY(0) scaleX(-1); }
+.orbit-decor svg { inline-size: 100%; block-size: 100%; }
+
+.orbit-back {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  left: var(--space-4); /* يسار فيزيائي مقصود: طلب المالك «في أعلى الصفحة على اليسار» */
+  z-index: 30;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-block-size: 52px; padding-inline: var(--space-5);
+  border-radius: 999px; border: 0;
+  background: var(--ink); color: var(--cream);
+  font-weight: 800; font-size: 1.05rem;
+  box-shadow: var(--shadow-card);
+}
+.orbit-back span { font-size: 1.3rem; line-height: 1; }
+
+.orbit-ring { position: absolute; inset: 0; }
+
+.orbit-chip {
+  position: absolute;
+  top: 50%; left: 50%;
+  inline-size: clamp(72px, 10vw, 104px);
+  aspect-ratio: 1;
+  margin: 0; padding: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(250, 244, 233, 0.9);
+  background: var(--cream-soft);
+  overflow: visible;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.orbit-chip img {
+  inline-size: 100%; block-size: 100%;
+  object-fit: cover; border-radius: 50%;
+}
+.orbit-chip .chip-name {
+  position: absolute;
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 50%;
+  translate: 50% 0;
+  background: var(--ink); color: var(--cream);
+  font-family: var(--font-ar-display); font-weight: 700; font-size: 0.95rem;
+  padding: var(--space-1) var(--space-4);
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.orbit-chip.is-hover { border-color: var(--accent-red); box-shadow: 0 0 0 5px rgba(158, 27, 48, 0.35), var(--shadow-card); z-index: 20; }
+.orbit-chip.is-hover .chip-name { opacity: 1; }
+.orbit-chip:focus-visible { outline: 3px solid var(--accent-red); outline-offset: 3px; }
+
+.orbit-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  translate: -50% -50%;
+  inline-size: clamp(180px, 28vw, 280px);
+  text-align: center;
+  z-index: 10;
+}
+.orbit-center-img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-l);
+  border: 3px solid rgba(250, 244, 233, 0.9);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease;
+}
+.orbit-center.is-hover .orbit-center-img { transform: scale(1.07); }
+.orbit-center-name {
+  font-family: var(--font-ar-display); font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-block-start: var(--space-3);
+  color: var(--ink);
+}
+.orbit-center-latin { font-family: var(--font-latin-serif); font-style: italic; color: var(--accent-red); font-size: 1.05rem; }
+
+.orbit-specs {
+  position: absolute;
+  inset-block-end: var(--space-5);
+  inset-inline-start: var(--space-5);
+  z-index: 25;
+  inline-size: min(340px, calc(100% - 2 * var(--space-5)));
+  background: rgba(250, 244, 233, 0.94);
+  color: var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+.specs-eyebrow { font-family: var(--font-condensed); letter-spacing: 0.2em; font-size: 0.72rem; font-weight: 600; color: var(--accent-red); }
+.specs-name { font-family: var(--font-ar-display); font-weight: 700; font-size: 1.7rem; margin-block: var(--space-1) var(--space-2); }
+.specs-notes { color: var(--text-soft); font-size: 0.95rem; }
+.specs-fit { margin-block: var(--space-3); }
+.specs-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-block-start: var(--space-4); }
+.specs-price { font-family: var(--font-condensed); font-weight: 700; font-size: 1.5rem; color: var(--accent-red); }
+
+.orbit-hint { text-align: center; color: var(--text-soft); margin-block-start: var(--space-4); }
+
+/* وضع التفاصيل: الجيران ينزاحون للخارج ويخفتون، والمركز يكبر */
+.collection.is-detail .orbit-chip { pointer-events: none; }
+.collection.is-detail .orbit-center-img { transform: scale(1.12); }
+.collection.is-detail .orbit-center-name,
+.collection.is-detail .orbit-center-latin { color: var(--theme-text, var(--ink)); }
+
+@media (max-width: 767px) {
+  .orbit-stage { block-size: 520px; }
+  .orbit-chip { inline-size: 64px; }
+  .orbit-center { inline-size: 150px; }
+  .orbit-specs { inset-inline-start: var(--space-3); inset-inline-end: var(--space-3); inline-size: auto; }
+  .collection.is-detail .orbit-center { top: 34%; }
+  .orbit-decor { inline-size: 46%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-stage, .orbit-center-img, .orbit-decor { transition: none; }
+}
 
 /* ---------- النوتات ---------- */
 .notes {

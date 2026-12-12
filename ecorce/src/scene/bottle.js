@@ -79,6 +79,8 @@ function buildAmberBottle(labelTex) {
   label.position.set(0, -0.08, 0.325);
   group.add(body, liquid, collar, neck, cap, label);
   group.userData.height = 1.55;
+  group.userData.liquidMat = liquid.material;
+  group.userData.labelMat = label.material;
   return group;
 }
 
@@ -101,6 +103,7 @@ function buildDarkJar(labelTex) {
   label.position.set(0, -0.28, 0.375);
   group.add(body, lid, lidTop, label);
   group.userData.height = 1.0;
+  group.userData.labelMat = label.material;
   return group;
 }
 
@@ -253,9 +256,38 @@ export function initBottleScene({ gsap, ScrollTrigger, reduced, onNotesProgress 
     const span = Math.max(1, centers[i + 1] - centers[i]);
     const t = Math.min(1, Math.max(0, (midY - centers[i]) / span));
     Object.assign(target, blendPoses(poses[i], poses[i + 1], t));
+    // رفيق السكرول: من النوتات فصاعدًا الزجاجة هي آخر عطر وُقِف/ضُغط عليه في المنيو
+    if (i >= 3 && companionVariant) {
+      target.a = companionVariant === 'A' ? 1 : 0;
+      target.b = companionVariant === 'A' ? 0 : 1;
+    }
     if (i === 6) target.rotZ = lerp(-0.55, 0, t); // الأتيليه: ميلان يستقر عموديًا
     if (i === 3) onNotesProgress?.(t);
   }
+
+  // رفيق السكرول: آخر عطر اختاره المستخدم في المنيو الدائري
+  let companionVariant = null;
+  window.addEventListener('liha:perfume-companion', (e) => {
+    const f = e.detail;
+    if (!f?.theme) return;
+    companionVariant = f.theme.bottle;
+    const c = new THREE.Color(f.theme.liquid);
+    const lm = bottleB.userData.liquidMat;
+    if (lm) gsap.to(lm.color, { r: c.r, g: c.g, b: c.b, duration: 0.8, ease: 'power2.out' });
+    const isDark = f.theme.bottle === 'A';
+    const tex = makeLabelTexture({
+      title: f.nameLatin,
+      sub: f.family,
+      dark: isDark,
+    });
+    const mat = isDark ? bottleA.userData.labelMat : bottleB.userData.labelMat;
+    if (mat) {
+      const old = mat.map;
+      mat.map = tex;
+      mat.needsUpdate = true;
+      old?.dispose?.();
+    }
+  });
 
   const clock = new THREE.Clock();
   let lastProgress = -1;
