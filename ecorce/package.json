@@ -1,0 +1,21 @@
+{
+  "name": "ecorce-parfum",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4175"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "lenis": "1.3.30",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "26.1.0",
+    "sharp": "0.35.6",
+    "vite": "8.4.2"
+  }
+}

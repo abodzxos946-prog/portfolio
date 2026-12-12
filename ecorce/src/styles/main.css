@@ -1,0 +1,390 @@
+/* ============================================================
+   أقسام «لِحَاء» — خلفية كل سيكشن عبر ::before (تحت القماش z3)،
+   والمحتوى .shell فوقه (z5). الزجاجة ثلاثية الأبعاد بينهما دائمًا.
+   ============================================================ */
+
+.scene { position: relative; }
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--cream);
+}
+.signature::before, .diagram::before { background: var(--cream-soft); }
+.worn::before { background: var(--ink); }
+.cta::before { background: var(--burgundy); }
+
+/* ---------- الهيرو ---------- */
+.hero {
+  min-block-size: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--header-h);
+  overflow: hidden;
+}
+
+.hero-arch {
+  position: absolute;
+  inset-block-end: 0;
+  /* الدرع متمركز تقريبًا خلف العنوان والزجاجة (مراجعة Step3: كان عند الطرف فانقسم العنوان بين لونين) */
+  inset-inline-end: 9%;
+  inline-size: min(640px, 74vw);
+  block-size: 86%;
+  background: var(--shield);
+  border-radius: 999px 999px 0 0;
+  z-index: 1;
+}
+
+.ring-text-wrap {
+  position: absolute;
+  inset-block-start: 6%;
+  left: 50%; /* فيزيائي مقصود: مركز الحلقة على مركز الدرع حتمًا */
+  translate: -50% 0;
+  inline-size: 62%;
+  aspect-ratio: 1;
+  animation: ring-spin 40s linear infinite;
+}
+
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+
+.ring-letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  font-size: clamp(0.62rem, 1.4vw, 0.85rem);
+  letter-spacing: 0.14em;
+  color: rgba(250, 244, 233, 0.75);
+  white-space: pre;
+}
+
+.hero-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.hero-side { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); }
+.hero-side .eyebrow { max-inline-size: 34ch; }
+.hero-place { font-family: var(--font-condensed); font-weight: 600; letter-spacing: 0.22em; font-size: 0.8rem; color: var(--text-soft); }
+
+.hero-name {
+  /* صندوق مطابق تمامًا لصندوق الدرع — العنوان متمركز عليه حتميًا بلا حشوات تخمينية */
+  position: absolute;
+  inset-inline-end: 9%;
+  inline-size: min(640px, 74vw);
+  inset-block-end: 10%;
+  text-align: center;
+  z-index: var(--z-content);
+}
+.hero-index { font-family: var(--font-condensed); font-weight: 600; letter-spacing: 0.3em; color: var(--gold); font-size: 0.85rem; }
+.hero-title {
+  font-family: var(--font-ar-display);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: clamp(3rem, 6.5vw, 5rem);
+  line-height: 1.15;
+  color: var(--cream);
+  text-shadow: 0 1px 10px rgba(28, 20, 16, 0.3);
+}
+.hero-latin { font-size: clamp(1.1rem, 2.2vw, 1.5rem); }
+.hero-latin .latin-accent { color: var(--gold); }
+.hero-family { color: var(--cream); opacity: 0.85; margin-block-start: var(--space-2); }
+
+.hero-scroll {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.scroll-arrow {
+  display: grid; place-items: center;
+  inline-size: 34px; block-size: 34px; border-radius: 50%;
+  border: 1.5px solid var(--text-soft);
+}
+
+/* ---------- التوقيع ---------- */
+.signature { padding-block: var(--space-9); }
+.signature-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+.signature-text { font-family: var(--font-ar-display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.9; }
+.price-pill {
+  display: inline-flex; align-items: baseline; gap: var(--space-2);
+  margin-block: var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--accent-red);
+  border: 2px solid var(--accent-red);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-5);
+}
+.spec-rows { display: flex; flex-direction: column; }
+.spec-rows div {
+  display: flex; justify-content: space-between; gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--line);
+}
+.spec-rows dt { font-weight: 700; color: var(--text-soft); }
+.signature-photo { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 5; }
+.signature-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* ---------- المجموعة ---------- */
+.collection { padding-block: var(--space-9); }
+.collection-rail {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: var(--space-6) var(--edge);
+  scrollbar-width: thin;
+}
+.fragrance-card {
+  flex: none;
+  inline-size: clamp(220px, 26vw, 300px);
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  margin: 0;
+}
+.fragrance-card img { inline-size: 100%; block-size: 300px; object-fit: cover; }
+.fragrance-card figcaption { padding: var(--space-4); }
+.fragrance-name { font-family: var(--font-ar-display); font-weight: 700; font-size: 1.35rem; }
+.fragrance-latin { font-family: var(--font-latin-serif); font-style: italic; color: var(--accent-red); }
+.fragrance-notes { color: var(--text-soft); font-size: 0.92rem; margin-block: var(--space-1) var(--space-2); }
+.fragrance-price { font-weight: 800; color: var(--shield); font-family: var(--font-condensed); letter-spacing: 0.06em; }
+
+/* ---------- النوتات ---------- */
+.notes {
+  min-block-size: 115svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: var(--space-9);
+}
+.notes-words { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.notes-word {
+  position: absolute;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: clamp(4rem, 13vw, 11rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(28, 20, 16, 0.22);
+  white-space: nowrap;
+}
+.notes-word-1 { inset-block-start: 6%; inset-inline-start: -2%; }
+.notes-word-2 { inset-block-start: 42%; inset-inline-end: -2%; color: var(--ink); -webkit-text-stroke: 0; opacity: 0.9; }
+.notes-word-3 { inset-block-end: 4%; inset-inline-start: 8%; }
+.polaroid {
+  position: absolute;
+  z-index: 2;
+  inline-size: clamp(130px, 16vw, 210px);
+  background: #fff;
+  padding: var(--space-2) var(--space-2) var(--space-5);
+  box-shadow: var(--shadow-card);
+  margin: 0;
+}
+.polaroid img { inline-size: 100%; block-size: clamp(190px, 24vw, 300px); object-fit: cover; }
+.polaroid-a { inset-block-start: 8%; inset-inline-end: 4%; rotate: 5deg; }
+.polaroid-b { inset-block-end: 6%; inset-inline-end: 6%; rotate: -6deg; }
+.notes-copy { max-inline-size: 620px; margin-inline-start: 0; margin-inline-end: auto; }
+.notes-list { margin-block-start: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); font-weight: 600; }
+.notes-list span { font-family: var(--font-condensed); letter-spacing: 0.12em; color: var(--accent-red); font-weight: 700; }
+.notes-counter {
+  position: absolute;
+  inset-block-end: var(--space-5);
+  inset-inline-end: var(--edge);
+  z-index: var(--z-content);
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-soft);
+}
+
+/* ---------- المخطط ---------- */
+.diagram { padding-block: var(--space-9); }
+.diagram-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); align-items: center; }
+.diagram-list { display: flex; flex-direction: column; gap: var(--space-3); font-weight: 600; font-size: 1.1rem; }
+.diagram-list li { padding-block-end: var(--space-2); border-block-end: 1px solid var(--line); }
+.diagram-ring {
+  position: relative;
+  inline-size: min(440px, 88vw);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 2px dashed rgba(78, 36, 23, 0.45);
+  border-radius: 50%;
+}
+.diagram-ring-text {
+  position: absolute; inset: 0;
+  animation: ring-spin 34s linear infinite reverse;
+}
+.diagram-ring-text .ring-letter { color: var(--shield); }
+.diagram-label {
+  position: absolute;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  font-size: 0.8rem;
+  color: var(--accent-red);
+}
+.label-top { inset-block-start: 4%; inset-inline-end: 8%; }
+.label-bottom { inset-block-end: 4%; inset-inline-start: 8%; }
+
+/* ---------- المعرض ---------- */
+.worn { padding-block: var(--space-9); overflow: hidden; }
+.worn .section-title { color: var(--cream); }
+.worn .section-desc { color: #cfc4bb; }
+.worn-strip {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-block: var(--space-8) var(--space-6);
+  perspective: 1200px;
+}
+.worn-card {
+  flex: none;
+  inline-size: clamp(150px, 19vw, 240px);
+  margin: 0;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  border: 2px solid rgba(250, 244, 233, 0.5);
+  box-shadow: var(--shadow-card);
+}
+.worn-card img { inline-size: 100%; block-size: clamp(210px, 26vw, 320px); object-fit: cover; }
+.worn-card:nth-child(1) { transform: rotateY(24deg) translateY(14px); }
+.worn-card:nth-child(2) { transform: rotateY(12deg) translateY(4px); }
+.worn-card:nth-child(3) { transform: translateY(-6px); }
+.worn-card:nth-child(4) { transform: rotateY(-12deg) translateY(4px); }
+.worn-card:nth-child(5) { transform: rotateY(-24deg) translateY(14px); }
+
+/* ---------- الأتيليه ---------- */
+.atelier { padding-block: var(--space-9); }
+.atelier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+.atelier-panel { position: relative; min-block-size: 440px; margin: 0; }
+.atelier-text { display: flex; flex-direction: column; justify-content: center; }
+.atelier-text p:last-child { color: var(--text-soft); max-inline-size: 38ch; }
+.atelier-bottle { display: grid; place-items: end center; }
+.pedestal {
+  inline-size: 62%;
+  block-size: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 20, 16, 0.4), transparent 70%);
+  margin-block-end: var(--space-6);
+}
+.atelier-photo { border-radius: var(--radius-l); overflow: hidden; }
+.atelier-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.atelier-photo figcaption {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline-start: var(--space-4);
+  font-family: var(--font-condensed);
+  letter-spacing: 0.24em;
+  font-weight: 600;
+  color: var(--cream);
+  text-shadow: 0 1px 10px rgba(28, 20, 16, 0.6);
+}
+
+/* ---------- التواصل والفوتر ---------- */
+.cta { padding-block-start: var(--space-9); color: var(--cream); }
+.cta-micro {
+  display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+  font-family: var(--font-condensed); font-weight: 600; letter-spacing: 0.18em; font-size: 0.8rem;
+  color: rgba(250, 244, 233, 0.75);
+}
+.cta-title {
+  font-family: var(--font-ar-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.5vw, 5rem);
+  line-height: 1.3;
+  margin-block: var(--space-6);
+}
+.cta-title .latin-accent { color: var(--gold); }
+.cta-pill {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.42em;
+  letter-spacing: 0.14em;
+  border-radius: 999px;
+  padding: 0.18em 0.7em;
+  vertical-align: middle;
+}
+.cta-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap;
+}
+.cta-email { font-family: var(--font-latin-serif); font-style: italic; font-size: clamp(1.3rem, 3vw, 2rem); }
+.cta-round {
+  inline-size: 148px; block-size: 148px; border-radius: 50%;
+  background: var(--gold); color: var(--ink);
+  display: grid; place-items: center;
+  text-decoration: none; font-weight: 800; font-size: 1.05rem;
+  outline: 2px dashed rgba(198, 154, 63, 0.7); outline-offset: 10px;
+  animation: ring-spin 26s linear infinite reverse;
+}
+.cta-round span { animation: ring-spin 26s linear infinite; }
+.cta-intent-label { margin-block-start: var(--space-7); color: rgba(250, 244, 233, 0.8); }
+.cta-intents { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block-start: var(--space-3); }
+.intent-pill {
+  min-block-size: 48px; padding-inline: var(--space-5);
+  border-radius: 999px; border: 1.5px solid rgba(250, 244, 233, 0.55);
+  background: transparent; color: var(--cream); font-weight: 700;
+}
+.intent-pill.is-active { background: var(--cream); color: var(--burgundy); border-color: var(--cream); }
+
+.site-footer { margin-block-start: var(--space-9); border-block-start: 1px solid rgba(250, 244, 233, 0.2); padding-block: var(--space-7) var(--space-5); }
+.footer-grid { display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: var(--space-6); }
+.footer-brand { font-family: var(--font-ar-display); font-weight: 700; font-size: 2rem; }
+.footer-grid nav { display: flex; flex-direction: column; gap: var(--space-2); }
+.footer-grid nav a { text-decoration: none; color: rgba(250, 244, 233, 0.85); }
+.footer-grid nav a:hover { color: var(--gold); }
+.footer-head { font-weight: 800; margin-block-end: var(--space-2); }
+.footer-grid p { color: rgba(250, 244, 233, 0.75); }
+.footer-base { text-align: center; color: rgba(250, 244, 233, 0.55); font-size: 0.88rem; margin-block-start: var(--space-6); }
+
+/* ---------- جوال: إعادة تركيب ---------- */
+@media (max-width: 1023px) {
+  .signature-grid, .diagram-grid, .atelier-grid { grid-template-columns: 1fr; }
+  .atelier-panel { min-block-size: 320px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .notes-copy { margin-inline: auto; }
+}
+
+@media (max-width: 767px) {
+  .hero-arch { inline-size: 88vw; inset-inline-end: 6%; block-size: 62%; }
+  .hero-name { inline-size: 88vw; inset-inline-end: 6%; inset-block-end: 14%; }
+  .ring-text-wrap { display: none; }
+  .hero-title { font-size: clamp(2.7rem, 13vw, 3.6rem); }
+  .polaroid { inline-size: 118px; }
+  .polaroid-a { inset-block-start: 4%; }
+  .worn-strip { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }
+  .worn-card { inline-size: 100%; max-inline-size: 220px; transform: none !important; }
+  .worn-card:nth-child(n + 5) { display: none; }
+  .atelier-bottle { min-block-size: 380px; }
+  .cta-round { inline-size: 118px; block-size: 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-text-wrap, .diagram-ring-text, .cta-round, .cta-round span { animation: none; }
+}

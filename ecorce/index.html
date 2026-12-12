@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لِحَاء LIHA — دار عطور | ليل العنبر</title>
+  <meta name="description" content="لِحَاء — دار عطور عربية فاخرة. ليل العنبر ودخان العود وزهر البرتقال، تُركَّب على مهل وتُعبَّأ يدويًا.">
+  <meta name="theme-color" content="#FAF4E9">
+  <meta property="og:title" content="لِحَاء LIHA — ليل العنبر">
+  <meta property="og:description" content="عطور تُركَّب على مهل من اللحاء والعنبر والبخور.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 38a20 20 0 0 1 40 0' fill='none' stroke='%234E2417' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 10v10M15 18l6 8M49 18l-6 8' stroke='%23C69A3F' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 46h48' stroke='%234E2417' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    // الموقع يفتح دائمًا من الهيرو (نفس درس البورتفوليو v14)
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!location.hash) window.scrollTo(0, 0);
+    } catch (e) { /* بيئات مقيدة */ }
+  </script>
+</head>
+<body>
+  <!-- ====== اللودر ====== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-mark" viewBox="0 0 64 64" fill="none">
+        <path d="M12 38a20 20 0 0 1 40 0" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M32 10v10M15 18l6 8M49 18l-6 8" stroke="#C69A3F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8 46h48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <p class="loader-brand">لِحَاء</p>
+      <p class="loader-en" dir="ltr">LIHA — PARFUMS</p>
+    </div>
+  </div>
+
+  <!-- قماش WebGL (الزجاجة العائمة) — يُهيّأ في src/scene/bottle.js -->
+  <canvas class="webgl-canvas" id="webglCanvas" aria-hidden="true"></canvas>
+
+  <!-- ====== الهيدر ====== -->
+  <header class="site-header">
+    <div class="header-lang" role="group" aria-label="اللغة">
+      <span class="lang-on" aria-current="true">AR</span>
+      <button class="lang-off" type="button" id="langFr" aria-disabled="true" title="النسخة الفرنسية قريبًا">FR</button>
+    </div>
+    <a class="brand" href="#hero" aria-label="لِحَاء — دار العطور">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M12 38a20 20 0 0 1 40 0" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M32 10v10M15 18l6 8M49 18l-6 8" stroke="#C69A3F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M8 46h48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">لِحَاء<small dir="ltr">LIHA — PARFUMS</small></span>
+    </a>
+    <nav class="main-nav" aria-label="أقسام الموقع">
+      <a href="#collection">المجموعة</a>
+      <a href="#notes">النوتات</a>
+      <a href="#atelier">الأتيليه</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====== 1 الهيرو: درع بني + زجاجة البرطمان الداكن ====== -->
+    <section class="scene hero" id="hero" data-pose="0">
+      <div class="hero-arch" aria-hidden="true">
+        <div class="ring-text-wrap" id="ringText" aria-hidden="true"></div>
+      </div>
+      <img class="bottle-fallback" id="bottleFallback" src="images/bottle-fallback.webp" width="900" height="1200" alt="زجاجة عطر لِحَاء" hidden>
+      <div class="shell hero-grid">
+        <div class="hero-side">
+          <p class="eyebrow">المجموعة رقم ١ — عشر خلاصات من اللحاء والراتنج والجلد</p>
+          <p class="hero-place" dir="ltr">GRASSE — FRANCE</p>
+        </div>
+        <p class="hero-scroll" aria-hidden="true"><span class="scroll-arrow">←</span> مرّر للاكتشاف <span class="scroll-arrow">→</span></p>
+      </div>
+      <div class="hero-name">
+        <p class="hero-index" dir="ltr">Nº 03 / 10</p>
+        <h1 class="hero-title">دخان العود</h1>
+        <p class="hero-latin"><span class="latin-accent">Oud Fumé</span></p>
+        <p class="hero-family">شرقي · داكن · عميق</p>
+      </div>
+    </section>
+
+    <!-- ====== 2 توقيع ليل العنبر (الزجاجة تتبدل) ====== -->
+    <section class="scene signature" id="signature" data-pose="1">
+      <div class="shell signature-grid">
+        <div class="signature-copy">
+          <p class="eyebrow">التوقيع رقم ٢</p>
+          <h2 class="section-title">ليل العنبر <span class="latin-accent">Nuit d'Ambre</span></h2>
+          <p class="signature-text">لابدانوم ذهبي دفّأته الشمس، وبنزوين معسّل، وهالة من زهر البرتقال — كآخر ضوءٍ يمرّ عبر برطمان عسل متوهّج.</p>
+          <p class="price-pill"><span dir="ltr">420</span> ر.س</p>
+          <dl class="spec-rows">
+            <div><dt>الحجم</dt><dd><span dir="ltr">100</span> مل</dd></div>
+            <div><dt>التركيز</dt><dd>عطر مركز · <span dir="ltr">30%</span></dd></div>
+            <div><dt>الثبات</dt><dd>على الجلد حتى آخر اليوم</dd></div>
+          </dl>
+        </div>
+        <figure class="signature-photo">
+          <img src="images/detail/bottle-wood.webp" width="1000" height="1400" alt="زجاجة لِحَاء على خشب دافئ" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====== 3 عطور أخرى ====== -->
+    <section class="scene collection" id="collection" data-pose="2">
+      <div class="shell">
+        <p class="eyebrow">باقي المجموعة</p>
+        <h2 class="section-title">عطور <span class="latin-accent">أخرى</span> من الدار</h2>
+        <p class="section-desc">ست خلاصات تُقطّع من اللحاء والراتنج والجلد — مرّر لاستكشافها.</p>
+      </div>
+      <div class="collection-rail" id="collectionRail" role="region" aria-label="عطور المجموعة" tabindex="0">
+        <!-- تُبنى الكروت من src/data/fragrances.js -->
+      </div>
+    </section>
+
+    <!-- ====== 4 رحلة النوتات: كلمات عملاقة خلف الزجاجة ====== -->
+    <section class="scene notes" id="notes" data-pose="3">
+      <div class="notes-words" aria-hidden="true">
+        <span class="notes-word notes-word-1" dir="ltr">SANDALWOOD</span>
+        <span class="notes-word notes-word-2" dir="ltr">BENZOIN</span>
+        <span class="notes-word notes-word-3" dir="ltr">VANILLA</span>
+      </div>
+      <figure class="polaroid polaroid-a">
+        <img src="images/notes/polaroid-a.webp" width="700" height="900" alt="صورة تحريرية لعطر لِحَاء" loading="lazy" decoding="async">
+      </figure>
+      <figure class="polaroid polaroid-b">
+        <img src="images/notes/polaroid-b.webp" width="700" height="900" alt="صورة تحريرية ثانية" loading="lazy" decoding="async">
+      </figure>
+      <div class="shell notes-copy">
+        <p class="eyebrow">النوتات</p>
+        <h2 class="section-title">ثلاث حركات · توقيع واحد</h2>
+        <p class="section-desc">زهر برتقال يفتتح، قلب من العنبر والبنزوين، وقاعدة من خشب الصندل والفانيليا تبقى على الجلد حتى آخر الليل.</p>
+        <ul class="notes-list">
+          <li><span dir="ltr">ORANGE BLOSSOM</span> — زهر البرتقال</li>
+          <li><span dir="ltr">MANDARIN</span> — يوسفي أخضر</li>
+          <li><span dir="ltr">GINGER</span> — زنجبيل دافئ</li>
+          <li><span dir="ltr">BENZOIN</span> — بنزوين معسّل</li>
+          <li><span dir="ltr">VANILLA</span> — فانيليا مدخّنة</li>
+        </ul>
+      </div>
+      <p class="notes-counter" aria-hidden="true"><span id="notesCounter">000</span> / 100</p>
+    </section>
+
+    <!-- ====== 5 مخطط التركيب ====== -->
+    <section class="scene diagram" id="diagram" data-pose="4">
+      <div class="shell diagram-grid">
+        <div class="diagram-copy">
+          <p class="eyebrow">التركيبة</p>
+          <h2 class="section-title">ثلاث حركات · <span class="latin-accent">one signature</span></h2>
+          <ul class="diagram-list">
+            <li>زهر البرتقال — الافتتاح المضيء</li>
+            <li>اليوسفي والزنجبيل — القلب النابض</li>
+            <li>العنبر واللابدانوم — التوقيع الذي يبقى</li>
+          </ul>
+        </div>
+        <div class="diagram-ring" aria-hidden="true">
+          <div class="diagram-ring-text" id="ringText2"></div>
+          <span class="diagram-label label-top" dir="ltr">LABDANUM</span>
+          <span class="diagram-label label-bottom" dir="ltr">BENZOIN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 6 معرض «مُرتَدى ومحبوب» ====== -->
+    <section class="scene worn" id="worn" data-pose="5">
+      <div class="shell">
+        <p class="eyebrow">على الجلد</p>
+        <h2 class="section-title">مُرتَدى <span class="latin-accent">&amp; wanted</span></h2>
+        <p class="section-desc">صور من حملة المجموعة — صُورت في الطائف على ضوء آخر النهار.</p>
+      </div>
+      <div class="worn-strip" id="wornStrip" aria-label="معرض صور الحملة">
+        <!-- تُزرع الصور من src/data/fragrances.js -->
+      </div>
+    </section>
+
+    <!-- ====== 7 الأتيليه ====== -->
+    <section class="scene atelier" id="atelier" data-pose="6">
+      <div class="shell atelier-grid">
+        <div class="atelier-panel atelier-text">
+          <p class="eyebrow">الأتيليه</p>
+          <h2 class="section-title">في <span class="latin-accent">atelier</span></h2>
+          <p>تُركَّب عطورنا على مهل: لحاء يُنقع، راتنج يُذاب، وجلدٌ يحمل العطر حتى آخر الليل. كل زجاجة تُعبَّأ يدويًا وتُختم بالشمع.</p>
+        </div>
+        <div class="atelier-panel atelier-bottle" aria-hidden="true">
+          <div class="pedestal"></div>
+        </div>
+        <figure class="atelier-panel atelier-photo">
+          <img src="images/atelier/wood.webp" width="900" height="1200" alt="خشب وأدوات الأتيليه" loading="lazy" decoding="async">
+          <figcaption dir="ltr">ATELIER — TAIF</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====== 8 التواصل والفوتر ====== -->
+    <section class="scene cta" id="contact" data-pose="7">
+      <div class="shell">
+        <p class="cta-micro"><span>راسلنا</span><span dir="ltr">BESPOKE · BOUTIQUE · PRESS</span><span>الأتيليه مفتوح الآن</span></p>
+        <h2 class="cta-title">لنُركّب <span class="latin-accent">your</span> <span class="cta-pill" dir="ltr">AMBER</span> توقيعك</h2>
+        <div class="cta-row">
+          <p class="cta-email" dir="ltr">bonjour@liha-parfums.example</p>
+          <a class="cta-round" href="mailto:bonjour@liha-parfums.example" aria-label="راسلنا بالإيميل">
+            <span>راسلنا ←</span>
+          </a>
+        </div>
+        <p class="cta-intent-label">أكتب إليكم بخصوص —</p>
+        <div class="cta-intents" role="group" aria-label="نية المراسلة">
+          <button type="button" class="intent-pill">تركيبة خاصة</button>
+          <button type="button" class="intent-pill">استشارة خاصة</button>
+          <button type="button" class="intent-pill is-active" aria-pressed="true">زيارة الأتيليه</button>
+          <button type="button" class="intent-pill">صحافة وتجارة</button>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <div class="shell footer-grid">
+          <div>
+            <p class="footer-brand">لِحَاء</p>
+            <p>دار عطور صُنعت في الطائف<br><span dir="ltr">Maison de Parfum — Composed in Taif</span></p>
+          </div>
+          <nav aria-label="روابط الموقع">
+            <a href="#collection">المجموعة</a><a href="#notes">النوتات</a><a href="#atelier">الأتيليه</a><a href="#contact">تواصل</a>
+          </nav>
+          <div>
+            <p class="footer-head">رسائل من الأتيليه</p>
+            <p>عطور جديدة وملاحظات من التركيب — ولا شيء آخر.</p>
+          </div>
+        </div>
+        <p class="footer-base">© <span id="year">2026</span> لِحَاء LIHA — موقع تجريبي لعرض الأعمال</p>
+      </footer>
+    </section>
+  </main>
+
+  <noscript><style>.loader{display:none}</style></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
