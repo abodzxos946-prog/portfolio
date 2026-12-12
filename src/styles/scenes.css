@@ -8,17 +8,36 @@
 .scene-hero.is-pending .hero-zoom,
 .scene-hero.is-pending .hero-copy { visibility: hidden; }
 
+/* v27: الهيرو داكن كهيرو SYILVA — قاعدة ink مسطّحة، والشعاع الدافئ فوقها فقط */
 .scene-hero {
   position: relative;
   block-size: 100svh;
   overflow: hidden;
+  background: var(--ink-900);
 }
+
+.hero-light-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(148deg, transparent 8%, rgb(255 189 133 / 0.07) 22%, rgb(255 189 133 / 0.03) 40%, transparent 58%);
+}
+
+.hero-light-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-light-canvas[data-ready="true"] { opacity: 1; }
 
 .hero-zoom {
   position: absolute;
   inset: 0;
-  /* مركز الزووم = مركز الدفتر بعد نقله يمينًا تحت البراد والكوباية */
-  transform-origin: 59% 82%;
+  /* v27: مركز الزووم = مركز الدفتر داخل إطار الطاولة الجديد */
+  transform-origin: 67% 78%;
 }
 
 /* will-change فقط أثناء نشاط المشهد المثبت (choreo §12) */
@@ -32,15 +51,58 @@
   will-change: clip-path, transform;
 }
 
-/* حافة المكتب: خط أرضي خلف الدفتر يرسّخ المشهد كسطح حقيقي */
+/* حافة المكتب: خط أرضي خافت داخل الطاولة الداكنة يرسّخ المشهد كسطح حقيقي */
 .desk-edge {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: 7%;
+  inset-inline: 4%;
+  inset-block-end: 9%;
   block-size: 46px;
-  background: var(--paper-300);
-  border-block-start: 2px dashed rgb(33 17 20 / 0.35);
+  background: rgb(250 247 245 / 0.05);
+  border-block-start: 2px dashed rgb(250 247 245 / 0.22);
   opacity: 0.55;
+}
+
+/* v27: إطار طاولة العمل — لوحة داكنة أفتح قليلًا من الخلفية بمساطر أفقية/عمودية كهيرو SYILVA.
+   أدوات المكتب (صبّ/دفتر/قلم/هاتف) مُعاد تموضعها لتستقر داخل حدوده على المقاسات الثلاثة. */
+.bench-frame {
+  position: absolute;
+  inset-inline-start: 1.5%;
+  inset-inline-end: 45%;
+  inset-block-start: 11%;
+  block-size: 88%;
+  background: var(--ink-800);
+  border: 1px solid rgb(250 247 245 / 0.14);
+  border-radius: 22px;
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  pointer-events: none;
+}
+
+.ruler-x,
+.ruler-y {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 9px;
+  color: rgb(250 247 245 / 0.4);
+  pointer-events: none;
+}
+
+.ruler-x {
+  inset-block-start: 8px;
+  inset-inline-start: 34px;
+  inset-inline-end: 10px;
+  block-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ruler-y {
+  inset-block-start: 34px;
+  inset-block-end: 10px;
+  inset-inline-start: 8px;
+  inline-size: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* غبار عائم في هواء المكتب — ينساب مع الزووم (scrubbed) */
@@ -55,7 +117,7 @@
   inline-size: 7px;
   block-size: 7px;
   border-radius: 50%;
-  background: rgb(33 17 20 / 0.16);
+  background: rgb(250 247 245 / 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,10 +165,10 @@
 
 .hero-notebook {
   position: absolute;
-  /* منقول يمينًا أكثر ليستقر مباشرة تحت البراد والكوباية (طلب مالك v7) */
-  inset-inline-start: 28%;
+  /* v27: داخل إطار الطاولة (يمين الشاشة بصريًا)، تحت البراد والكوباية */
+  inset-inline-start: 21%;
   inset-block-start: 63%;
-  inline-size: 25%;
+  inline-size: 24%;
   transform: rotate(-4deg);
 }
 
@@ -125,18 +187,18 @@
 
 .hero-pencil {
   position: absolute;
-  inset-inline-start: 24%;
+  inset-inline-start: 19%;
   inset-block-start: 84%;
   /* تناسب: القلم أصغر من عرض الدفتر بوضوح (مبدأ التناسب من ملف المبادئ) */
-  inline-size: 17%;
+  inline-size: 16%;
   transform: rotate(16deg);
   filter: drop-shadow(0 10px 10px rgb(18 18 18 / 0.18));
 }
 
 .hero-phone {
   position: absolute;
-  /* مسنود على ركن الدفتر المنقول يمينًا أكثر — لا يغطي سطر الاسم في النص */
-  inset-inline-start: 24.5%;
+  /* مسنود على ركن الدفتر داخل الطاولة — لا يغطي سطر الاسم في النص */
+  inset-inline-start: 23%;
   inset-block-start: 55%;
   inline-size: 6.8%;
   transform: rotate(-14deg);
@@ -151,21 +213,33 @@
   opacity: 0;
 }
 
+/* v27: عمود نسخ أضيق كهيرو SYILVA (0.82fr مقابل 1.55fr للطاولة) ونص فاتح فوق الداكن */
 .hero-copy {
   position: absolute;
   inset-inline-end: 4%;
-  inset-block-start: 11%;
-  inline-size: 52%;
+  inset-block-start: 12%;
+  inline-size: 40%;
   z-index: var(--z-content);
+  color: var(--paper-200);
 }
+
+.scene-hero .eyebrow { color: var(--tea-300); }
 
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: var(--fs-display-xl);
-  line-height: 1.12;
+  font-size: clamp(2.6rem, 4.4vw, 4.3rem);
+  line-height: 1.05;
   letter-spacing: 0;
+  color: var(--paper-200);
 }
+
+/* منع التفاف «أصمم مواقع» لسطرين على الديسكتوب (العمود أضيق من السابق) */
+@media (min-width: 1024px) {
+  .hero-title .mask-line-inner { white-space: nowrap; }
+}
+
+.hero-title-accent { color: var(--tea-300); }
 
 /* تسطير الشاي مرسومًا أسفل الكلمات المفتاحية — لا تلوين نصي */
 .hero-title-tea {
@@ -189,14 +263,15 @@
 /* هامشية مكتوبة بخط اليد فوق المكتب */
 .hero-doodle {
   position: absolute;
-  inset-inline-end: 5%;
-  inset-block-end: 64px;
+  /* v27: نُقلت إلى ركن الطاولة السفلي الأيمن حتى لا تزاحم صف الثقة يسارًا */
+  inset-inline-start: 5%;
+  inset-block-end: 4.5%;
   z-index: var(--z-content);
   display: flex;
   align-items: center;
   gap: var(--space-2);
   transform: rotate(-3deg);
-  color: var(--text-accent-small);
+  color: var(--tea-300);
   font-weight: 600;
   font-size: var(--fs-small);
 }
@@ -215,7 +290,8 @@
   margin-block-start: var(--space-5);
   font-size: var(--fs-lead);
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-on-inverse-muted);
+  max-inline-size: 30rem;
 }
 
 .hero-actions {
@@ -225,6 +301,48 @@
   margin-block-start: var(--space-6);
 }
 
+/* v27: أزرار الهيرو فوق الداكن — الأساسي كرزي عميق مقروء، والشبحي حدّ فاتح شفاف */
+.scene-hero .hero-actions .btn {
+  background: var(--tea-700);
+  border-color: var(--tea-700);
+  color: #ffffff;
+}
+
+.scene-hero .hero-actions .btn:hover { background: var(--tea-600); }
+
+.scene-hero .hero-actions .btn--ghost {
+  background: transparent;
+  color: var(--paper-200);
+  border-color: rgb(250 247 245 / 0.45);
+}
+
+.scene-hero .hero-actions .btn--ghost:hover { background: rgb(250 247 245 / 0.08); }
+
+/* v27: صف الثقة (hero-trust) كهيرو SYILVA — بنود واقعية عن طريقة العمل */
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+  padding: 0;
+  list-style: none;
+  color: var(--text-on-inverse-muted);
+  font-size: 0.85rem;
+}
+
+.hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-trust svg {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  color: var(--tea-300);
+}
+
 .scroll-hint {
   position: absolute;
   inset-inline-end: 4%;
@@ -232,7 +350,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  color: var(--text-accent-small);
+  color: var(--tea-300);
   font-weight: 600;
   font-size: var(--fs-small);
   z-index: var(--z-content);
@@ -247,43 +365,99 @@
 /* تابلت */
 @media (max-width: 1023px) {
   .pour-scene { inline-size: 56%; }
-  .hero-copy { inline-size: 52%; inset-block-start: 10%; }
-  .hero-notebook { inline-size: 34%; inset-inline-start: 29%; inset-block-start: 60%; }
-  .hero-pencil { inline-size: 22%; inset-inline-start: 23%; }
-  .hero-phone { inline-size: 7.5%; inset-inline-start: 25%; inset-block-start: 52%; }
+  .scene-hero .bench-frame { inset-inline-end: 42%; }
+  .hero-copy { inline-size: 42%; inset-block-start: 12%; }
+  .hero-title { font-size: clamp(2.3rem, 5.4vw, 3.4rem); }
+  .hero-notebook { inline-size: 30%; inset-inline-start: 18%; inset-block-start: 60%; }
+  .hero-pencil { inline-size: 20%; inset-inline-start: 16%; }
+  .hero-phone { inline-size: 7.5%; inset-inline-start: 20%; inset-block-start: 52%; }
+}
+
+/* v27 تابلت عمودي: تكديس كامل كهيرو SYILVA عند ≤1023 (نسخ أعلى ثم طاولة أسفل) —
+   العمودان في 768 عمودي كانا يكسرا سطر العنوان ويقصّان الإبريق على حدّ الإطار. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .hero-copy {
+    inset-inline: var(--edge);
+    inline-size: auto;
+    inset-block-start: 11%;
+  }
+
+  .hero-title { font-size: clamp(2.6rem, 8.5vw, 3.8rem); }
+  .hero-zoom { transform-origin: 29% 84%; }
+
+  #hero .bench-frame {
+    left: var(--edge);
+    right: var(--edge);
+    inset-block-start: 55%;
+    block-size: 41%;
+  }
+
+  /* داخل الإطار العمودي: صبّ أعلى اليمين ودفتر أسفل اليسار — بلا تغطية متبادلة */
+  .pour-scene {
+    inset-inline-start: 4%;
+    inset-block-start: 57%;
+    inline-size: 54%;
+  }
+
+  .hero-notebook {
+    inset-inline-start: 52%;
+    inset-block-start: 75%;
+    inline-size: 38%;
+  }
+
+  .hero-pencil {
+    inset-inline-start: 38%;
+    inset-block-start: 88%;
+    inline-size: 24%;
+  }
+
+  .hero-phone { display: none; }
 }
 
 /* جوّال: إعادة تركيب عمودية لا تصغير (Choreographer §11) */
 @media (max-width: 767px) {
   .hero-copy {
     inset-inline: var(--edge);
-    inset-block-start: 10.5svh;
+    inset-block-start: 11svh;
     inline-size: auto;
   }
 
-  .hero-title { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .scene-hero .eyebrow-rest { display: none; }
+
+  .hero-title { font-size: clamp(2.4rem, 10vw, 3rem); }
   .eyebrow { font-size: 0.75rem; margin-block-end: var(--space-2); }
   .hero-sub { margin-block-start: var(--space-2); font-size: 1.0625rem; }
   .hero-actions { margin-block-start: var(--space-3); flex-wrap: nowrap; }
   .hero-actions .btn { flex: 1 1 0; padding-inline: var(--space-3); min-block-size: 48px; }
+  .hero-trust { display: none; }
   .scroll-hint { display: none; }
 
+  /* v27 جوّال: الطاولة شريط سفلي بعرض المحتوى تحت النسخ — نفس تكديس هيرو SYILVA.
+     فيزيائي + بخصوصية #hero: المُصغِّر يُبقي اختصار inset-inline منطقيًا فيخرج
+     مهزومًا أمام قاعدة التابلت المُحوّلة :lang (left:42%) — تحقّقنا في dist. */
+  #hero .bench-frame {
+    left: var(--edge);
+    right: var(--edge);
+    inset-block-start: 48%;
+    block-size: 48%;
+  }
+
   .pour-scene {
-    inset-inline-start: 7%;
-    inset-block-start: 49%;
-    inline-size: 86%;
+    inset-inline-start: 6%;
+    inset-block-start: 45%;
+    inline-size: 88%;
   }
 
   .hero-notebook {
-    inset-inline-start: 3%;
-    inset-block-start: 74%;
-    inline-size: 70%;
+    inset-inline-start: 8%;
+    inset-block-start: 69%;
+    inline-size: 66%;
   }
 
   .hero-pencil {
-    inset-inline-start: 9%;
-    inset-block-start: 89%;
-    inline-size: 38%;
+    inset-inline-start: 12%;
+    inset-block-start: 88%;
+    inline-size: 34%;
   }
 
   .hero-phone { display: none; }

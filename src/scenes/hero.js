@@ -4,6 +4,10 @@
 // والقلم يتدحرج بعيدًا عن الغلاف أثناء فتح الدفتر (تفاعل ثانوي واقعي).
 // 0–16% سفر البراد · 15–26% ميل · 24–42% صبّ وامتلاء · 43–56% عودة وبخار ·
 // 59–100% خروج العنوان + زووم + فتح الدفتر (القلم يبتعد) + طائرة
+// v27: الهيرو داكن كهيرو SYILVA — ضوء نافذة + إطار طاولة + دخول عنوان مقنّع
+// (الدخول الزمني الوحيد هنا كاللودر؛ بقية القصة سكرول scrubbed كما هي).
+
+import { initWindowLight } from '../window-light.js';
 
 const RIBBON_A = 'M426,146 C440,162 448,178 453,191 C458,202 464,208 470,211 C477,213 482,211 480,205 C472,188 462,168 447,156 C438,149 430,147 426,146 Z';
 const RIBBON_B = 'M426,146 C444,161 452,177 457,190 C462,201 467,207 472,210 C479,212 483,210 481,204 C474,187 465,167 448,154 C439,147 430,146 426,146 Z';
@@ -38,6 +42,13 @@ export function initHero(ctx) {
   const hint = scope.querySelector('#scrollHint');
   const underline = scope.querySelector('.hero-underline');
 
+  // v27: شعاع النافذة يُهيَّأ هنا (حزمة الهيرو الكسولة) ويُفتتح مع الدخول
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const light = initWindowLight(scope.querySelector('.hero-light-canvas'), { reduced, finePointer });
+  const maskInners = scope.querySelectorAll('.mask-line-inner');
+  const copyEntrance = scope.querySelectorAll('.hero-copy .eyebrow, .hero-sub, .hero-actions, .hero-trust');
+  const benchFrame = scope.querySelector('.bench-frame');
+
   const LIQ_FULL_Y = 230; // امتلاء 80% من مقصّ الزجاج (≈206–329)
   const LIQ_BASE_Y = 328;
 
@@ -61,6 +72,8 @@ export function initHero(ctx) {
     gsap.set(open, { opacity: 1, scaleX: 1, transformOrigin: '100% 50%' });
     gsap.set(plane, { opacity: 0 });
     gsap.set(pencil, { x: 0, y: 0, rotation: 16 });
+    gsap.set(maskInners, { yPercent: 0 });
+    light.setLit(true);
     return;
   }
 
@@ -77,6 +90,13 @@ export function initHero(ctx) {
   gsap.set(closed, { scaleX: 1, transformOrigin: '100% 50%' });
   gsap.set(plane, { opacity: 0 });
   gsap.set(pencil, { rotation: 16 });
+
+  // دخول العنوان المقنّع كهيرو SYILVA (زمني وحيد عند التهيئة — لا يلمس خط السكرول)
+  gsap.set(maskInners, { yPercent: 115 });
+  light.setLit(true);
+  gsap.to(maskInners, { yPercent: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out', delay: 0.1 });
+  gsap.from(copyEntrance, { y: 18, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', delay: 0.25 });
+  if (benchFrame) gsap.from(benchFrame, { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', delay: 0.4 });
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },

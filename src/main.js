@@ -15,6 +15,8 @@ import { CONFIG } from './content.js';
 // — حتى لا تتنافس تهيئة الـpins مع أول رسم (LCP/TBT)، وتُوفَّر كاملة على الجوال الاستاتيكي.
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
+// v26: تجاهل قفزات شريط عنوان الجوال حتى لا يعيد حساب الـpins مع كل سكرول صغير
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // v14: دفاع ثانٍ بعد سكربت الهيدر — الموقع يفتح على الهيرو دائمًا (بلا استرجاع موضع سابق)
@@ -121,8 +123,21 @@ if (!reduced) {
 const ctx = { gsap, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, reduced, mm, lenis };
 
 // ---------- مشاهد التمرير ----------
-// الهيرو والسكتش فورًا (حزم منفصلة تُحمّل بالتوازي مع اللودر)؛ الباقي في الخمول.
-Promise.all([import('./scenes/hero.js'), import('./scenes/sketch.js')])
+// v26 (إصلاح جذر «كل حاجة بايظة عند الفتح وتتصلح بـF12»): الهيرو والسكتش لا يُهيّآن إلا بعد
+// استقرار الخطوط والتحميل — حساب مواضع الـpins قبل ذلك كان يلتقط مقاسات خاطئة (خطوط بديلة/نافذة
+// لم تستقر) ولا يصححها إلا تغيير مقاس لاحق. اللودر يغطي الفترة عادة، وسقف 2.5s يمنع تعليقًا أبديًا.
+const sceneSettle = Promise.all([
+  document.fonts?.ready ?? Promise.resolve(),
+  new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else {
+      window.addEventListener('load', resolve, { once: true });
+      setTimeout(resolve, 2500);
+    }
+  }),
+]);
+sceneSettle
+  .then(() => Promise.all([import('./scenes/hero.js'), import('./scenes/sketch.js')]))
   .then(([heroMod, sketchMod]) => {
     heroMod.initHero(ctx);
     sketchMod.initSketch(ctx);
@@ -443,5 +458,30 @@ document.querySelector('#toTop')?.addEventListener('click', () => {
 })();
 
 // ---------- تحديث القياسات بعد الخطوط والصور ----------
+// v26 شبكة أمان شاملة: أي تغيّر مقاس فعلي (تكبير النافذة، شريط متصفح، تدوير، عودة للتويب)
+// يعيد حساب الـpins بعد مهلة قصيرة — بنفس منطق أيقونة الديفايس التي كانت «تصلح» كل شيء يدويًا.
+// حارس المقاس يمنع حلقة لا نهائية (الـrefresh نفسه يغيّر ارتفاع الجسم بإضافة مساحات الـpin).
+let refreshTimer = 0;
+let lastMeasuredSize = '';
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => {
+    const size = `${document.body.scrollWidth}x${document.body.scrollHeight}`;
+    if (size !== lastMeasuredSize) {
+      lastMeasuredSize = size;
+      ScrollTrigger.refresh();
+    }
+  }, 180);
+}
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
-window.addEventListener('load', () => ScrollTrigger.refresh());
+window.addEventListener('load', () => {
+  ScrollTrigger.refresh();
+  setTimeout(() => ScrollTrigger.refresh(), 1200);
+  setTimeout(() => ScrollTrigger.refresh(), 3500);
+});
+new ResizeObserver(scheduleRefresh).observe(document.body);
+window.visualViewport?.addEventListener('resize', scheduleRefresh);
+window.addEventListener('orientationchange', scheduleRefresh);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) scheduleRefresh();
+});
