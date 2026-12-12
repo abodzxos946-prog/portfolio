@@ -103,13 +103,14 @@ applyConfig();
 let lenis = null;
 if (!reduced) {
   // v16 (قرار مالك): إبطاء إضافي 60% على الجوال فقط — اللمس الطبيعي كان يتجاهل touchMultiplier،
-  // فـsyncTouch يُفعَّل للشاشات اللمسية/الجوال بمضاعف 0.4 (قياس قبل: سحبة 420px =‏ 405px سكرول)
+  // فـsyncTouch يُفعَّل للشاشات اللمسية/الجوال بمضاعف 0.44 (قياس قبل: سحبة 420px =‏ 405px سكرول؛
+  // كان 0.4 ثم زاده المالك 10% — انظر ملحق v17 في REVIEW)
   const mobileScroll = matchMedia('(pointer: coarse), (max-width: 1023px)').matches;
   lenis = new Lenis({
     duration: 2.4,
     smoothWheel: true,
     wheelMultiplier: 0.35,
-    touchMultiplier: mobileScroll ? 0.4 : 0.35,
+    touchMultiplier: mobileScroll ? 0.44 : 0.35,
     syncTouch: mobileScroll,
   });
   lenis.on('scroll', ScrollTrigger.update);
