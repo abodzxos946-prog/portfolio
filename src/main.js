@@ -141,12 +141,14 @@ function initDeferredScenes() {
     import('./scenes/work.js'),
     import('./scenes/services-plane.js'),
     import('./scenes/contact.js'),
+    import('./curved-ribbon.js'),
   ])
-    .then(([work, servicesPlane, contact]) => {
+    .then(([work, servicesPlane, contact, ribbon]) => {
       work.initWork(ctx);
       servicesPlane.initServices(ctx);
       servicesPlane.initPlane(ctx);
       contact.initContact(ctx);
+      ribbon.initCurvedRibbon(ctx);
       ScrollTrigger.refresh();
     })
     .catch(() => {

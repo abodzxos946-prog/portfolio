@@ -641,3 +641,67 @@
   .step-3 { inset-inline-start: 5%; inset-block-start: 52%; }
   .step-4 { inset-inline-start: 36%; inset-block-start: 72%; }
 }
+
+/* ============================================================
+   v20 — الشريط المنحني (curved-ribbon): كتلة معزولة قابلة للإزالة
+   المنطق في src/curved-ribbon.js. حذف السيكشن + هذه الكتلة + سطر
+   الاستيراد في main.js يُعيد كل شيء للأصل دون أثر على المشاهد الأخرى.
+   ============================================================ */
+
+.scene-ribbon {
+  background: var(--ink-900);
+  padding-block: var(--space-9) var(--space-7);
+  overflow: hidden;
+}
+
+.scene-ribbon .section-title { color: var(--paper-50); }
+.scene-ribbon .eyebrow { color: var(--tea-300); }
+
+.ribbon-desc { color: #d8c2bc; margin-block-end: var(--space-6); }
+
+.ribbon-stage {
+  position: relative;
+  block-size: clamp(300px, 42vw, 460px);
+}
+
+.ribbon-track {
+  position: absolute;
+  inset: 0;
+}
+
+.ribbon-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: clamp(170px, 24vw, 290px);
+  margin: 0;
+  border: 2px solid var(--paper-50);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--paper-50);
+  box-shadow: var(--shadow-device);
+  will-change: transform, opacity;
+}
+
+.ribbon-card img {
+  inline-size: 100%;
+  block-size: clamp(170px, 30vw, 250px);
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.ribbon-card figcaption {
+  background: var(--ink-900);
+  color: var(--paper-50);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .ribbon-stage { block-size: 320px; }
+  .ribbon-card { inline-size: 150px; }
+  .ribbon-card img { block-size: 190px; }
+}
