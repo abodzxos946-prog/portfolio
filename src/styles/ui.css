@@ -142,7 +142,7 @@
   .scene-services .section-title br { display: none; }
 }
 
-/* ---------- الأدوات: مدار دائري دوّار على أرضية داكنة (v18) ---------- */
+/* ---------- الأدوات: شرائط متحركة لا نهائية على أرضية داكنة (v19) ---------- */
 .scene-tools {
   padding-block: var(--space-9) var(--space-10);
   overflow: hidden;
@@ -154,90 +154,94 @@
 
 .tools-head { margin-block-end: var(--space-7); }
 
-/* v18 (قرار مالك): مدار دائري مغلق — كلمات الأدوات تلف حول المركز بلا نهاية،
-   والمساحة الممتلئة هي المشهد نفسه (لا شريطين أفقيين وسط فراغ) */
-.tools-orbit {
-  position: relative;
-  block-size: clamp(380px, 56vw, 580px);
-  margin-block-start: var(--space-4);
-}
-
-.tools-orbit-ring {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: min(78%, 560px);
-  aspect-ratio: 1;
-  translate: 50% -50%;
-  border: 2px dashed rgba(246, 207, 200, 0.35);
-  border-radius: 50%;
-  animation: tools-spin-rev 70s linear infinite;
-}
-
-@keyframes tools-spin-rev {
-  to { transform: rotate(-360deg); }
-}
-
-.tools-orbit-center {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  translate: 50% -50%;
-  inline-size: 168px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--paper-200);
-  color: var(--ink-900);
+/* v19 (قرار مالك): شرائط متحركة لا نهائية مثل شريط صُبحيّة المرجعي —
+   ثلاثة شرائط مالية السيكشن، كلٌّ باتجاهه، بحلقة CSS سلسة (-50% بين نسختين متطابقتين) */
+.tools-strips {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  text-align: center;
-  box-shadow: var(--shadow-device);
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
 }
 
-.tools-orbit-center svg { inline-size: 40px; block-size: 40px; color: var(--ink-900); }
-.tools-orbit-count { font-family: var(--font-display); font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--tea-700); }
-.tools-orbit-center p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+.tools-strip {
+  /* ltr مقصود على الحاوية: المسار أعرض من الشاشة، ومحاذاة RTL كانت تبدأه من خارج اليسار فتفرغ الحلقة */
+  direction: ltr;
+  overflow: hidden;
+  padding-block: var(--space-3);
+  border-block: 1px solid rgba(250, 247, 245, 0.14);
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to left, transparent, #000 6%, #000 94%, transparent);
+}
 
-.tools-orbit-word {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
-  line-height: 1.15;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--tea-300);
+.tools-strip-track {
+  display: flex;
+  inline-size: max-content;
+  animation: tools-auto 30s linear infinite;
   will-change: transform;
 }
 
-.tools-orbit-word.is-filled {
-  color: var(--paper-50);
+.tools-strip--rev .tools-strip-track { animation-direction: reverse; }
+
+@keyframes tools-auto {
+  to { transform: translateX(-50%); }
+}
+
+.tools-strip-group {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  padding-inline-end: 2.75rem;
+}
+
+.tools-strip-group span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--tea-300);
+}
+
+.tools-strip-group i {
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  background: var(--tea-400);
+  flex: none;
+}
+
+/* الشريط الأحمر الصريح مثل مرجع صُبحيّة */
+.tools-strip--red {
+  background: var(--tea-400);
+  border-block-color: transparent;
+}
+
+.tools-strip--red .tools-strip-group span {
+  color: #fff;
+  -webkit-text-stroke: 0;
+}
+
+.tools-strip--red .tools-strip-group i { background: #fff; }
+
+/* الشريط الفاتح */
+.tools-strip--light { background: var(--paper-200); }
+
+.tools-strip--light .tools-strip-group span {
+  color: var(--ink-900);
   -webkit-text-stroke: 0;
 }
 
 @supports not (-webkit-text-stroke: 1px black) {
-  .tools-orbit-word { color: #c98a84; }
-  .tools-orbit-word.is-filled { color: var(--paper-50); }
-}
-
-.tools-orbit-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  inline-size: 11px;
-  block-size: 11px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  background: var(--tea-400);
+  .tools-strip-group span { color: #c98a84; }
+  .tools-strip--red .tools-strip-group span,
+  .tools-strip--light .tools-strip-group span { color: inherit; }
+  .tools-strip--red .tools-strip-group span { color: #fff; }
+  .tools-strip--light .tools-strip-group span { color: var(--ink-900); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tools-orbit-ring { animation: none; }
+  .tools-strip-track { animation: none; }
 }
 
 /* ---------- التواصل ---------- */
