@@ -15,8 +15,9 @@ node scripts/qa-check.mjs  # QA (يحتاج preview شغالًا)
 ## المعمار
 | الجزء | أين |
 |---|---|
-| المشهد ثلاثي الأبعاد (زجاجتان إجرائيتان + أقمار + ظل) | `src/scene/bottle.js` |
-| برومبتات الوضعيات بين السيكشنات | `makePoses` في نفس الملف |
+| ضوء النافذة WebGL2 (خلفية الهيرو) | `src/scene/window-light.js` |
+| طاولة العطور والدوك (Forge-style) | `src/scene/bench.js` |
+| كاروسيل الكوفر فلو | `src/scene/coverflow.js` |
 | بيانات العطور والمعرض | `src/data/fragrances.js` |
 | التوكنات والخطوط | `src/styles/tokens.css` + `fonts.css` (مولَّدة بـ`scripts/fetch-fonts.py`) |
 | الصور | `public/images/` — المصادر والتحويل في `scripts/source-images.py` و`IMAGE_MANIFEST.md` |

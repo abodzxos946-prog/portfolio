@@ -1,21 +1,22 @@
-/* توكينات «لِحَاء» — فاخر دافئ مسطّح (كريمي/بني/عنبري/ذهبي/عنابي/حبري) */
+/* توكينات «لِحَاء» v22 — أسود فاخر + عنابي + أبيض مائل (طلب مالك) */
 :root {
+  --page: #0b090a;
+  --card: #1d1114;
+  --burgundy: #590d22;
+  --burgundy-deep: #6b1426;
+  --ink: #f8f9fa;
+  --grey: #aaa7a3;
+  --accent: #e0483e;
+  --gold: #c69a3f;
+  --line: rgba(248, 249, 250, 0.16);
   --cream: #faf4e9;
   --cream-soft: #f8efe2;
-  --ink: #1c1410;
-  --shield: #4e2417;
-  --shield-deep: #3a1a10;
-  --amber: #e39a2e;
-  --gold: #c69a3f;
-  --burgundy: #5e0f18;
-  --accent-red: #9e1b30;
-  --text-soft: #6b5a4e;
-  --line: rgba(28, 20, 16, 0.16);
+  --dark-text: #1c1410;
+  --ink-dark: #1c1410;
 
-  --font-ar-display: "Amiri", serif;
+  --font-display: "Oswald", "IBM Plex Sans Arabic", sans-serif;
   --font-body: "IBM Plex Sans Arabic", sans-serif;
   --font-latin-serif: "Playfair Display", serif;
-  --font-condensed: "Oswald", sans-serif;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
@@ -23,6 +24,7 @@
   --container-max: 1320px;
   --header-h: 68px;
   --radius-s: 4px; --radius-m: 8px; --radius-l: 12px;
-  --shadow-card: 0 18px 44px -16px rgba(28, 20, 16, 0.35);
-  --z-bg: 0; --z-canvas: 40; --z-content: 5; --z-header: 100; --z-loader: 300;
+  --shadow-card: 0 18px 44px -16px rgba(0, 0, 0, 0.7);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --z-canvas: 1; --z-content: 5; --z-header: 100; --z-loader: 300;
 }

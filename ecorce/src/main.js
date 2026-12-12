@@ -1,46 +1,28 @@
 // ============================================================
-// main.js — منسّق «لِحَاء»: لودر + Lenis/GSAP + محتوى ديناميكي + مشهد الزجاجة
+// main.js — منسّق «لِحَاء» v22: سبلاش Forge + ضوء نافذة + طاولة + Coverflow
 // ============================================================
 import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { GALLERY } from './data/fragrances.js';
-import { initOrbitMenu } from './scene/orbit-menu.js';
+import { initWindowLight } from './scene/window-light.js';
+import { initBench } from './scene/bench.js';
+import { initCoverflow } from './scene/coverflow.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 try {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) window.scrollTo(0, 0);
-} catch { /* بيئات مقيدة */ }
+} catch { /* restricted */ }
 
-/* ---------- اللودر (≤1.2s، يُكتب عند بدء الانسحاب فقط) ---------- */
-const loader = document.querySelector('#loader');
-let loaderDone = false;
-function finishLoader() {
-  if (loaderDone) return;
-  loaderDone = true;
-  try { sessionStorage.setItem('liha-loader-seen', '1'); } catch { /* وضع خاص */ }
-  loader.classList.add('is-done');
-  setTimeout(() => loader.remove(), 800);
-}
-let seenBefore = false;
-try { seenBefore = Boolean(sessionStorage.getItem('liha-loader-seen')); } catch { seenBefore = false; }
-if (seenBefore || reduced) {
-  loader.remove();
-  loaderDone = true;
-} else {
-  window.addEventListener('load', () => setTimeout(finishLoader, 350), { once: true });
-  setTimeout(finishLoader, 1150);
-}
-
-/* ---------- Lenis + GSAP ---------- */
+/* ---------- Lenis + GSAP (سرعة مُراجَعة ومقاسة — انظر PROGRESS خطوة 7/9) ---------- */
 let lenis = null;
 if (!reduced) {
   const mobileScroll = matchMedia('(pointer: coarse), (max-width: 1023px)').matches;
-  // إيقاع فاخر هادئ (مُراجَع ومقاس في خطوة 7): أبطأ من الإعداد الأولي بـ~30%
   lenis = new Lenis({
     duration: 2.2,
     smoothWheel: true,
@@ -62,15 +44,39 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   });
 });
 
-/* ---------- منيو العطور الدائري + معرض الحملة ---------- */
-initOrbitMenu({ reduced });
+/* ---------- حقيبة التسوق (تجريبية محلية) ---------- */
+let bagCount = 0;
+const bagBadge = document.querySelector('#bagCount');
+const toastEl = document.querySelector('#toast');
+let toastTimer = 0;
+function showToast(text) {
+  document.querySelector('#toastText').textContent = text;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+}
+window.addEventListener('liha:add-bag', (e) => {
+  bagCount += 1;
+  bagBadge.hidden = false;
+  bagBadge.textContent = String(bagCount);
+  showToast(`Added ${e.detail?.name ?? 'perfume'} to your bag ✓`);
+});
+window.addEventListener('liha:add-kit', (e) => {
+  const n = Array.isArray(e.detail) ? e.detail.length : 0;
+  if (!n) return;
+  bagCount += n;
+  bagBadge.hidden = false;
+  bagBadge.textContent = String(bagCount);
+  showToast(`Added ${n} ${n === 1 ? 'perfume' : 'perfumes'} to your bag ✓`);
+});
 
+/* ---------- معرض الحملة ---------- */
 document.querySelector('#wornStrip').innerHTML = GALLERY.map((g) => `
   <figure class="worn-card"><img src="${g.src}" alt="${g.alt}" width="700" height="900" loading="lazy" decoding="async"></figure>`).join('');
 
-/* ---------- حروف الحلقات (بديل textPath الموثوق) ---------- */
+/* ---------- حلقة نصية للمخطط ---------- */
 function buildRing(container, phrase) {
-  if (!container) return () => {};
+  if (!container) return;
   const letters = [...phrase].map((ch) => {
     const s = document.createElement('span');
     s.className = 'ring-letter';
@@ -90,9 +96,7 @@ function buildRing(container, phrase) {
   layout();
   window.addEventListener('resize', layout);
   document.fonts?.ready.then(layout);
-  return layout;
 }
-buildRing(document.querySelector('#ringText'), 'LIHA · MAISON DE PARFUM · GRASSE · TAIF · ');
 buildRing(document.querySelector('#ringText2'), 'LABDANUM · BENZOIN · SANDALWOOD · VANILLA · ');
 
 /* ---------- أزرار النية ---------- */
@@ -107,28 +111,123 @@ document.querySelectorAll('.intent-pill').forEach((btn) => {
   });
 });
 
-/* ---------- مشهد الزجاجة (حزمة كسولة بعد أول رسم) ---------- */
-const notesCounter = document.querySelector('#notesCounter');
-document.fonts?.ready.then(() => {
-  const kickoff = () => {
-    import('./scene/bottle.js')
-      .then((mod) => mod.initBottleScene({
-        gsap, ScrollTrigger, reduced,
-        onNotesProgress: (t) => {
-          if (notesCounter) notesCounter.textContent = String(Math.round(t * 100)).padStart(3, '0');
-        },
-      }))
-      .catch(() => {
-        document.documentElement.classList.add('webgl-failed');
-        const fb = document.querySelector('#bottleFallback');
-        if (fb) fb.hidden = false;
-      });
-  };
-  if (window.requestIdleCallback) window.requestIdleCallback(kickoff, { timeout: 1800 });
-  else setTimeout(kickoff, 500);
-});
+/* ---------- ضوء النافذة + الطاولة + الكاروسيل ---------- */
+const light = initWindowLight(document.querySelector('#lightCanvas'), { reduced, finePointer });
+initBench({ gsap, reduced, finePointer });
+initCoverflow({ reduced });
 
-/* ---------- حركات الكشف والبارالاكس ---------- */
+/* ---------- سبلاش Forge + دخول الهيرو ---------- */
+const splashEl = document.querySelector('#splash');
+const splashWord = document.querySelector('#splashWord');
+const COOLING = ['#FFF6DD', '#FFC285', '#E0483E', '#F8F9FA'];
+let heroLit = false;
+
+function heroIntro() {
+  if (heroLit) return;
+  heroLit = true;
+  light.setLit(true);
+  if (reduced) {
+    gsap.set('.mask-inner', { yPercent: 0 });
+    return;
+  }
+  gsap.to('.mask-inner', { yPercent: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
+  gsap.fromTo('.bench-photo', { scale: 1.08, filter: 'blur(14px)', opacity: 0.01 },
+    { scale: 1, filter: 'blur(0px)', opacity: 1, duration: 1.4, ease: 'power3.out' });
+  gsap.from(['.eyebrow', '.hero-sub', '.hero-ctas', '.trust-row'], { y: 18, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', delay: 0.15 });
+  gsap.from(['.picker-row', '.bench-frame', '.kit-dock'], { y: 24, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out', delay: 0.35 });
+}
+gsap.set('.mask-inner', { yPercent: 108 });
+
+function endSplash(instant) {
+  if (!splashEl || splashEl.dataset.done) return;
+  splashEl.dataset.done = '1';
+  try { sessionStorage.setItem('liha-splash-seen', '1'); } catch { /* blocked */ }
+  if (instant) {
+    splashEl.remove();
+    heroIntro();
+    return;
+  }
+  const word = splashWord.getBoundingClientRect();
+  const logo = document.querySelector('.brand-word')?.getBoundingClientRect();
+  heroIntro();
+  if (logo && word.height > 0) {
+    gsap.to(splashWord, {
+      x: logo.left - word.left,
+      y: logo.top - word.top,
+      scale: logo.height / word.height,
+      transformOrigin: '0% 0%',
+      duration: 0.9,
+      ease: 'power4.inOut',
+    });
+  }
+  gsap.to(splashEl, {
+    opacity: 0, duration: 0.9, ease: 'power2.inOut', delay: 0.15,
+    onComplete: () => splashEl.remove(),
+  });
+}
+
+let seenSplash = false;
+try { seenSplash = Boolean(sessionStorage.getItem('liha-splash-seen')); } catch { seenSplash = false; }
+const skipSplash = reduced || seenSplash || document.documentElement.hasAttribute('data-nosplash') ||
+  matchMedia('(max-width: 1023px)').matches;
+
+if (!splashEl || skipSplash) {
+  splashEl?.remove();
+  heroIntro();
+} else {
+  const brand = 'LIHA';
+  const FIRST = 0.3; const EVERY = 0.17; const STRIKE = 0.42;
+  const rand = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  [...brand].forEach((ch, i) => {
+    const wrap = document.createElement('span');
+    wrap.className = 'splash-letter';
+    wrap.textContent = ch;
+    splashWord.appendChild(wrap);
+    gsap.set(wrap, { opacity: 0, transformOrigin: '50% 100%' });
+    const at = FIRST + i * EVERY;
+    gsap.timeline({ delay: at })
+      .to(wrap, { opacity: 1, duration: 0.05 })
+      .fromTo(wrap, { y: '-0.32em', scaleY: 1.1, scaleX: 0.94 },
+        { y: '0em', scaleY: 0.82, scaleX: 1.14, duration: STRIKE * 0.35, ease: 'power2.out' })
+      .to(wrap, { scaleY: 1, scaleX: 1, duration: STRIKE * 0.65, ease: 'elastic.out(1, 0.55)' })
+      .to(wrap, { color: COOLING[3], duration: 1.2 }, at);
+    // شرارات عند نقطة الضربة
+    for (let s = 0; s < 9; s++) {
+      const spark = document.createElement('span');
+      spark.className = 'splash-spark';
+      const size = 2 + 2.5 * rand(i * 17 + s * 5);
+      spark.style.width = `${size}px`;
+      spark.style.height = `${size}px`;
+      wrap.appendChild(spark);
+      const angle = -Math.PI * (0.1 + 0.8 * rand(i * 31 + s));
+      const speed = 50 + 90 * rand(i * 7 + s * 3);
+      const fall = 30 + 50 * rand(i * 11 + s * 7);
+      spark.animate([
+        { opacity: 0, transform: 'translate(0,0)' },
+        { opacity: 1, transform: 'translate(0,0)', offset: 0.02 },
+        { opacity: 1, transform: `translate(${Math.cos(angle) * speed * 0.6}px, ${Math.sin(angle) * speed * 0.6}px)` },
+        { opacity: 0, transform: `translate(${Math.cos(angle) * speed}px, ${Math.sin(angle) * speed + fall}px)` },
+      ], { duration: 550 + 350 * rand(s * 3 + i), delay: (at + STRIKE * 0.35) * 1000, fill: 'both', easing: 'ease-out' });
+    }
+  });
+  const dot = document.createElement('span');
+  dot.className = 'splash-dot';
+  dot.textContent = '.';
+  splashWord.appendChild(dot);
+  const dotAt = FIRST + brand.length * EVERY + 0.06;
+  gsap.set(dot, { opacity: 0 });
+  gsap.fromTo(dot, { opacity: 0, y: '-1.6em' },
+    { opacity: 1, y: '0em', duration: 0.48, delay: dotAt, ease: 'power2.in' });
+  gsap.fromTo('.splash-sub', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: dotAt });
+
+  const handoffAt = (dotAt + 0.48 + 0.5) * 1000;
+  const handoffTimer = setTimeout(() => endSplash(false), handoffAt);
+  const skip = () => { clearTimeout(handoffTimer); endSplash(true); };
+  splashEl.addEventListener('pointerdown', skip, { once: true });
+  window.addEventListener('keydown', skip, { once: true });
+}
+
+/* ---------- كشف الأقسام وبارالاكس ---------- */
 if (!reduced) {
   const reveal = (selector) => gsap.utils.toArray(selector).forEach((el) => {
     gsap.from(el, {
@@ -140,11 +239,9 @@ if (!reduced) {
   reveal('.signature-photo');
   reveal('.notes-copy');
   reveal('.diagram-copy');
-  reveal('.worn-card');
   reveal('.atelier-panel');
   reveal('.cta-title');
 
-  // كلمات النوتات تنزلق خلف الزجاجة مع السكرول
   gsap.to('.notes-word-1', {
     xPercent: 14, ease: 'none',
     scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
@@ -153,12 +250,18 @@ if (!reduced) {
     xPercent: -12, ease: 'none',
     scrollTrigger: { trigger: '#notes', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
   });
-  // شريط المعرض يتحرك قليلًا مع السكرول
   gsap.fromTo('#wornStrip', { x: 40 }, {
     x: -40, ease: 'none',
     scrollTrigger: { trigger: '#worn', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
   });
 }
+ScrollTrigger.create({
+  trigger: '#notes', start: 'top 80%', end: 'bottom 20%',
+  onUpdate: (self) => {
+    const c = document.querySelector('#notesCounter');
+    if (c) c.textContent = String(Math.round(self.progress * 100)).padStart(3, '0');
+  },
+});
 
 document.querySelector('#year').textContent = String(new Date().getFullYear());
 window.addEventListener('load', () => ScrollTrigger.refresh());

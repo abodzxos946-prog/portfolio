@@ -41,9 +41,9 @@ for (const w of WIDTHS) {
       overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
       bad: bad.slice(0, 5),
       dir: document.documentElement.dir,
-      canvas: Boolean(document.querySelector('#webglCanvas')),
-      webglFailed: document.documentElement.classList.contains('webgl-failed'),
-      fallbackVisible: !document.querySelector('#bottleFallback')?.hidden,
+      canvas: Boolean(document.querySelector('#lightCanvas')),
+      webglFailed: document.querySelector('#lightCanvas')?.dataset.ready !== 'true',
+      fallbackVisible: false,
       loaderGone: !document.querySelector('#loader'),
       scrollY: Math.round(window.scrollY),
     };
@@ -70,7 +70,7 @@ for (const w of WIDTHS) {
   report.reduced = await page.evaluate(() => ({
     loader: Boolean(document.querySelector('#loader')),
     scrollY: Math.round(window.scrollY),
-    ringAnim: getComputedStyle(document.querySelector('.ring-text-wrap')).animationName,
+    ringAnim: getComputedStyle(document.querySelector('.diagram-ring-text')).animationName,
   }));
   report.reduced.errors = errors;
   console.log('reduced:', JSON.stringify(report.reduced));
