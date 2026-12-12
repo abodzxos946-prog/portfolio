@@ -49,5 +49,11 @@ export const CONFIG = {
       did: 'تصميم القائمة الإلكترونية وتجربة الحجز',
       link: '#',
     },
+    {
+      name: 'SYILVA',
+      type: 'دار عطور فاخرة — موقع إنجليزي تفاعلي',
+      did: 'هيرو داكن بضوء نافذة WebGL وطاولة عطور تفاعلية وشريط عطور منحني',
+      link: 'https://abodzxos946-prog.github.io/syilva/',
+    },
   ],
 };

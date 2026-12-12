@@ -110,7 +110,7 @@ if (!reduced) {
     duration: 2.4,
     smoothWheel: true,
     wheelMultiplier: 0.35,
-    touchMultiplier: mobileScroll ? 0.44 : 0.35,
+    touchMultiplier: mobileScroll ? 0.484 : 0.35,
     syncTouch: mobileScroll,
   });
   lenis.on('scroll', ScrollTrigger.update);
