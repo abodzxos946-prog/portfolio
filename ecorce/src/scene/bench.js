@@ -164,7 +164,7 @@ export function initBench({ gsap, reduced, finePointer }) {
   }
 
   addBtn.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('liha:add-kit', { detail: [...kit] }));
+    window.dispatchEvent(new CustomEvent('syilva:add-kit', { detail: [...kit] }));
     const original = addBtn.innerHTML;
     addBtn.innerHTML = 'Added ✓';
     setTimeout(() => { addBtn.innerHTML = original; }, 1800);

@@ -28,9 +28,9 @@ export const TABS = [
 ];
 
 export const GALLERY = [
-  { src: 'images/gallery/worn-1.webp', alt: 'Editorial portrait from the LIHA campaign' },
-  { src: 'images/gallery/worn-2.webp', alt: 'Editorial portrait from the LIHA campaign' },
-  { src: 'images/gallery/worn-3.webp', alt: 'Editorial portrait from the LIHA campaign' },
-  { src: 'images/gallery/worn-4.webp', alt: 'Editorial portrait from the LIHA campaign' },
-  { src: 'images/gallery/worn-5.webp', alt: 'Editorial portrait from the LIHA campaign' },
+  { src: 'images/gallery/worn-1.webp', alt: 'Editorial portrait from the SYILVA campaign' },
+  { src: 'images/gallery/worn-2.webp', alt: 'Editorial portrait from the SYILVA campaign' },
+  { src: 'images/gallery/worn-3.webp', alt: 'Editorial portrait from the SYILVA campaign' },
+  { src: 'images/gallery/worn-4.webp', alt: 'Editorial portrait from the SYILVA campaign' },
+  { src: 'images/gallery/worn-5.webp', alt: 'Editorial portrait from the SYILVA campaign' },
 ];

@@ -208,7 +208,7 @@ export function initCoverflow({ reduced }) {
   document.querySelector('#cfPrev')?.addEventListener('click', () => { revealedPrice = false; nudge(-1); });
   document.querySelector('#cfNext')?.addEventListener('click', () => { revealedPrice = false; nudge(1); });
   addBtn.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('liha:add-bag', { detail: FRAGRANCES[selected] }));
+    window.dispatchEvent(new CustomEvent('syilva:add-bag', { detail: FRAGRANCES[selected] }));
   });
 
   new IntersectionObserver((entries) => {

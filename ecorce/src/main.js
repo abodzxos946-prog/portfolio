@@ -55,13 +55,13 @@ function showToast(text) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
 }
-window.addEventListener('liha:add-bag', (e) => {
+window.addEventListener('syilva:add-bag', (e) => {
   bagCount += 1;
   bagBadge.hidden = false;
   bagBadge.textContent = String(bagCount);
   showToast(`Added ${e.detail?.name ?? 'perfume'} to your bag ✓`);
 });
-window.addEventListener('liha:add-kit', (e) => {
+window.addEventListener('syilva:add-kit', (e) => {
   const n = Array.isArray(e.detail) ? e.detail.length : 0;
   if (!n) return;
   bagCount += n;
@@ -141,7 +141,7 @@ gsap.set('.mask-inner', { yPercent: 108 });
 function endSplash(instant) {
   if (!splashEl || splashEl.dataset.done) return;
   splashEl.dataset.done = '1';
-  try { sessionStorage.setItem('liha-splash-seen', '1'); } catch { /* blocked */ }
+  try { sessionStorage.setItem('syilva-splash-seen', '1'); } catch { /* blocked */ }
   if (instant) {
     splashEl.remove();
     heroIntro();
@@ -167,7 +167,7 @@ function endSplash(instant) {
 }
 
 let seenSplash = false;
-try { seenSplash = Boolean(sessionStorage.getItem('liha-splash-seen')); } catch { seenSplash = false; }
+try { seenSplash = Boolean(sessionStorage.getItem('syilva-splash-seen')); } catch { seenSplash = false; }
 const skipSplash = reduced || seenSplash || document.documentElement.hasAttribute('data-nosplash') ||
   matchMedia('(max-width: 1023px)').matches;
 
@@ -175,7 +175,7 @@ if (!splashEl || skipSplash) {
   splashEl?.remove();
   heroIntro();
 } else {
-  const brand = 'LIHA';
+  const brand = 'SYILVA';
   const FIRST = 0.3; const EVERY = 0.17; const STRIKE = 0.42;
   const rand = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   [...brand].forEach((ch, i) => {
@@ -262,6 +262,12 @@ ScrollTrigger.create({
     if (c) c.textContent = String(Math.round(self.progress * 100)).padStart(3, '0');
   },
 });
+
+/* الهيدر يكتسب خلفية مجمّدة داكنة بعد أول تمرير كي يظل مقروءًا فوق الأقسام الفاتحة */
+const headerEl = document.querySelector('#siteHeader');
+const syncHeader = () => headerEl?.classList.toggle('is-scrolled', window.scrollY > 12);
+window.addEventListener('scroll', syncHeader, { passive: true });
+syncHeader();
 
 document.querySelector('#year').textContent = String(new Date().getFullYear());
 window.addEventListener('load', () => ScrollTrigger.refresh());

@@ -468,6 +468,7 @@
 
 @media (max-width: 767px) {
   .hero-title { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+  .notes-word-2 { opacity: 0.22; font-size: clamp(3rem, 14vw, 5rem); }
   .polaroid { inline-size: 118px; }
   .polaroid-a { inset-block-start: 4%; }
   .cta-round { inline-size: 118px; block-size: 118px; }

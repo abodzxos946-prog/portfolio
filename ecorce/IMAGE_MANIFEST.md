@@ -15,8 +15,8 @@
 | `public/images/collection/vanille-fumee.webp` | كرت فانيليا مدخنة | 264819 | Verified |
 | `public/images/collection/mandarine-givre.webp` | كرت يوسفي متجمد | 10924522 | Verified |
 | `public/images/atelier/wood.webp` | لوحة الأتيليه | 1666405 | Verified |
-| `public/images/notes/polaroid-a.webp` | بولارويد النوتات أ | 20828151 | Verified |
-| `public/images/notes/polaroid-b.webp` | بولارويد النوتات ب | 32055831 | Verified |
-| `public/images/gallery/worn-1..5.webp` | معرض الحملة (5) | 27902336 / 34921744 / 39325101 / 11548432 / 14048053 | Verified |
+| `public/images/notes/polaroid-a.webp` | بولارويد النوتات أ (رجل — v23) | 8929305 | Verified |
+| `public/images/notes/polaroid-b.webp` | بولارويد النوتات ب (رجل — v23) | 4925760 | Verified |
+| `public/images/gallery/worn-1..5.webp` | معرض الحملة (5 رجال — v23) | 31589335 / 37679581 / 39915457 / 17960004 / 29204802 | Verified |
 
 تحميل المصدر والأبعاد ونسخ WebP عبر `scripts/source-images.py` (curl + Pillow؛ تعيينات موثّقة في الملف نفسه).
