@@ -322,7 +322,68 @@ document.addEventListener('pointerdown', (e) => {
   }
 });
 
-// الماركي يتحرك الآن بـCSS فقط (v15) — أُزيل محرك السرعة القديم من هنا عمدًا حتى لا يتصارع مع الأنيميشن.
+// ---------- مدار الأدوات (v18): حلقة دائرية مغلقة تدور بلا نهاية حول المركز ----------
+// (استبدل الماركي الخطي v15 بناءً على ملاحظة مالك: المكان كان يبدو فارغًا.
+//  الكلمات تبقى مستقيمة أفقية وهي تدور، والحلقة تعمل فقط أثناء ظهور السيكشن.)
+(function initToolsOrbit() {
+  const orbit = document.querySelector('#toolsOrbit');
+  if (!orbit) return;
+  const TOOLS = ['HTML', 'CSS', 'JavaScript', 'Figma', 'GSAP', 'Supabase', 'GitHub', 'SEO'];
+  const words = TOOLS.map((tool, i) => {
+    const el = document.createElement('span');
+    el.className = `tools-orbit-word${i % 2 ? ' is-filled' : ''}`;
+    el.dir = 'ltr';
+    el.textContent = tool;
+    orbit.appendChild(el);
+    return el;
+  });
+  const dots = TOOLS.map(() => {
+    const el = document.createElement('span');
+    el.className = 'tools-orbit-dot';
+    el.setAttribute('aria-hidden', 'true');
+    orbit.appendChild(el);
+    return el;
+  });
+
+  const SPEED_DEG_PER_SEC = 7.5; // دورة كاملة ≈ 48 ثانية
+  let angle = 0;
+  let inView = false;
+
+  function layout() {
+    const rect = orbit.getBoundingClientRect();
+    const radius = Math.min(rect.width, rect.height) * 0.40;
+    const step = (Math.PI * 2) / TOOLS.length;
+    // العنصر مثبت أصلًا عند 50%/50% (مركز المدار) — الإزاحة المطلقة هنا من المركز فقط
+    words.forEach((el, i) => {
+      const a = angle * (Math.PI / 180) + i * step;
+      el.style.transform =
+        `translate(${Math.cos(a) * radius}px, ${Math.sin(a) * radius}px) translate(-50%, -50%)`;
+    });
+    dots.forEach((el, i) => {
+      const a = angle * (Math.PI / 180) + (i + 0.5) * step;
+      el.style.transform =
+        `translate(${Math.cos(a) * radius}px, ${Math.sin(a) * radius}px)`;
+    });
+  }
+
+  layout(); // وضع ثابت أولي (ويبقى هو نفسه عند reduced-motion)
+  window.addEventListener('resize', layout);
+
+  if (reduced) return;
+  new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; }, { threshold: 0.05 })
+    .observe(orbit);
+
+  let lastT = performance.now();
+  (function frame(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (inView) {
+      angle = (angle + dt * SPEED_DEG_PER_SEC) % 360;
+      layout();
+    }
+    requestAnimationFrame(frame);
+  })(lastT);
+})();
 
 // ---------- نموذج التواصل → واتساب + طيران الطائرة (استثناء زمني #2) ----------
 (function initForm() {
