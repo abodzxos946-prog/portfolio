@@ -1,60 +1,61 @@
 /* ============================================================
    رموز التصميم — ثلاث طبقات
-   v2 (قرار المالك بعد مراجعة الفيديو): لوحة «Mint Paper» نعناعية شبابية
-   تستبدل لوحة البرتقالي/البيج الدافئة (كانت لل restaurant demo لا للبورتفوليو).
-   أسماء الرموز (--tea-*) بقيت كما هي لتقليل التغيير؛ القيم كلها نعناعية الآن.
-   التباينات محسوبة: ink/bg ‏15.4:1 · نص لوني صغير 6.0:1 · زر أساسي 9.2:1.
+   v28 (قرار المالك): لوحة فاخرة هادئة — ورق أوف-وايت دافئ، فحم دافئ،
+   وبرونزي مطفي كلون تمييز. أسماء الرموز (--tea-*) بقيت كما هي لتقليل
+   التغيير؛ القيم كلها من الباليت الجديدة. الشاي نفسه (الدرجات الحمراء-
+   البنية أسفله) ثابت دائمًا مهما تغيّرت اللوحة (قرار مالك سابق).
+   التباينات محسوبة: ink/bg ‏15.8:1 · ثانوي/bg ‏6.2:1 · برونزي صغير/bg ‏6.2:1.
    ============================================================ */
 
 :root {
-  /* ــ Primitive: Paper (ورق وردي شبه أبيض — لا بيج) */
-  --paper-50: #ffffff;
-  --paper-100: #fff3f0;
-  --paper-200: #faf7f5;
-  --paper-300: #f3e3dc;
-  --paper-400: #e9dcd6;
+  /* ــ Primitive: Paper (ورق دافئ فاخر — v28) */
+  --paper-50: #fcf9f1;
+  --paper-100: #f4efe6;
+  --paper-200: #f4efe6;
+  --paper-300: #eae3d5;
+  --paper-400: #dcd1b8;
   --paper-0: #ffffff;
 
-  /* ــ Primitive: Ink (أسود خوخي-برقوقي) */
-  --ink-500: #9a858a;
-  --ink-600: #6b5b5e;
-  --ink-700: #3a2326;
-  --ink-800: #2e1b1f;
-  --ink-900: #211114;
+  /* ــ Primitive: Ink (فحم دافئ) */
+  --ink-500: #8f8474;
+  --ink-600: #5e584e;
+  --ink-700: #3b362d;
+  --ink-800: #27231c;
+  --ink-900: #171614;
 
-  /* ــ Primitive: Cherry (الأحمر الكرزي — الاسم التاريخي tea-*) */
-  --tea-50: #fbeae7;
-  --tea-100: #f6cfc8;
-  --tea-200: #f2a193;
-  --tea-300: #ff8066;
-  --tea-400: #ee3524;
-  --tea-500: #ee3524;
-  --tea-600: #d92b1c;
-  --tea-700: #b42318;
-  --tea-800: #9e1b12;
-  --tea-900: #6e140d;
+  /* ــ Primitive: Bronze (برونزي مطفي — الاسم التاريخي tea-*؛ v28) */
+  --tea-50: #f5efe3;
+  --tea-100: #ebdfc6;
+  --tea-200: #d9c08d;
+  --tea-300: #c69c53;
+  --tea-400: #b0823c;
+  --tea-500: #9a7236;
+  --tea-600: #86622a;
+  --tea-700: #735224;
+  --tea-800: #5f421c;
+  --tea-900: #4a3414;
   /* الشاي نفسه: أحمر-بني عميق ثابت دائمًا مهما تغيّرت لوحة الموقع (قرار مالك) */
   --tea-liquid-light: #e08e63;
   --tea-liquid-deep: #7a2418;
-  --tea-light: #ff9e7d;
-  --tea-pale: #ffc9b8;
+  --tea-light: #c98b5e;
+  --tea-pale: #e8c9a8;
   --tea-stop-deep: #b33a22;
   --tea-stop-deepest: #641708;
-  --blush-eraser: #ffb59e;
+  --blush-eraser: #d8b98a;
 
-  /* ــ Primitive: Graphite (رمادي خوخي) */
-  --graphite-100: #efe6e3;
-  --graphite-200: #e3d5d0;
-  --graphite-300: #c4afb2;
-  --graphite-400: #8a7276;
-  --graphite-500: #7d666b;
-  --graphite-600: #6b5b5e;
-  --graphite-700: #5c4a4f;
-  --graphite-800: #46363b;
-  --graphite-900: #332428;
+  /* ــ Primitive: Graphite (رمادي رملي دافئ) */
+  --graphite-100: #efe9dc;
+  --graphite-200: #e3dac6;
+  --graphite-300: #b9ac95;
+  --graphite-400: #8f8474;
+  --graphite-500: #776e5e;
+  --graphite-600: #5e584e;
+  --graphite-700: #4a443b;
+  --graphite-800: #332e26;
+  --graphite-900: #242019;
 
   /* لون مؤشر الكرة — يبدّله JS حسب القسم الحالي */
-  --cursor-accent: #ee3524;
+  --cursor-accent: #9a7236;
 
   /* ــ الخطوط */
   --font-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
@@ -70,10 +71,10 @@
   --text-secondary: var(--graphite-700);
   --text-muted: var(--ink-600);
   --text-on-inverse: var(--paper-200);
-  --text-on-inverse-muted: #d8c2bc;
+  --text-on-inverse-muted: #cfc6b4;
   --text-accent-large: var(--tea-500);
   --text-accent-small: var(--tea-800);
-  --text-accent-on-dark: var(--tea-400);
+  --text-accent-on-dark: var(--tea-300);
   --text-on-tea: var(--ink-900);
   --line-strong: var(--ink-900);
   --line-subtle: var(--paper-400);

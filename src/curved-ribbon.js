@@ -11,10 +11,11 @@ export function initCurvedRibbon({ gsap, ScrollTrigger, reduced }) {
   const track = document.querySelector('#ribbonTrack');
   if (!stage || !track) return;
 
-  // 8 كروت: لكل مشروع لقطة ديسكتوب + لقطة جوال بالتناوب (نفس convention الملفات)
+  // 8 كروت: لكل مشروع لقطة ديسكتوب + لقطة جوال بالتناوب (v28: ملف اللقطات من
+  // حقل img في CONFIG — ترتيب العرض الآن مستقل عن أرقام الملفات)
   const cards = CONFIG.projects.flatMap((p, i) => [
-    { src: `images/work-${i + 1}-desktop.webp`, alt: `لقطة موقع ${p.name} على سطح المكتب`, label: p.name },
-    { src: `images/work-${i + 1}-mobile.webp`, alt: `لقطة موقع ${p.name} على الهاتف`, label: p.name },
+    { src: `images/work-${p.img ?? i + 1}-desktop.webp`, alt: `لقطة موقع ${p.name} على سطح المكتب`, label: p.name },
+    { src: `images/work-${p.img ?? i + 1}-mobile.webp`, alt: `لقطة موقع ${p.name} على الهاتف`, label: p.name },
   ]).map((c) => {
     const fig = document.createElement('figure');
     fig.className = 'ribbon-card';

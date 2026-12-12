@@ -8,18 +8,19 @@
 .scene-hero.is-pending .hero-zoom,
 .scene-hero.is-pending .hero-copy { visibility: hidden; }
 
-/* v27: الهيرو داكن كهيرو SYILVA — قاعدة ink مسطّحة، والشعاع الدافئ فوقها فقط */
+/* v27/v28: روح هيرو SYILVA (ضوء نافذة + طاولة + دخول مقنّع) بألوان البورتفوليو
+   الفاتحة الفاخرة — قاعدة ورق مسطّحة، والشعاع الدافئ رقعة ضوء خفيفة فوقها */
 .scene-hero {
   position: relative;
   block-size: 100svh;
   overflow: hidden;
-  background: var(--ink-900);
+  background: var(--paper-200);
 }
 
 .hero-light-fallback {
   position: absolute;
   inset: 0;
-  background: linear-gradient(148deg, transparent 8%, rgb(255 189 133 / 0.07) 22%, rgb(255 189 133 / 0.03) 40%, transparent 58%);
+  background: linear-gradient(148deg, transparent 8%, rgb(255 189 133 / 0.12) 22%, rgb(255 189 133 / 0.06) 40%, transparent 58%);
 }
 
 .hero-light-canvas {
@@ -57,8 +58,8 @@
   inset-inline: 4%;
   inset-block-end: 9%;
   block-size: 46px;
-  background: rgb(250 247 245 / 0.05);
-  border-block-start: 2px dashed rgb(250 247 245 / 0.22);
+  background: rgb(23 22 20 / 0.05);
+  border-block-start: 2px dashed rgb(23 22 20 / 0.22);
   opacity: 0.55;
 }
 
@@ -70,10 +71,10 @@
   inset-inline-end: 45%;
   inset-block-start: 11%;
   block-size: 88%;
-  background: var(--ink-800);
-  border: 1px solid rgb(250 247 245 / 0.14);
+  background: var(--paper-300);
+  border: 1px solid rgb(23 22 20 / 0.14);
   border-radius: 22px;
-  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  box-shadow: 0 40px 80px -40px rgb(23 22 20 / 0.28);
   pointer-events: none;
 }
 
@@ -82,7 +83,7 @@
   position: absolute;
   font-family: var(--font-display);
   font-size: 9px;
-  color: rgb(250 247 245 / 0.4);
+  color: rgb(23 22 20 / 0.45);
   pointer-events: none;
 }
 
@@ -117,7 +118,7 @@
   inline-size: 7px;
   block-size: 7px;
   border-radius: 50%;
-  background: rgb(250 247 245 / 0.35);
+  background: rgb(23 22 20 / 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,17 +214,17 @@
   opacity: 0;
 }
 
-/* v27: عمود نسخ أضيق كهيرو SYILVA (0.82fr مقابل 1.55fr للطاولة) ونص فاتح فوق الداكن */
+/* v27/v28: عمود نسخ أضيق كهيرو SYILVA (0.82fr مقابل 1.55fr للطاولة) بنص فحمي فوق الورق */
 .hero-copy {
   position: absolute;
   inset-inline-end: 4%;
   inset-block-start: 12%;
   inline-size: 40%;
   z-index: var(--z-content);
-  color: var(--paper-200);
+  color: var(--ink-900);
 }
 
-.scene-hero .eyebrow { color: var(--tea-300); }
+.scene-hero .eyebrow { color: var(--text-accent-small); }
 
 .hero-title {
   font-family: var(--font-display);
@@ -231,7 +232,7 @@
   font-size: clamp(2.6rem, 4.4vw, 4.3rem);
   line-height: 1.05;
   letter-spacing: 0;
-  color: var(--paper-200);
+  color: var(--ink-900);
 }
 
 /* منع التفاف «أصمم مواقع» لسطرين على الديسكتوب (العمود أضيق من السابق) */
@@ -239,7 +240,7 @@
   .hero-title .mask-line-inner { white-space: nowrap; }
 }
 
-.hero-title-accent { color: var(--tea-300); }
+.hero-title-accent { color: var(--tea-600); }
 
 /* تسطير الشاي مرسومًا أسفل الكلمات المفتاحية — لا تلوين نصي */
 .hero-title-tea {
@@ -271,7 +272,7 @@
   align-items: center;
   gap: var(--space-2);
   transform: rotate(-3deg);
-  color: var(--tea-300);
+  color: var(--text-accent-small);
   font-weight: 600;
   font-size: var(--fs-small);
 }
@@ -290,7 +291,7 @@
   margin-block-start: var(--space-5);
   font-size: var(--fs-lead);
   font-weight: 500;
-  color: var(--text-on-inverse-muted);
+  color: var(--text-secondary);
   max-inline-size: 30rem;
 }
 
@@ -301,22 +302,8 @@
   margin-block-start: var(--space-6);
 }
 
-/* v27: أزرار الهيرو فوق الداكن — الأساسي كرزي عميق مقروء، والشبحي حدّ فاتح شفاف */
-.scene-hero .hero-actions .btn {
-  background: var(--tea-700);
-  border-color: var(--tea-700);
-  color: #ffffff;
-}
-
-.scene-hero .hero-actions .btn:hover { background: var(--tea-600); }
-
-.scene-hero .hero-actions .btn--ghost {
-  background: transparent;
-  color: var(--paper-200);
-  border-color: rgb(250 247 245 / 0.45);
-}
-
-.scene-hero .hero-actions .btn--ghost:hover { background: rgb(250 247 245 / 0.08); }
+/* v28: أزرار الهيرو الفاتح ترجع لافتراضي الموقع الفاخر (فحمي أساسي + شبحي
+   بحدّ فحمي) — حواف v27 الداكنة أُزيلت مع الخلفية الداكنة */
 
 /* v27: صف الثقة (hero-trust) كهيرو SYILVA — بنود واقعية عن طريقة العمل */
 .hero-trust {
@@ -326,7 +313,7 @@
   margin-block-start: var(--space-6);
   padding: 0;
   list-style: none;
-  color: var(--text-on-inverse-muted);
+  color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
@@ -340,7 +327,7 @@
   inline-size: 16px;
   block-size: 16px;
   flex: none;
-  color: var(--tea-300);
+  color: var(--tea-700);
 }
 
 .scroll-hint {
@@ -350,7 +337,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  color: var(--tea-300);
+  color: var(--text-accent-small);
   font-weight: 600;
   font-size: var(--fs-small);
   z-index: var(--z-content);
@@ -470,7 +457,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: #fff6ee;
+  background: var(--paper-200);
 }
 
 .sketch-stage {
@@ -831,7 +818,7 @@
 .scene-ribbon .section-title { color: var(--paper-50); }
 .scene-ribbon .eyebrow { color: var(--tea-300); }
 
-.ribbon-desc { color: #d8c2bc; margin-block-end: var(--space-6); }
+.ribbon-desc { color: #cfc6b4; margin-block-end: var(--space-6); }
 
 .ribbon-stage {
   position: relative;

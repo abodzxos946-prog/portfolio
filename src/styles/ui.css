@@ -5,7 +5,7 @@
 /* ---------- الخدمات: مسرح لاصق داخل قسم طويل ---------- */
 .scene-services {
   block-size: 260svh;
-  background: #fde8f0;
+  background: var(--paper-300);
 }
 
 .services-stage {
@@ -87,7 +87,7 @@
   transform: translateX(50%) rotate(-4deg);
   inline-size: 88px;
   block-size: 26px;
-  background: rgb(242 161 147 / 0.8);
+  background: rgb(217 192 141 / 0.75);
 }
 
 .note h3 {
@@ -233,7 +233,7 @@
 }
 
 @supports not (-webkit-text-stroke: 1px black) {
-  .tools-strip-group span { color: #c98a84; }
+  .tools-strip-group span { color: #c69c53; }
   .tools-strip--red .tools-strip-group span,
   .tools-strip--light .tools-strip-group span { color: inherit; }
   .tools-strip--red .tools-strip-group span { color: #fff; }
