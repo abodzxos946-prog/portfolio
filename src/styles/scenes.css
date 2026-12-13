@@ -304,6 +304,10 @@
 
 /* v28: أزرار الهيرو الفاتح ترجع لافتراضي الموقع الفاخر (فحمي أساسي + شبحي
    بحدّ فحمي) — حواف v27 الداكنة أُزيلت مع الخلفية الداكنة */
+/* v29: توحيد عرض زري الهيرو على الديسكتوب (تسلسل واضح أساسي/ثانوي) */
+@media (min-width: 768px) {
+  .hero-actions .btn { min-inline-size: 190px; justify-content: center; }
+}
 
 /* v27: صف الثقة (hero-trust) كهيرو SYILVA — بنود واقعية عن طريقة العمل */
 .hero-trust {
@@ -834,6 +838,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
+  display: block;
   inline-size: clamp(170px, 24vw, 290px);
   margin: 0;
   border: 2px solid var(--paper-50);
@@ -842,7 +847,39 @@
   background: var(--paper-50);
   box-shadow: var(--shadow-device);
   will-change: transform, opacity;
+  text-decoration: none;
+  color: inherit;
 }
+
+.ribbon-card:focus-visible {
+  outline: 3px solid var(--tea-300);
+  outline-offset: 3px;
+}
+
+/* v29: أزرار تنقل الشريط — أهداف لمس 44px فوق المسرح */
+.ribbon-nav {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.ribbon-nav-btn {
+  min-block-size: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(244 239 230 / 0.5);
+  background: rgb(23 22 20 / 0.55);
+  color: var(--paper-50);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.ribbon-nav-btn:hover { background: rgb(23 22 20 / 0.8); border-color: var(--tea-300); }
 
 .ribbon-card img {
   inline-size: 100%;
@@ -851,7 +888,8 @@
   object-position: 50% 0%;
 }
 
-.ribbon-card figcaption {
+.ribbon-card-label {
+  display: block;
   background: var(--ink-900);
   color: var(--paper-50);
   font-family: var(--font-display);

@@ -17,6 +17,9 @@ import { CONFIG } from './content.js';
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 // v26: تجاهل قفزات شريط عنوان الجوال حتى لا يعيد حساب الـpins مع كل سكرول صغير
 ScrollTrigger.config({ ignoreMobileResize: true });
+// v29: لحظة بدء الحزمة — سقف اللودر الصلب 1400ms يُحسب منها (برومبت 1)
+const BOOT_START = performance.now();
+window.__bootStarted = true;
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // v14: دفاع ثانٍ بعد سكربت الهيدر — الموقع يفتح على الهيرو دائمًا (بلا استرجاع موضع سابق)
@@ -35,11 +38,23 @@ const waLink = (msg) =>
 const WA_PLACEHOLDER = '966500000000';
 const waIsPlaceholder = !CONFIG.whatsapp || CONFIG.whatsapp === WA_PLACEHOLDER;
 
+// v29 (برومبت 2): أي رابط غير مهيأ لا يبدو CTA نشطًا — يُوسم «قريبًا» بصريًا
+// وثانويًا (is-soon) ويُعطَّل فعليًا عن التبويب والنقر.
+const STATUS_LABELS = {
+  live: 'موقع حي — نموذج تجريبي',
+  concept: 'معاينة تجريبية',
+};
 function inertLink(a) {
-  // يُبقى href="#" (قابل للزحف) لكنه معطّل عن التبويب والنقر — المعالج العام يمنع القفز
   a.setAttribute('href', '#');
   a.setAttribute('aria-disabled', 'true');
   a.tabIndex = -1;
+  a.classList.add('is-soon');
+  if (!a.querySelector('.soon-chip')) {
+    const chip = document.createElement('span');
+    chip.className = 'soon-chip';
+    chip.textContent = 'قريبًا';
+    a.appendChild(chip);
+  }
 }
 
 // ---------- تطبيق CONFIG (الاستبدال المستقبلي في مكان واحد) ----------
@@ -56,7 +71,10 @@ function applyConfig() {
     else a.setAttribute('href', waLink('مرحبًا، عندي مشروع وأرغب في الاستشارة.'));
   });
   document.querySelectorAll('[data-email]').forEach((a) => {
-    if (CONFIG.email) a.setAttribute('href', `mailto:${CONFIG.email}`);
+    if (!CONFIG.email) return;
+    const subject = encodeURIComponent('طلب مشروع موقع');
+    const body = encodeURIComponent('مرحبًا عبد الحميد،\nأرغب في مشروع موقع.\nنوع المشروع: \nهدف الموقع: \nالجدول الزمني المفضل: \nهل يوجد موقع حالي؟ ');
+    a.setAttribute('href', `mailto:${CONFIG.email}?subject=${subject}&body=${body}`);
   });
   document.querySelectorAll('[data-platform]').forEach((a) => {
     const url = CONFIG[a.dataset.platform];
@@ -77,22 +95,58 @@ function applyConfig() {
     const nameEl = panel.querySelector('[data-project="name"]');
     const typeEl = panel.querySelector('[data-project="type"]');
     const didEl = panel.querySelector('[data-project="did"]');
+    const statusEl = panel.querySelector('[data-project-status]');
     const linkEl = panel.querySelector('[data-project-link]');
     if (nameEl) nameEl.textContent = p.name;
     if (typeEl) typeEl.textContent = p.type;
     if (didEl) didEl.textContent = p.did;
-    if (linkEl && p.link && p.link !== '#') linkEl.setAttribute('href', p.link);
-    else if (linkEl) inertLink(linkEl);
+    if (statusEl) statusEl.textContent = STATUS_LABELS[p.status] || '';
+    if (linkEl && p.link && p.link !== '#') {
+      linkEl.setAttribute('href', p.link);
+      linkEl.hidden = false;
+      // نص الزر الوحيد الحي يصرّح بفتح موقع فعلي (البقية معاينات بلا رابط)
+      for (const node of linkEl.childNodes) {
+        if (node.nodeType === 3 && node.textContent.trim()) { node.textContent = 'افتح الموقع الحي '; break; }
+      }
+    } else if (linkEl) {
+      linkEl.hidden = true; // بلا رابط حي لا زر وهمي — الحالة تُقرأ من الشارة
+    }
   });
-  // فهرس الأعمال (v12): نفس مصدر المشاريع — صفوف الفهرس تُملأ من CONFIG.projects بالترتيب
+  // فهرس الأعمال (v12): نفس مصدر المشاريع — كل صف يقفز إلى لوحة مشروعه (v29)
   document.querySelectorAll('[data-index-row]').forEach((row, i) => {
     const p = CONFIG.projects[i];
     if (!p) return;
     const nameEl = row.querySelector('[data-index="name"]');
     const typeEl = row.querySelector('[data-index="type"]');
+    const statusEl = row.querySelector('[data-index="status"]');
     if (nameEl) nameEl.textContent = p.name;
     if (typeEl) typeEl.textContent = p.type;
+    if (statusEl) statusEl.textContent = STATUS_LABELS[p.status] || '';
+    if (p.slug) row.setAttribute('href', `#project-${p.slug}`);
   });
+  // شارة «الأكثر طلبًا» من الإعدادات فقط: تُزال من أي ملاحظة لم تُعلَّم badge
+  document.querySelectorAll('[data-note]').forEach((note, i) => {
+    const tag = note.querySelector('.note-tag');
+    if (tag && !CONFIG.services?.[i]?.badge) tag.remove();
+  });
+  // سطر التوفر: يظهر فقط إن كتبه المالك في الإعدادات
+  if (CONFIG.availability) {
+    document.querySelectorAll('[data-availability]').forEach((el) => {
+      el.textContent = CONFIG.availability;
+      el.hidden = false;
+    });
+  }
+  // الشروط والأسئلة من CONFIG (تُبنى مرة واحدة هنا — المصدر الوحيد)
+  const termsGrid = document.querySelector('#termsGrid');
+  if (termsGrid && CONFIG.terms) {
+    termsGrid.innerHTML = CONFIG.terms.map((t) =>
+      `<div class="term-item"><h3>${t.label}</h3><p>${t.value}</p></div>`).join('');
+  }
+  const faqList = document.querySelector('#faqList');
+  if (faqList && CONFIG.faq) {
+    faqList.innerHTML = CONFIG.faq.map((f) =>
+      `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
+  }
   const yearEl = document.querySelector('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
@@ -108,11 +162,12 @@ if (!reduced) {
   // فـsyncTouch يُفعَّل للشاشات اللمسية/الجوال بمضاعف 0.44 (قياس قبل: سحبة 420px =‏ 405px سكرول؛
   // كان 0.4 ثم زاده المالك 10% — انظر ملحق v17 في REVIEW)
   const mobileScroll = matchMedia('(pointer: coarse), (max-width: 1023px)').matches;
+  // v29 (طلب مالك): سرعة لمس الجوال +10% فقط (0.484 ← 0.532) — الديسكتوب كما هو
   lenis = new Lenis({
     duration: 2.4,
     smoothWheel: true,
     wheelMultiplier: 0.35,
-    touchMultiplier: mobileScroll ? 0.484 : 0.35,
+    touchMultiplier: mobileScroll ? 0.532 : 0.35,
     syncTouch: mobileScroll,
   });
   lenis.on('scroll', ScrollTrigger.update);
@@ -123,55 +178,91 @@ if (!reduced) {
 const ctx = { gsap, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, reduced, mm, lenis };
 
 // ---------- مشاهد التمرير ----------
-// v26 (إصلاح جذر «كل حاجة بايظة عند الفتح وتتصلح بـF12»): الهيرو والسكتش لا يُهيّآن إلا بعد
-// استقرار الخطوط والتحميل — حساب مواضع الـpins قبل ذلك كان يلتقط مقاسات خاطئة (خطوط بديلة/نافذة
-// لم تستقر) ولا يصححها إلا تغيير مقاس لاحق. اللودر يغطي الفترة عادة، وسقف 2.5s يمنع تعليقًا أبديًا.
-const sceneSettle = Promise.all([
+// v29 (إصلاح التحميل الأولي — برومبت 1): التهيئة بسباق خطوط سقفه 350ms (لا انتظار
+// حدث load الكامل ولا fonts.ready مفتوحًا)؛ وعند وجود هاش عميق تُهيَّأ كل المشاهد
+// فورًا (لا خمول) حتى يحدث الهبوط على الهدف بعد كل الـpins دفعة واحدة.
+const fontsRace = Promise.race([
   document.fonts?.ready ?? Promise.resolve(),
-  new Promise((resolve) => {
-    if (document.readyState === 'complete') resolve();
-    else {
-      window.addEventListener('load', resolve, { once: true });
-      setTimeout(resolve, 2500);
-    }
-  }),
+  new Promise((resolve) => setTimeout(resolve, 350)),
 ]);
-sceneSettle
-  .then(() => Promise.all([import('./scenes/hero.js'), import('./scenes/sketch.js')]))
-  .then(([heroMod, sketchMod]) => {
+let deferredReady = null;
+let sketchReady = null;
+// v29: الهيرو وحده بوابة الكشف (أول ما يراه المستخدم)؛ السكتش يتبعه فورًا لكن
+// لا يحبس الكشف — وعند الهاش العميق ينتظره الكشفُ متى احتاج موضعُه مساحةَ تثبيته.
+const sceneReady = fontsRace
+  .then(() => import('./scenes/hero.js'))
+  .then((heroMod) => {
     heroMod.initHero(ctx);
-    sketchMod.initSketch(ctx);
-    ScrollTrigger.refresh();
+    ScrollTrigger.refresh(true);
+    // v30 (إثبات فيديو 55): كل الـpins تُنشأ قبل فك قفل السكرول — إنشاء السكتش
+    // أو المؤجلات بعد فتح السكرول يُدخل مساحات الـpin فوق موضع المستخدم فيقفز
+    // ويتداخل المشهد. لكن بدءها الثقيل أثناء نافذة اللودر يحجب مؤقّت سقفه،
+    // لذا تبدأ فور إخفاء اللودر بصريًا (CSS exit) — والقفل يبقى حتى اكتمالها.
+    ensurePostLoaderInit();
   })
   .catch(() => {
-    // فشل الحزمة: اكشف الهيرو بحالته الافتراضية المقروءة بدل إخفائه للأبد
+    // فشل الحزمة: اكشف الهيرو بحالته الافتراضية المقروءة بدل إخفائه للأبد،
+    // ولا تترك المؤجلات معلّقة خلف سلسلة مكسورة (v30)
     document.querySelector('#hero')?.classList.remove('is-pending');
+    ensurePostLoaderInit();
   });
+
+// يبدأ السكتش والمؤجلات فور اختفاء اللودر بصريًا (CSS exit أو إزالة DOM)
+let postLoaderInit = null;
+function ensurePostLoaderInit() {
+  if (postLoaderInit) return postLoaderInit;
+  postLoaderInit = new Promise((resolve) => {
+    const poll = setInterval(() => {
+      const l = document.querySelector('#loader');
+      if (!l || getComputedStyle(l).visibility === 'hidden') {
+        clearInterval(poll);
+        sketchReady = import('./scenes/sketch.js')
+          .then((sketchMod) => { sketchMod.initSketch(ctx); ScrollTrigger.refresh(true); })
+          .catch(() => {});
+        initDeferredScenes();
+        resolve();
+      }
+    }, 100);
+  });
+  return postLoaderInit;
+}
 
 let deferredStarted = false;
 function initDeferredScenes() {
-  if (deferredStarted) return;
+  if (deferredStarted) return deferredReady;
   deferredStarted = true;
-  Promise.all([
+  deferredReady = Promise.all([
     import('./scenes/work.js'),
     import('./scenes/services-plane.js'),
     import('./scenes/contact.js'),
     import('./curved-ribbon.js'),
   ])
-    .then(([work, servicesPlane, contact, ribbon]) => {
-      work.initWork(ctx);
+    .then(async ([work, servicesPlane, contact, ribbon]) => {
+      // v30: فواصل إطار بين المجموعات حتى لا تحجب التهيئة مؤقّت سقف اللودر
+      const yieldFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      await work.initWork(ctx);
+      await yieldFrame();
       servicesPlane.initServices(ctx);
+      await yieldFrame();
       servicesPlane.initPlane(ctx);
+      await yieldFrame();
       contact.initContact(ctx);
+      await yieldFrame();
       ribbon.initCurvedRibbon(ctx);
-      ScrollTrigger.refresh();
+      ScrollTrigger.refresh(true);
     })
     .catch(() => {
       /* فشل تحميل كسيسة: تبقى الأقسام مقروءة بحالتها الثابتة الافتراضية */
     });
+  return deferredReady;
 }
-if (window.requestIdleCallback) window.requestIdleCallback(initDeferredScenes, { timeout: 1800 });
-else window.setTimeout(initDeferredScenes, 700);
+// v29: المشاهد المؤجلة لا تنطلق قبل الكشف (تهيئتها الثقيلة كانت تحجب مؤقّت سقف اللودر)
+function kickDeferred() {
+  if (revealFinished || window.__deepHash) initDeferredScenes();
+  else setTimeout(kickDeferred, 250);
+}
+if (window.requestIdleCallback) window.requestIdleCallback(kickDeferred, { timeout: 1800 });
+else window.setTimeout(kickDeferred, 700);
 
 // معاينة فهرس الأعمال عند التمرير (v12) — وحدة مستقلة تمامًا في src/work-preview.js:
 // تُحمّل كسيسة منفصلة للديسكتوب فقط (مؤشر دقيق + عرض ≥1024 + بلا حركة مخفّضة)،
@@ -182,10 +273,71 @@ if (finePointer && !reduced && window.matchMedia('(min-width: 1024px)').matches)
     .catch(() => { /* غياب المعاينة لا يكسر الصفحة: الفهرس يبقى روابط عادية */ });
 }
 
-// ---------- اللودر (استثناء زمني #1: ≤1.5s) ----------
+// ---------- اللودر والكشف (استثناء زمني #1 — سقف صلب 1400ms من بدء الحزمة، v29) ----------
+// الكشف مُنسَّق مرة واحدة (finishReveal): انتظار تهيئة المشاهد (ضمن ميزانية
+// السقف)، ثم refresh(true)، ثم فك القفل، ثم الهبوط الوحيد: قمة الصفحة بلا هاش
+// أو الهدف العميق بإزاحة الهيدر (اللوحات المثبتة بلا إزاحة). سكربت inline في
+// الـHTML يفرض نفس الكشف عند 1000ms من التحليل حتى لو تأخر وصول هذه الحزمة.
+let revealFinished = false;
+let userTookScroll = false;
+let userScrolledAfterReveal = false;
+['wheel', 'touchmove', 'keydown'].forEach((ev) => window.addEventListener(ev, () => {
+  if (revealFinished) userScrolledAfterReveal = true;
+  else if (window.scrollY > 4) userTookScroll = true;
+}, { passive: true, capture: true }));
+
+function scrollToHashTarget(hash, instant = false) {
+  const el = document.getElementById(hash.slice(1));
+  if (!el) return false;
+  const offset = el.closest('.work-panel') ? 0 : -84;
+  if (lenis && !reduced) lenis.scrollTo(el, { offset, immediate: instant, duration: instant ? 0 : 1.2 });
+  else if (instant) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset));
+  else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  return true;
+}
+
+async function finishReveal() {
+  if (revealFinished) return;
+  revealFinished = true;
+  const failsafeRevealed = window.__loaderRevealed === true;
+  // v30: الانتظار يشمل كل المشاهد المثبتة بلا سقف — فك القفل قبل اكتمالها يعيد
+  // إنتاج تداخل الأعمال فوق العملية (فيديو 55). كل وعود الإعداد تلتقط أخطاءها
+  // فتستقر دائمًا؛ وشبكة الأمان الـinline فيها مهلة أخيرة (8s) ضد الحبس فقط.
+  ensurePostLoaderInit();
+  if (!deferredReady) initDeferredScenes();
+  const scenesWait = Promise.all([sceneReady, postLoaderInit, sketchReady, deferredReady]).catch(() => {});
+  await scenesWait;
+  window.__scenesReady = true;
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh(true);
+  window.__loaderRevealed = true;
+  document.documentElement.classList.remove('loader-lock');
+  const mainEl = document.querySelector('main');
+  if (mainEl) mainEl.inert = false;
+  const headerEl = document.querySelector('#siteHeader');
+  if (headerEl) headerEl.inert = false;
+  lenis?.start();
+  const hash = window.__deepHash || location.hash;
+  if (hash && !(failsafeRevealed && userTookScroll)) {
+    scrollToHashTarget(hash, true);
+    try { history.replaceState(null, '', hash); } catch { /* تجاهل */ }
+    // تصحيح إزاحة متأخرة (تبديل خطوط/قياسات): إعادة هبوط صامتة إن لم يلمس المستخدم السكرول
+    requestAnimationFrame(() => setTimeout(() => {
+      if (!userScrolledAfterReveal) scrollToHashTarget(hash, true);
+    }, 300));
+  } else if (!(failsafeRevealed && userTookScroll)) {
+    if (lenis && !reduced) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }
+}
+
+function proceedReveal() {
+  // v30: الكشف (فك القفل) بعد اكتمال كل الـpins — اللوحات البصرية لها سقفها الخاص
+  void finishReveal();
+}
+
 function initLoader() {
   const loader = document.querySelector('#loader');
-  if (!loader) return;
   let seen = false;
   try {
     seen = window.sessionStorage.getItem('portfolio-loader-seen') === '1';
@@ -193,8 +345,12 @@ function initLoader() {
     seen = false; // sessionStorage محجوب: شغّل اللودر طبيعيًا
   }
   if (reduced || seen) {
-    loader.remove();
-    ScrollTrigger.refresh();
+    loader?.remove();
+    proceedReveal();
+    return;
+  }
+  if (!loader) { // أزاله سقف الـ1400ms الـinline قبل وصول الحزمة
+    proceedReveal();
     return;
   }
 
@@ -204,34 +360,29 @@ function initLoader() {
   const headerEl = document.querySelector('#siteHeader');
   if (mainEl) mainEl.inert = true;
   if (headerEl) headerEl.inert = true;
-  // الشعار يترسم خطوة خطوة ثم يمتلئ شايًا أحمر (بديل الخربشة الاسمية — طلب مالك)
+  // الشعار يترسم خطوة خطوة ثم يمتلئ شايًا أحمر — مضغوط ليكتمل الكشف في 1.12s
   const drawPaths = loader.querySelectorAll('.lg-draw');
   const fadeDots = loader.querySelectorAll('.lg-fade');
   const teaLevel = loader.querySelector('.lg-tea-level');
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
-    onComplete: () => {
-      loader.remove();
-      if (mainEl) mainEl.inert = false;
-      if (headerEl) headerEl.inert = false;
-      lenis?.start();
-      ScrollTrigger.refresh();
-    },
+    onComplete: () => loader.remove(),
   });
   drawPaths.forEach((p, i) => {
-    tl.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.22 }, i * 0.09);
+    tl.fromTo(p, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.16 }, i * 0.06);
   });
-  tl.fromTo(fadeDots, { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.06 }, 0.5);
+  tl.fromTo(fadeDots, { opacity: 0 }, { opacity: 1, duration: 0.1, stagger: 0.04 }, 0.25);
   if (teaLevel) {
     tl.fromTo(teaLevel,
       { attr: { y: 48, height: 0 } },
-      { attr: { y: 32, height: 16 }, duration: 0.45, ease: 'power1.inOut' }, 0.35);
+      { attr: { y: 32, height: 16 }, duration: 0.3, ease: 'power1.inOut' }, 0.2);
   }
-  tl.to(loader, { yPercent: -100, duration: 0.42, ease: 'power4.inOut' }, 0.95);
-  // مفتاح التخطي يُكتب عند بدء الانزلاق (لا عند القراءة) حتى لا يُحذف عرضٌ لم يكتمل
+  tl.to(loader, { yPercent: -100, duration: 0.28, ease: 'power4.inOut' }, 0.5);
+  // مفتاح التخطي + بدء تسلسل الكشف عند بدء الانزلاق (لا عند القراءة)
   tl.call(() => {
     try { window.sessionStorage.setItem('portfolio-loader-seen', '1'); } catch { /* تجاهل */ }
-  }, null, 0.95);
+    proceedReveal();
+  }, null, 0.5);
 }
 initLoader();
 
@@ -257,13 +408,28 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
     if (!id || id === '#') { e.preventDefault(); return; }
-    const target = document.querySelector(id);
-    if (!target) return;
+    if (!document.getElementById(id.slice(1))) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: -64, duration: 1.4 });
-    else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    scrollToHashTarget(id);
     history.pushState(null, '', id);
   });
+});
+
+// v29: رجوع/تقدّم وبقاء في الذاكرة — هبوط فوري نظيف على الهدف أو القمة دائمًا
+window.addEventListener('hashchange', () => {
+  if (location.hash) scrollToHashTarget(location.hash, true);
+});
+window.addEventListener('popstate', () => {
+  if (location.hash) scrollToHashTarget(location.hash, true);
+  else if (lenis && !reduced) lenis.scrollTo(0, { immediate: true });
+  else window.scrollTo(0, 0);
+});
+window.addEventListener('pageshow', (e) => {
+  ScrollTrigger.refresh(true);
+  if (e.persisted && revealFinished && !location.hash) {
+    if (lenis && !reduced) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }
 });
 
 // ---------- المؤشر المخصص (ديسكتوب فقط) ----------
@@ -350,19 +516,55 @@ document.addEventListener('pointerdown', (e) => {
   const success = document.querySelector('#formSuccess');
   const error = document.querySelector('#formError');
 
+  // v29 (برومبت 2): تحقق لمسي لكل حقل — لا تلوين invalid قبل اللمس/الإرسال،
+  // أخطاء عربية مرتبطة بـaria-describedby، وتركيز على أول خطأ، ومنع مزدوج.
+  const fields = {
+    name: document.querySelector('#cf-name'),
+    phone: document.querySelector('#cf-phone'),
+    type: document.querySelector('#cf-type'),
+    details: document.querySelector('#cf-details'),
+  };
+  const submitBtn = document.querySelector('#cf-submit');
+  let composing = false;
+  const RULES = {
+    name: (v) => (v.trim().length >= 2 ? '' : 'من فضلك اكتب اسمك.'),
+    phone: (v) => (/^\+?[0-9\s-]{7,}$/.test(v.trim()) ? '' : 'اكتب رقمًا صحيحًا للتواصل (أرقام فقط، ٧ خانات على الأقل).'),
+    type: (v) => (v ? '' : 'اختر نوع المشروع.'),
+    details: (v) => (v.trim().length >= 10 ? '' : 'اكتب سطرين على الأقل عن مشروعك وهدفه.'),
+  };
+  function validateField(key, { show = true } = {}) {
+    const el = fields[key];
+    const errEl = document.querySelector(`#err-${key}`);
+    const message = RULES[key](el.value);
+    if (show) {
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+        if (errEl) { errEl.textContent = message; errEl.hidden = false; }
+      } else {
+        el.removeAttribute('aria-invalid');
+        if (errEl) errEl.hidden = true;
+      }
+    }
+    return message;
+  }
+  for (const [key, el] of Object.entries(fields)) {
+    el.addEventListener('blur', () => validateField(key));
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(key);
+      if (composing) { composing = false; if (submitBtn) submitBtn.disabled = false; }
+    });
+    el.addEventListener('change', () => {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(key);
+    });
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const fields = {
-      name: document.querySelector('#cf-name'),
-      phone: document.querySelector('#cf-phone'),
-      type: document.querySelector('#cf-type'),
-      details: document.querySelector('#cf-details'),
-    };
+    if (composing) return;
     let firstInvalid = null;
-    for (const el of Object.values(fields)) {
-      const invalid = !el.value.trim();
-      el.setAttribute('aria-invalid', String(invalid));
-      if (invalid && !firstInvalid) firstInvalid = el;
+    for (const key of Object.keys(fields)) {
+      const message = validateField(key);
+      if (message && !firstInvalid) firstInvalid = fields[key];
     }
     if (firstInvalid) {
       error.hidden = false;
@@ -370,10 +572,19 @@ document.addEventListener('pointerdown', (e) => {
       return;
     }
     error.hidden = true;
+    composing = true;
+    if (submitBtn) submitBtn.disabled = true;
 
-    const msg = `مرحبًا، أنا ${fields.name.value.trim()}.\nرقم واتساب: ${fields.phone.value.trim()}\nنوع المشروع: ${fields.type.value.trim()}\nتفاصيل المشروع: ${fields.details.value.trim()}`;
-    // مع الرقم النائب لا نفتح محادثة حقيقية — الطيران والنجاح يعملان، الفتح بعد الاستبدال
-    if (!waIsPlaceholder) window.open(waLink(msg), '_blank', 'noopener');
+    const msg = `مرحبًا عبد الحميد، أنا ${fields.name.value.trim()}.\nرقم التواصل: ${fields.phone.value.trim()}\nنوع المشروع: ${fields.type.value.trim()}\nتفاصيل المشروع وهدفه: ${fields.details.value.trim()}\nالجدول الزمني المفضل: (أُذكر في رسالتي التالية)\nهل يوجد موقع حالي؟ (أُذكر في رسالتي التالية)`;
+    // صادق بلا خادم: واتساب حقيقي إن هُيّئ، وإلا رسالة إيميل مُركَّبة تُفتح في تطبيق البريد
+    if (!waIsPlaceholder) {
+      window.open(waLink(msg), '_blank', 'noopener');
+      success.textContent = 'فتحنا لك محادثة واتساب بالرسالة جاهزة — أتمم الإرسال منها وهردّ عليك قريبًا.';
+    } else if (CONFIG.email) {
+      const href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('طلب مشروع موقع — ' + fields.type.value.trim())}&body=${encodeURIComponent(msg)}`;
+      window.location.href = href;
+      success.textContent = 'جهّزنا رسالتك في تطبيق البريد — أتمم إرسالها من هناك وهردّ عليك قريبًا.';
+    }
 
     if (reduced) {
       success.hidden = false;
@@ -469,15 +680,21 @@ function scheduleRefresh() {
     const size = `${document.body.scrollWidth}x${document.body.scrollHeight}`;
     if (size !== lastMeasuredSize) {
       lastMeasuredSize = size;
-      ScrollTrigger.refresh();
+      ScrollTrigger.refresh(true);
     }
   }, 180);
 }
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
+document.fonts?.ready.then(() => {
+  ScrollTrigger.refresh(true);
+  // تبديل الخطوط الفعلي قد يزيح هدف الهاش بضع عشرات البكسلات — إعادة هبوط صامتة
+  if (revealFinished && window.__deepHash && !userScrolledAfterReveal) {
+    scrollToHashTarget(window.__deepHash, true);
+  }
+});
 window.addEventListener('load', () => {
-  ScrollTrigger.refresh();
-  setTimeout(() => ScrollTrigger.refresh(), 1200);
-  setTimeout(() => ScrollTrigger.refresh(), 3500);
+  ScrollTrigger.refresh(true);
+  setTimeout(() => ScrollTrigger.refresh(true), 1200);
+  setTimeout(() => ScrollTrigger.refresh(true), 3500);
 });
 new ResizeObserver(scheduleRefresh).observe(document.body);
 window.visualViewport?.addEventListener('resize', scheduleRefresh);

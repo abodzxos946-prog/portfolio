@@ -77,6 +77,7 @@ export function initContact(ctx) {
       end: 'bottom 55%',
       scrub: 0.6,
       invalidateOnRefresh: true,
+      refreshPriority: 40,
     },
   });
 

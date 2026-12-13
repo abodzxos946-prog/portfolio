@@ -43,8 +43,29 @@ export function initHero(ctx) {
   const underline = scope.querySelector('.hero-underline');
 
   // v27: شعاع النافذة يُهيَّأ هنا (حزمة الهيرو الكسولة) ويُفتتح مع الدخول
+  // v29: إنشاء سياق WebGL مؤجَّل للخمول — تجميع الشادر قد يحجب الخيط الرئيسي
+  // على أجهزة ضعيفة فيؤخر إخفاء اللودر عن سقفه؛ الكشف أولًا والشعاع يلحق بهدوء.
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const light = initWindowLight(scope.querySelector('.hero-light-canvas'), { reduced, finePointer });
+  const lightCanvas = scope.querySelector('.hero-light-canvas');
+  let lightImpl = null;
+  let litRequested = false;
+  const light = {
+    setLit(v) {
+      litRequested = v;
+      if (lightImpl) lightImpl.setLit(v);
+    },
+  };
+  const startLight = () => {
+    lightImpl = initWindowLight(lightCanvas, { reduced, finePointer });
+    if (litRequested) lightImpl.setLit(true);
+  };
+  // لا تجميع أبدًا تحت اللودر: إن كان ظاهرًا عند الخمول يُعاد الجدولة حتى يختفي
+  const tryStart = () => {
+    if (document.querySelector('#loader')) { setTimeout(tryStart, 400); return; }
+    startLight();
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(tryStart, { timeout: 2000 });
+  else setTimeout(tryStart, 2000);
   const maskInners = scope.querySelectorAll('.mask-line-inner');
   const copyEntrance = scope.querySelectorAll('.hero-copy .eyebrow, .hero-sub, .hero-actions, .hero-trust');
   const benchFrame = scope.querySelector('.bench-frame');
@@ -103,12 +124,14 @@ export function initHero(ctx) {
     scrollTrigger: {
       trigger: scope,
       start: 'top top',
-      end: '+=200%',
+      // v29: مسافة أقصر على الجوال (بلا سكرول أعمى) + أولوية Refresh قصوى (أعلى الصفحة)
+      end: () => (window.innerWidth < 768 ? '+=160%' : '+=200%'),
       scrub: 0.5,
       pin: true,
       pinSpacing: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
+      refreshPriority: 100,
       onToggle: (self) => scope.classList.toggle('is-animating', self.isActive),
       // بعد خروج العنوان يصبح غير قابل للتركيز بلوحة المفاتيح
       onUpdate: (self) => { copy.inert = self.progress > 0.72; },

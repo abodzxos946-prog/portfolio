@@ -16,12 +16,14 @@ function wrapMaskLines(root) {
   return root.querySelectorAll('.mask-line-inner');
 }
 
-export function initWork(ctx) {
+export async function initWork(ctx) {
   const { gsap, ScrollTrigger, reduced } = ctx;
   const panels = document.querySelectorAll('[data-project-panel]');
   if (!panels.length) return;
 
-  panels.forEach((panel) => {
+  // v30: لوحة واحدة لكل إطار — إنشاء خمسة تايملاينات دفعة واحدة يحجب مؤقّت
+  // سقف اللودر على الأجهزة البطيئة (قياس قبول 1/5)؛ الفاصل يبقي الكشف في ميعاده.
+  for (const panel of panels) {
     const odd = panel.dataset.side === 'odd';
     const laptop = panel.querySelector('.device-laptop');
     const phone = panel.querySelector('.device-phone');
@@ -35,7 +37,7 @@ export function initWork(ctx) {
       gsap.set([laptop, phone, info, num], { clearProps: 'transform,opacity' });
       wrapMaskLines(panel);
       gsap.set(panel.querySelectorAll('.mask-line-inner'), { yPercent: 0 });
-      return;
+      continue;
     }
 
     const lines = wrapMaskLines(panel);
@@ -65,12 +67,13 @@ export function initWork(ctx) {
       scrollTrigger: {
         trigger: panel,
         start: 'top top',
-        end: '+=150%',
+        end: () => (window.innerWidth < 768 ? '+=120%' : '+=150%'),
         scrub: 0.6,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        refreshPriority: 70,
         onToggle: (self) => {
           panel.classList.toggle('is-animating', self.isActive);
           info.inert = !self.isActive;
@@ -105,5 +108,7 @@ export function initWork(ctx) {
     shots.forEach((img) => {
       if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
     });
-  });
+
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  }
 }

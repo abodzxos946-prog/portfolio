@@ -135,11 +135,88 @@
 }
 
 @media (max-width: 767px) {
-  .note { inset-block-start: 1%; padding: 16px var(--space-5) 12px; }
+  /* v29 (برومبت 2): على الجوال لا كومة مثبتة — بطاقات أسعار متتابعة بكامل
+     ارتفاعها المقروء واحدة تحت الأخرى (JS يتخطى حركة الـpin تحت 768px) */
+  .scene-services { block-size: auto; }
+  .services-stage {
+    position: static;
+    block-size: auto;
+    overflow: visible;
+    padding-block-end: var(--space-7);
+  }
+  .notes-pile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block-start: var(--space-4);
+  }
+  .note {
+    position: relative;
+    inset-inline-start: auto;
+    inset-block-start: auto;
+    inline-size: min(430px, calc(100% - var(--edge) * 2));
+    margin-inline: auto;
+    padding: 18px var(--space-5) var(--space-4);
+  }
+  .note-ground { display: none; }
   .services-head { padding-block-start: var(--space-5); }
-  /* عنوان الخدمات سطر واحد لتوفير ارتفاع للكومة */
   .scene-services .section-title { font-size: clamp(1.75rem, 7vw, 2.2rem); }
   .scene-services .section-title br { display: none; }
+}
+
+/* ---------- الأسئلة الشائعة والشروط (v29) ---------- */
+.scene-faq {
+  padding-block: var(--space-9) var(--space-10);
+  background: var(--paper-200);
+}
+
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-7);
+}
+
+.term-item {
+  background: var(--paper-300);
+  border: 1px solid var(--line-subtle);
+  border-radius: 10px;
+  padding: var(--space-5);
+}
+
+.term-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-accent-small);
+  margin-block-end: var(--space-2);
+}
+
+.term-item p { color: var(--text-secondary); font-size: var(--fs-small); line-height: 1.8; }
+
+.faq-list { max-inline-size: 780px; }
+
+.faq-item { border-block-end: 1px solid var(--line-subtle); }
+
+.faq-item summary {
+  cursor: pointer;
+  padding-block: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-item summary::marker { color: var(--tea-700); }
+
+.faq-item p {
+  color: var(--text-secondary);
+  line-height: 1.9;
+  padding-block-end: var(--space-4);
+  max-inline-size: 42rem;
 }
 
 /* ---------- الأدوات: شرائط متحركة لا نهائية على أرضية داكنة (v19) ---------- */
@@ -168,7 +245,7 @@
   direction: ltr;
   overflow: hidden;
   padding-block: var(--space-3);
-  border-block: 1px solid rgba(250, 247, 245, 0.14);
+  border-block: 1px solid rgba(244, 239, 230, 0.14);
   -webkit-mask-image: linear-gradient(to left, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to left, transparent, #000 6%, #000 94%, transparent);
 }
@@ -345,7 +422,7 @@
 .field select:focus,
 .field textarea:focus {
   border-color: var(--tea-700);
-  box-shadow: 0 0 0 3px rgb(160 84 22 / 0.25);
+  box-shadow: 0 0 0 3px rgb(154 114 54 / 0.25);
 }
 
 /* للماوس فقط يُخفى إطار الفوكس العام؛ لوحة المفاتيح (:focus-visible) تحتفظ بحلقتها الكاملة */
@@ -356,10 +433,60 @@
 }
 
 .field-error {
-  color: var(--text-accent-small);
+  color: #9a3b1e;
   font-weight: 600;
   font-size: var(--fs-small);
+  margin-block-start: var(--space-2);
   margin-block-end: var(--space-3);
+}
+
+/* v29: invalid لا يظهر إلا بلمس/إرسال (يضعه JS على aria-invalid فقط حينها) */
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: #9a3b1e;
+  box-shadow: 0 0 0 3px rgb(154 59 30 / 0.18);
+}
+
+.form-summary { margin-block-start: var(--space-3); }
+
+/* v29: روابط غير مهيأة — ثانوية الشكل بوسم «قريبًا» (لا تبدو CTA نشطًا أبدًا) */
+.btn.is-soon {
+  background: transparent;
+  color: var(--text-muted);
+  border-style: dashed;
+  border-color: var(--graphite-400);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn.is-soon:hover { background: transparent; }
+
+a.is-soon { color: var(--text-muted); }
+
+.soon-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: var(--space-2);
+  padding: 1px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* v29: سطر التوفر من الإعدادات (مخفي افتراضيًا) */
+.availability {
+  display: inline-flex;
+  margin-block-start: var(--space-4);
+  padding: 3px 14px;
+  border: 1.5px solid var(--tea-700);
+  border-radius: 999px;
+  color: var(--text-accent-small);
+  font-weight: 700;
+  font-size: var(--fs-small);
 }
 
 .form-submit { inline-size: 100%; }

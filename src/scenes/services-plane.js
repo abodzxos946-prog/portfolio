@@ -47,6 +47,13 @@ export function initServices(ctx) {
     return;
   }
 
+  // v29 (برومبت 2 — جوال): الكومة المثبتة تقصّ النص على الجوال؛ تحت 768px
+  // الملاحظات قائمة متتابعة مقروءة بكاملها (CSS) بلا أي حركة مثبتة.
+  if (window.innerWidth < 768) {
+    gsap.set(notes, { clearProps: 'transform,opacity' });
+    return;
+  }
+
   gsap.set(notes, { xPercent: 50 });
   const grounds = section.querySelectorAll('.note-ground');
   gsap.set(grounds, { opacity: 0, scaleX: 0.7, transformOrigin: '50% 50%' });
@@ -60,6 +67,7 @@ export function initServices(ctx) {
       end: 'bottom bottom',
       scrub: 0.55,
       invalidateOnRefresh: true,
+      refreshPriority: 60,
       onToggle: (self) => section.classList.toggle('is-animating', self.isActive),
     },
   });
@@ -199,12 +207,13 @@ export function initPlane(ctx) {
       tl.scrollTrigger = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
-        end: '+=200%',
+        end: key === 'mobile' ? '+=160%' : '+=200%',
         scrub: 0.8,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        refreshPriority: 50,
         animation: tl,
         onToggle: (s) => section.classList.toggle('is-animating', s.isActive),
       });

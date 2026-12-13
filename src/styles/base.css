@@ -252,6 +252,26 @@ textarea {
   background: var(--btn-ghost-hover-bg);
 }
 
+/* v29: تنقل رئيسي للديسكتوب (الجوال له الشريط السفلي) */
+.main-nav { display: none; }
+
+@media (min-width: 1024px) {
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    font-weight: 600;
+  }
+  .main-nav a {
+    display: grid;
+    place-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--space-2);
+    color: var(--ink-700);
+  }
+  .main-nav a:hover { color: var(--tea-700); }
+}
+
 /* ــ الأزرار (ختم المكتب) */
 .btn {
   position: relative;
@@ -323,7 +343,18 @@ textarea {
   }
 }
 
-/* ــ اللودر: الاسم يُرسم بقلم، ثم تنزلق الصفحة. أقصى 1.5s */
+/* v29: قفل سكرول أثناء اللودر (يُضاف في الهيد قبل أول رسم، ويُزال مرة واحدة عند
+   الكشف) + هامش تمرير موحّد للمراسي يراعي الهيدر الثابت */
+html.loader-lock,
+html.loader-lock body { overflow: hidden; }
+
+section[id],
+footer[id],
+article[id] { scroll-margin-top: 84px; }
+
+.work-panel[id] { scroll-margin-top: 0; }
+
+/* ــ اللودر: الاسم يُرسم بقلم، ثم تنزلق الصفحة. سقف صلب 1400ms (v29) */
 .loader {
   position: fixed;
   inset: 0;
@@ -331,6 +362,17 @@ textarea {
   background: var(--bg-page);
   display: grid;
   place-items: center;
+  /* v30: خروج مستقل عن خيط JS — CSS animation على الـcompositor يخفي اللودر
+     بصريًا عند 1.15s حتى لو حجب تحليلُ الحزمة المؤقّتاتِ والـGSAP (فيديو 55) */
+  animation: loader-out 0.25s ease-in 0.45s forwards;
+}
+
+@keyframes loader-out {
+  to { transform: translateY(-101%); visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { animation: none; }
 }
 
 .loader-stage {
@@ -478,6 +520,36 @@ textarea {
 
 @media (max-width: 767px) {
   .chapter-counter { display: none; }
+}
+
+/* v29: شريط تنقل سفلي للجوال — ثابت أسفل، أهداف 52px، وحشوة جسم تمنع تغطية المحتوى */
+.mobile-nav { display: none; }
+
+@media (max-width: 767px) {
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 90;
+    background: rgb(244 239 230 / 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-block-start: 1px solid rgb(23 22 20 / 0.12);
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  .mobile-nav a {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-block-size: 52px;
+    color: var(--ink-700);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .mobile-nav a:active { color: var(--tea-700); }
+  body { padding-block-end: 52px; }
 }
 
 /* عناوين الأقسام المشتركة */

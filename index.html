@@ -10,16 +10,35 @@
   <meta property="og:locale" content="ar_AR">
   <meta property="og:title" content="عبد الحميد رزق — مصمم ومطوّر مواقع">
   <meta property="og:description" content="من أول خط… لموقع شغّال. صفحات هبوط ومواقع شركات وتطوير مواقع.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="عبد الحميد رزق — مصمم ومطوّر مواقع">
+  <meta name="twitter:description" content="من أول خط… لموقع شغّال. صفحات هبوط ومواقع شركات وتطوير مواقع.">
+  <link rel="canonical" href="https://abodzxos946-prog.github.io/portfolio/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"عبد الحميد رزق","description":"مصمم ومطوّر مواقع — صفحات هبوط ومواقع شركات وتطوير مواقع","email":"abodzxos946@gmail.com","areaServed":"EG","provider":{"@type":"Person","name":"عبد الحميد رزق","jobTitle":"مصمم ومطوّر مواقع","email":"abodzxos946@gmail.com"}}
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- خطوط مستضافة ذاتيًا (src/fonts) — preload للوزنين الحرجين لأول رسم -->
   <link rel="preload" href="/src/fonts/alexandria-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/src/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/src/fonts/plex-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    // البداية دائمًا من الهيرو (قرار مالك v14): إلغاء استرجاع المتصفح لموضع السكرول السابق
-    // عند إعادة فتح الرابط، مع احترام الروابط العميقة (#قسم) إن وُجدت.
+    // v29 إصلاح التحميل الأولي (برومبت 1): منع استرجاع المتصفح + البقاء في الأعلى
+    // أثناء اللودر دائمًا (حتى مع هاش عميق — الهبوط على الهدف يحدث مرة واحدة بعد
+    // الكشف وتهيئة الـpins)، وقفل السكرول حتى الكشف إن كان اللودر سيظهر فعلًا.
     try {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      if (!location.hash) window.scrollTo(0, 0);
+      window.__deepHash = location.hash && location.hash.length > 1 ? location.hash : '';
+      window.scrollTo(0, 0);
+      // v29: نزع الهاش من الرابط أثناء التحميل يمنع قفزة المتصفح الأصلية للهدف
+      // بمواضع ما قبل الـpins؛ يُعاد بعد الهبوط المدروس في main.js / شبكة الأمان.
+      if (window.__deepHash) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
+      }
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var loaderSeen = false;
+      try { loaderSeen = window.sessionStorage.getItem('portfolio-loader-seen') === '1'; } catch (e) { /* محجوب */ }
+      if (!reducedMotion && !loaderSeen) document.documentElement.classList.add('loader-lock');
     } catch (e) { /* بيئات مقيدة */ }
   </script>
   <noscript><style>
@@ -65,6 +84,12 @@
         </span>
         <span data-name>عبد الحميد رزق</span>
       </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#work">أعمالي</a>
+        <a href="#services">الخدمات</a>
+        <a href="#process">الخطوات</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
       <div class="header-meta">
         <span class="header-clock"><span class="avail-dot" aria-hidden="true"></span><span>القاهرة <time id="liveClock" dir="ltr">--:--</time></span></span>
       </div>
@@ -99,8 +124,46 @@
       <p class="loader-hint">عبد الحميد رزق — من أول خط…</p>
     </div>
   </div>
-  <!-- شبكة أمان: إن فشل تحميل GSAP/الوحدة يبقى اللودر أبديًا — إزالة احتياطية بعد 2.5s -->
-  <script>setTimeout(function(){var l=document.getElementById('loader');if(l)l.remove();document.querySelectorAll('[inert]').forEach(function(e){e.removeAttribute('inert');});document.querySelectorAll('.is-pending').forEach(function(e){e.classList.remove('is-pending');});},2500);</script>
+  <!-- v29 سقف صلب للودر 1000ms من لحظة تحليل الصفحة (ضمن حد البرومبت 1400ms):
+       يعمل مستقلًا عن وصول حزمة JS (إن تأخرت يحرّر الصفحة فورًا؛ وmain.js
+       يصحّح موضع الهاش بعد تهيئة المشاهد) -->
+  <script>setTimeout(function(){
+    if (window.__loaderRevealed) return;
+    var l = document.getElementById('loader'); if (l) l.remove();
+    document.querySelectorAll('[inert]').forEach(function(e){ e.removeAttribute('inert'); });
+    document.querySelectorAll('.is-pending').forEach(function(e){ e.classList.remove('is-pending'); });
+    function landAndUnlock() {
+      if (window.__loaderRevealed) return;
+      window.__loaderRevealed = true;
+      document.documentElement.classList.remove('loader-lock');
+      var h = window.__deepHash || '';
+      if (h) {
+        var t = document.getElementById(h.slice(1));
+        if (t) {
+          var off = t.closest('.work-panel') ? 0 : 84;
+          window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.scrollY - off));
+          try { history.replaceState(null, '', h); } catch (e) { /* تجاهل */ }
+          return;
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+    // v30: اللودر البصري يختفي عند السقف، لكن قفل السكرول يبقى حتى تعلن main.js
+    // اكتمال كل الـpins (وإلا تداخلت المشاهد عند أول سكرول — فيديو 55).
+    // ضد الحبس: فك القفل القسري فقط إن غابت الحزمة كليًا (~9s) أو طال الانتظار
+    // مرضيًا (12s)؛ وإن اكتملت المشاهد فmain.js تفك بنفسها عند الجاهزية.
+    if (window.__scenesReady) { landAndUnlock(); return; }
+    var tries = 0;
+    var backstop = setInterval(function() {
+      tries++;
+      if (window.__loaderRevealed) { clearInterval(backstop); return; }
+      if (window.__scenesReady) { clearInterval(backstop); return; }
+      if ((!window.__bootStarted && tries >= 8) || tries >= 12) {
+        clearInterval(backstop);
+        landAndUnlock();
+      }
+    }, 1000);
+  }, 800);</script>
 
   <main id="main">
     <!-- ٢) الهيرو: مكتب من الأعلى — صبّ الشاي ثم زووم نحو الدفتر -->
@@ -432,10 +495,14 @@
       <div class="shell ribbon-head">
         <p class="eyebrow">معرض سريع</p>
         <h2 class="section-title">الشريط بيحكي قبل ما تكمل</h2>
-        <p class="ribbon-desc">لقطات من مشاريع حقيقية على قوس واحد — مرّر وشوف الشريط وهو يلف.</p>
+        <p class="ribbon-desc">لقطات من معاينات الأعمال على قوس واحد — اضغط أي لقطة للانتقال إلى مشروعها.</p>
       </div>
       <div class="ribbon-stage" id="ribbonStage">
         <div class="ribbon-track" id="ribbonTrack"></div>
+        <div class="ribbon-nav">
+          <button type="button" id="ribbonPrev" class="ribbon-nav-btn" aria-label="المشروع السابق">المشروع السابق</button>
+          <button type="button" id="ribbonNext" class="ribbon-nav-btn" aria-label="المشروع التالي">المشروع التالي</button>
+        </div>
       </div>
     </section>
 
@@ -450,54 +517,60 @@
         </div>
         <ul class="work-index-list">
           <li>
-            <a class="work-index-row" href="#work" data-index-row data-preview="images/work-5-desktop.webp">
+            <a class="work-index-row" href="#project-syilva" data-index-row data-preview="images/work-5-desktop.webp">
               <span class="work-index-num" aria-hidden="true">01</span>
               <span class="work-index-name" data-index="name">SYILVA</span>
               <span class="work-index-type" data-index="type">دار عطور فاخرة — موقع إنجليزي تفاعلي</span>
+              <span class="work-index-status" data-index="status"></span>
               <svg class="work-index-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
             </a>
           </li>
           <li>
-            <a class="work-index-row" href="#work" data-index-row data-preview="images/work-1-desktop.webp">
+            <a class="work-index-row" href="#project-mihmas" data-index-row data-preview="images/work-1-desktop.webp">
               <span class="work-index-num" aria-hidden="true">02</span>
               <span class="work-index-name" data-index="name">مِحماص</span>
               <span class="work-index-type" data-index="type">محمصة قهوة مختصة — متجر إلكتروني</span>
+              <span class="work-index-status" data-index="status"></span>
               <svg class="work-index-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
             </a>
           </li>
           <li>
-            <a class="work-index-row" href="#work" data-index-row data-preview="images/work-3-desktop.webp">
+            <a class="work-index-row" href="#project-oud-samar" data-index-row data-preview="images/work-3-desktop.webp">
               <span class="work-index-num" aria-hidden="true">03</span>
               <span class="work-index-name" data-index="name">دهن عود سَمَر</span>
               <span class="work-index-type" data-index="type">متجر منتج فاخر — دهن عود طبيعي</span>
+              <span class="work-index-status" data-index="status"></span>
               <svg class="work-index-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
             </a>
           </li>
           <li>
-            <a class="work-index-row" href="#work" data-index-row data-preview="images/work-2-desktop.webp">
+            <a class="work-index-row" href="#project-clinic-sara" data-index-row data-preview="images/work-2-desktop.webp">
               <span class="work-index-num" aria-hidden="true">04</span>
               <span class="work-index-name" data-index="name">عيادة د. سارة</span>
               <span class="work-index-type" data-index="type">عيادة أسنان — موقع تعريفي وحجز مواعيد</span>
+              <span class="work-index-status" data-index="status"></span>
               <svg class="work-index-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
             </a>
           </li>
           <li>
-            <a class="work-index-row" href="#work" data-index-row data-preview="images/work-4-desktop.webp">
+            <a class="work-index-row" href="#project-subhiyyah" data-index-row data-preview="images/work-4-desktop.webp">
               <span class="work-index-num" aria-hidden="true">05</span>
               <span class="work-index-name" data-index="name">صُبحيّة</span>
               <span class="work-index-type" data-index="type">مطعم فطور — موقع تعريفي ومنيو</span>
+              <span class="work-index-status" data-index="status"></span>
               <svg class="work-index-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
             </a>
           </li>
         </ul>
       </div>
-      <article class="work-panel" data-project-panel="1" data-side="odd">
+      <article class="work-panel" data-project-panel="1" id="project-syilva" data-side="odd">
         <div class="work-stage">
           <p class="work-intro eyebrow">أعمالي</p>
           <div class="work-num" aria-hidden="true">01</div>
           <div class="work-info">
             <h3 class="work-name" data-project="name">SYILVA</h3>
             <p class="work-type" data-project="type">دار عطور فاخرة — موقع إنجليزي تفاعلي</p>
+            <p class="work-status" data-project-status></p>
             <p class="work-did" data-project="did">هيرو تفاعلي بضوء نافذة وطاولة عطور — يدعو الزائر لاختيار عطره بنفسه</p>
             <a class="work-link" href="#" data-project-link data-ripple>شوف المشروع
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
@@ -518,12 +591,13 @@
         </div>
       </article>
 
-      <article class="work-panel" data-project-panel="2" data-side="even">
+      <article class="work-panel" data-project-panel="2" id="project-mihmas" data-side="even">
         <div class="work-stage">
           <div class="work-num" aria-hidden="true">02</div>
           <div class="work-info">
             <h3 class="work-name" data-project="name">مِحماص</h3>
             <p class="work-type" data-project="type">محمصة قهوة مختصة — متجر إلكتروني</p>
+            <p class="work-status" data-project-status></p>
             <p class="work-did" data-project="did">هوية دافئة وسلة شراء سريعة — من تصفّح إلى طلب في خطوات قليلة</p>
             <a class="work-link" href="#" data-project-link data-ripple>شوف المشروع
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
@@ -544,12 +618,13 @@
         </div>
       </article>
 
-      <article class="work-panel" data-project-panel="3" data-side="odd">
+      <article class="work-panel" data-project-panel="3" id="project-oud-samar" data-side="odd">
         <div class="work-stage">
           <div class="work-num" aria-hidden="true">03</div>
           <div class="work-info">
             <h3 class="work-name" data-project="name">دهن عود سَمَر</h3>
             <p class="work-type" data-project="type">متجر منتج فاخر — دهن عود طبيعي</p>
+            <p class="work-status" data-project-status></p>
             <p class="work-did" data-project="did">صفحة منتج فاخرة بهدوء بصري — العطر هو البطل والسعر يظهر في وقته</p>
             <a class="work-link" href="#" data-project-link data-ripple>شوف المشروع
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
@@ -570,12 +645,13 @@
         </div>
       </article>
 
-      <article class="work-panel" data-project-panel="4" data-side="even">
+      <article class="work-panel" data-project-panel="4" id="project-clinic-sara" data-side="even">
         <div class="work-stage">
           <div class="work-num" aria-hidden="true">04</div>
           <div class="work-info">
             <h3 class="work-name" data-project="name">عيادة د. سارة</h3>
             <p class="work-type" data-project="type">عيادة أسنان — موقع تعريفي وحجز مواعيد</p>
+            <p class="work-status" data-project-status></p>
             <p class="work-did" data-project="did">خدمات واضحة وحجز مواعيد بسيط — المريض يصل لموعد مناسب دون مكالمة</p>
             <a class="work-link" href="#" data-project-link data-ripple>شوف المشروع
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
@@ -596,12 +672,13 @@
         </div>
       </article>
 
-      <article class="work-panel" data-project-panel="5" data-side="odd">
+      <article class="work-panel" data-project-panel="5" id="project-subhiyyah" data-side="odd">
         <div class="work-stage">
           <div class="work-num" aria-hidden="true">05</div>
           <div class="work-info">
             <h3 class="work-name" data-project="name">صُبحيّة</h3>
             <p class="work-type" data-project="type">مطعم فطور — موقع تعريفي ومنيو</p>
+            <p class="work-status" data-project-status></p>
             <p class="work-did" data-project="did">منيو إلكتروني وحجز طاولة — الطلب يُجهَّز قبل وصول الضيف</p>
             <a class="work-link" href="#" data-project-link data-ripple>شوف المشروع
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M9 7h8v8"></path></svg>
@@ -742,7 +819,18 @@
     </section>
 
     <!-- ٨) التواصل: الشاي خلص، والهاتف يهتز برسالة -->
-    <section class="scene scene-contact" id="contact" data-accent="#9A7236" data-chapter="٠٧" data-chapter-name="التواصل" aria-label="التواصل">
+    <!-- ٧) الأسئلة الشائعة والشروط (v29): تُبنى من CONFIG.faq / CONFIG.terms -->
+    <section class="scene scene-faq" id="faq" data-accent="#9A7236" data-chapter="٠٧" data-chapter-name="الأسئلة" aria-label="الأسئلة الشائعة وشروط العمل">
+      <div class="shell faq-inner">
+        <p class="eyebrow">الأسئلة الشائعة</p>
+        <h2 class="section-title">قبل ما تسأل…<br>جاوبت على الأهم</h2>
+        <div class="terms-grid" id="termsGrid"></div>
+        <div class="faq-list" id="faqList"></div>
+        <noscript><p>للاستفسار عن الأسعار والمواعيد والشروط: صفحة الهبوط من ٤٩٩ ر.س (٢–٣ أيام)، موقع الشركة من ١٬٩٩٩ ر.س (٥–٧ أيام)، وتعديل موقع قائم من ٧٤٩ ر.س (٢–٤ أيام). باقي الشروط تُتفق قبل البدء.</p></noscript>
+      </div>
+    </section>
+
+    <section class="scene scene-contact" id="contact" data-accent="#9A7236" data-chapter="٠٨" data-chapter-name="التواصل" aria-label="التواصل">
       <div class="shell contact-grid">
         <div class="contact-scene">
           <!-- مشهد الصبّ والهاتف في SVG واحد: البراد يصبّ من بداية تمرير القسم
@@ -862,6 +950,7 @@
           <p class="eyebrow">التواصل</p>
           <h2 class="section-title contact-title">خلّينا نبدأ<br>مشروعك.</h2>
           <p class="section-lead">الشاي خلص… ولسه عندك فكرة؟ ابعتها لي، وأنا أحوّلها إلى موقع شغّال.</p>
+          <p class="availability" data-availability hidden></p>
 
           <div class="contact-buttons">
             <a class="btn magnetic" href="#" data-wa data-ripple target="_blank" rel="noopener">
@@ -880,27 +969,31 @@
             <div class="form-fold" id="formFold">
               <div class="field">
                 <label for="cf-name">الاسم</label>
-                <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="اسمك الكريم" aria-describedby="formError">
+                <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="اسمك الكريم" aria-describedby="err-name">
+                <p class="field-error" id="err-name" hidden></p>
               </div>
               <div class="field">
                 <label for="cf-phone">رقم واتساب</label>
-                <input id="cf-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" required placeholder="05xxxxxxxx" aria-describedby="formError">
+                <input id="cf-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" required placeholder="05xxxxxxxx" aria-describedby="err-phone">
+                <p class="field-error" id="err-phone" hidden></p>
               </div>
               <div class="field">
                 <label for="cf-type">نوع المشروع</label>
-                <select id="cf-type" name="type" required aria-describedby="formError">
+                <select id="cf-type" name="type" required aria-describedby="err-type">
                   <option value="">اختر نوع المشروع</option>
                   <option value="صفحة هبوط">صفحة هبوط</option>
                   <option value="موقع شركة">موقع شركة</option>
                   <option value="تعديل وتطوير موقع">تعديل وتطوير موقع</option>
                   <option value="أخرى">أخرى</option>
                 </select>
+                <p class="field-error" id="err-type" hidden></p>
               </div>
               <div class="field">
                 <label for="cf-details">تفاصيل المشروع</label>
-                <textarea id="cf-details" name="details" rows="4" required placeholder="احكِ لي باختصار عن مشروعك…" aria-describedby="formError"></textarea>
+                <textarea id="cf-details" name="details" rows="4" required placeholder="احكِ لي باختصار عن مشروعك…" aria-describedby="err-details"></textarea>
+                <p class="field-error" id="err-details" hidden></p>
               </div>
-              <p class="field-error" id="formError" role="alert" hidden>من فضلك املأ الحقول المطلوبة قبل الإرسال.</p>
+              <p class="field-error form-summary" id="formError" role="alert" hidden>راجع الحقول المعلّمة وأكملها من فضلك.</p>
               <button class="btn form-submit magnetic" type="submit" id="cf-submit" data-ripple>
                 ابعت الطلب
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-3.5-7.5L3 10l18-7Z"></path></svg>
@@ -912,7 +1005,7 @@
               <polygon points="114,42 52,58 42,44" fill="#E3DAC6" stroke="#171614" stroke-width="2.5" stroke-linejoin="round"></polygon>
               <path d="M114,42 L36,40" stroke="#171614" stroke-width="2.5" stroke-linecap="round"></path>
             </svg>
-            <p class="form-success" id="formSuccess" aria-live="polite" hidden>وصل طلبك. هرد عليك على واتساب في أقرب وقت.</p>
+            <p class="form-success" id="formSuccess" aria-live="polite" hidden>جهّزنا رسالتك — أكمل إرسالها من التطبيق الذي فُتح، وهردّ عليك قريبًا.</p>
           </form>
           <p class="contact-note">بردّ عادة في نفس اليوم — إلا لو الشاي خلص تاني.</p>
         </div>
@@ -921,7 +1014,7 @@
   </main>
 
   <!-- ٩) الفوتر -->
-  <footer class="site-footer on-dark" id="footer" data-accent="#9A7236" data-chapter="٠٨" data-chapter-name="النهاية">
+  <footer class="site-footer on-dark" id="footer" data-accent="#9A7236" data-chapter="٠٩" data-chapter-name="النهاية">
       <div class="shell footer-inner">
         <div class="footer-logo" aria-hidden="true">
           <svg viewBox="0 0 64 64" focusable="false"><path d="M32 11C28.5 8 35 6 32 2.5" fill="none" stroke="#C69C53" stroke-width="3.5" stroke-linecap="round"></path><path d="M18 14H46L42.5 33C41.5 39.5 40.5 43.5 40.5 48H23.5C23.5 43.5 22.5 39.5 21.5 33Z" fill="#171614" stroke="#F4EFE6" stroke-width="4.5" stroke-linejoin="round"></path><path d="M18 21.5H46" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round"></path><circle cx="23" cy="17.8" r="2.2" fill="#9A7236"></circle><circle cx="28.5" cy="17.8" r="2.2" fill="#F4EFE6"></circle><path d="M22 33H42L40.2 47.2H23.8Z" fill="#B33A22"></path><path d="M22 33H42" stroke="#9A7236" stroke-width="3" stroke-linecap="round"></path><path d="M13 54.5H51" stroke="#F4EFE6" stroke-width="4" stroke-linecap="round"></path></svg>
@@ -933,6 +1026,7 @@
           <a href="#work">أعمالي</a>
           <a href="#services">الخدمات</a>
           <a href="#process">طريقة الشغل</a>
+          <a href="#faq">الأسئلة</a>
           <a href="#contact">التواصل</a>
         </nav>
         <nav class="footer-nav footer-platforms" aria-label="منصات التواصل">
@@ -951,8 +1045,17 @@
       </div>
   </footer>
 
+  <!-- v29: تنقل سفلي مضغوط للجوال — أهداف لمس 44px ولا يغطي المحتوى (حشوة سفلية للجسم) -->
+  <nav class="mobile-nav" aria-label="التنقل السفلي">
+    <a href="#hero">الرئيسية</a>
+    <a href="#work">أعمالي</a>
+    <a href="#services">الخدمات</a>
+    <a href="#process">الخطوات</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+
   <div class="chapter-counter" id="chapterCounter" aria-hidden="true">
-    <span id="chapterNum">٠١</span><span class="chapter-sep">/</span><span>٠٨</span>
+    <span id="chapterNum">٠١</span><span class="chapter-sep">/</span><span>٠٩</span>
     <span class="chapter-name" id="chapterName">المقدمة</span>
   </div>
 

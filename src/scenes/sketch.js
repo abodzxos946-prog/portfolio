@@ -36,12 +36,13 @@ export function initSketch(ctx) {
     scrollTrigger: {
       trigger: scope,
       start: 'top top',
-      end: '+=150%',
+      end: () => (window.innerWidth < 768 ? '+=120%' : '+=150%'),
       scrub: 0.75,
       pin: true,
       pinSpacing: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
+      refreshPriority: 90,
       onToggle: (self) => scope.classList.toggle('is-animating', self.isActive),
     },
   });

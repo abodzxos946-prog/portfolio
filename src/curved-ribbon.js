@@ -6,24 +6,45 @@
 // ============================================================
 import { CONFIG } from './content.js';
 
-export function initCurvedRibbon({ gsap, ScrollTrigger, reduced }) {
+export function initCurvedRibbon({ gsap, ScrollTrigger, reduced, lenis }) {
   const stage = document.querySelector('#ribbonStage');
   const track = document.querySelector('#ribbonTrack');
   if (!stage || !track) return;
 
-  // 8 كروت: لكل مشروع لقطة ديسكتوب + لقطة جوال بالتناوب (v28: ملف اللقطات من
-  // حقل img في CONFIG — ترتيب العرض الآن مستقل عن أرقام الملفات)
+  function goToProject(slug) {
+    const panel = document.getElementById(`project-${slug}`);
+    if (!panel) return;
+    if (lenis && !reduced) lenis.scrollTo(panel, { offset: 0, duration: 1.2 });
+    else panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    history.pushState(null, '', `#project-${slug}`);
+  }
+
+  // 10 كروت: لكل مشروع لقطة ديسكتوب + لقطة جوال بالتناوب (v28: ملف اللقطات من
+  // حقل img في CONFIG) — v29: كل كرت رابط حقيقي للوحة مشروعه (قابل للمس والتركيز)
   const cards = CONFIG.projects.flatMap((p, i) => [
-    { src: `images/work-${p.img ?? i + 1}-desktop.webp`, alt: `لقطة موقع ${p.name} على سطح المكتب`, label: p.name },
-    { src: `images/work-${p.img ?? i + 1}-mobile.webp`, alt: `لقطة موقع ${p.name} على الهاتف`, label: p.name },
+    { src: `images/work-${p.img ?? i + 1}-desktop.webp`, alt: `لقطة موقع ${p.name} على سطح المكتب`, label: p.name, slug: p.slug },
+    { src: `images/work-${p.img ?? i + 1}-mobile.webp`, alt: `لقطة موقع ${p.name} على الهاتف`, label: p.name, slug: p.slug },
   ]).map((c) => {
-    const fig = document.createElement('figure');
+    const fig = document.createElement('a');
     fig.className = 'ribbon-card';
+    fig.href = `#project-${c.slug}`;
+    fig.setAttribute('aria-label', `انتقل إلى مشروع ${c.label}`);
     fig.innerHTML = `<img src="${c.src}" alt="${c.alt}" width="560" height="950" loading="lazy" decoding="async">
-      <figcaption dir="rtl">${c.label}</figcaption>`;
+      <span class="ribbon-card-label" dir="rtl">${c.label}</span>`;
+    fig.addEventListener('click', (e) => { e.preventDefault(); goToProject(c.slug); });
     track.appendChild(fig);
     return fig;
   });
+
+  // v29: زرا السابق/التالي يتنقلان بين لوحات المشاريع بالترتيب (يعملان باللمس
+  // ولوحة المفاتيح، ويحترمان reduced-motion عبر goToProject)
+  let navIndex = 0;
+  const stepNav = (dir) => {
+    navIndex = (navIndex + dir + CONFIG.projects.length) % CONFIG.projects.length;
+    goToProject(CONFIG.projects[navIndex].slug);
+  };
+  document.querySelector('#ribbonPrev')?.addEventListener('click', () => stepNav(-1));
+  document.querySelector('#ribbonNext')?.addEventListener('click', () => stepNav(1));
 
   const state = { shift: 0 }; // إزاحة أفقية بالبكسل يقودها السكرول
 
@@ -59,6 +80,7 @@ export function initCurvedRibbon({ gsap, ScrollTrigger, reduced }) {
       end: 'bottom 35%',
       scrub: 0.6,
       invalidateOnRefresh: true,
+      refreshPriority: 80,
       onUpdate: layout,
     },
   });
